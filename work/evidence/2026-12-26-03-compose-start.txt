@@ -1,0 +1,22 @@
+UTC: 2026-12-26T20:45:16.439314+00:00
+Command: ['docker', 'compose', 'up', '-d', '--wait']
+ Network hello-lambda_default Creating 
+ Network hello-lambda_default Creating 
+ Network hello-lambda_default Created 
+ Network hello-lambda_default Created 
+ Container hello-lambda-ministack-1 Creating 
+ Container hello-lambda-ministack-1 Created 
+ Container hello-lambda-stackdeck-1 Creating 
+ Container hello-lambda-stackdeck-1 Created 
+ Container hello-lambda-ministack-1 Starting 
+ Container hello-lambda-ministack-1 Started 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-stackdeck-1 Starting 
+ Container hello-lambda-stackdeck-1 Started 
+ Container hello-lambda-stackdeck-1 Waiting 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-stackdeck-1 Healthy 
+
+exit=0

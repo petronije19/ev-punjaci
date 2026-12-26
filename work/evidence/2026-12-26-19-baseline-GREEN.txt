@@ -1,0 +1,41 @@
+UTC: 2026-12-26T21:28:16.815105+00:00
+Command: ['bash', 'work/probes/check-baseline.sh']
+Docker server: 29.10.0
+Docker Compose version v5.6.0
+NAME                       IMAGE                                  COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+hello-lambda-ministack-1   ministackorg/ministack:1.5.41          "python -m ministack"    ministack   43 minutes ago   Up 43 minutes (healthy)   2222/tcp, 0.0.0.0:4566->4566/tcp, [::]:4566->4566/tcp
+hello-lambda-stackdeck-1   ghcr.io/liammizrahi/stackdeck:26.0.4   "docker-entrypoint.s…"   stackdeck   43 minutes ago   Up 42 minutes             0.0.0.0:4577->4577/tcp, [::]:4577->4577/tcp
+MiniStack: {"services": {"apigateway": "available", "cloudformation": "available", "dynamodb": "available", "events": "available", "iam": "available", "lambda": "available", "logs": "available", "s3": "available", "secretsmanager": "available", "sts": "available"}, "auth": "disabled", "edition": "light", "version": "1.5.41", "iot_mtls": "listening", "ready_scripts": {"status": "completed", "total": 0, "completed": 0, "failed": 0}}
+StackDeck HTTP: 200
+## No commits yet on main
+?? .agents/
+?? .claude/
+?? .env.example
+?? .gitignore
+?? AGENTS.md
+?? CLAUDE.md
+?? GEMINI.md
+?? README.md
+?? bin/
+?? docker-compose.yml
+?? docs/
+?? functions/
+?? package-lock.json
+?? package.json
+?? projekat.pdf
+?? scripts/
+?? serverless.yml
+?? web/
+?? work/
+Petar Popović
+147427595+petronije19@users.noreply.github.com
+.gitignore:3:.env	.env
+.gitignore:2:.serverless/	.serverless/x
+.gitignore:1:node_modules/	node_modules/x
+.gitignore:9:ev-punjaci-agent-kit.zip	ev-punjaci-agent-kit.zip
+.gitignore:11:POCNI-OVDE.md	POCNI-OVDE.md
+Identity, ignored artifacts and replacement AI rule: OK
+OK: the key is not in the repository
+Baseline checks completed; application functionality is not tested here.
+
+exit=0

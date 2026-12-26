@@ -1,0 +1,11 @@
+UTC: 2026-12-26T21:49:25.392775+00:00
+Command: ['python3', '-c', 'from pathlib import Path; import json,subprocess,hashlib\nroot=Path.cwd(); src=Path("/tmp/ev-course-materials-20261226/PROJEKAT"); checked=0\nfor folder in ["functions","web","bin"]:\n for p in (src/folder).rglob("*"):\n  if p.is_file(): assert p.read_bytes()==(root/p.relative_to(src)).read_bytes(); checked+=1\nfor n in ["serverless.yml","docker-compose.yml","package.json","package-lock.json","scripts/upload-web.js"]: assert (src/n).read_bytes()==(root/n).read_bytes(); checked+=1\nprint("Unchanged application/infrastructure/dependency files:",checked)\nassert not (root/"tests").exists(); print("No stage-2 application tests created")\ncommits=subprocess.check_output(["git","rev-list","--all","--count"],text=True).strip(); assert commits=="0"; print("Commits:",commits)\nr=json.loads((root/"work/evidence/2026-12-26-25-geography-profile.json").read_text()); c=json.loads((root/"work/evidence/2026-12-26-23-city-reference.json").read_text()); snap=json.loads((root/"work/evidence/2026-12-26-24-geography-snapshot.json").read_text())\nassert len(r["missing"])==70 and len(r["withText"])==58 and len(c["cities"])==51\nassert len({v["id"] for v in r["missing"]})==70\nassert set(v["id"] for v in r["missing"]).isdisjoint(v["id"] for v in r["withText"])\nassert len(r["missing"])+len(r["withText"])==snap["uniqueIds"]==128\nassert r["summary"]["sameIdsAsEarlierProfile"]\nprint("Complete measured table: 70 unique missing-town rows plus 58 text-town rows; 51 reference points")\nfor t in r["summary"]["thresholds"]:\n if t["km"]==20: print("Proposed 20 km:",t)\nprint("Overall text agreement:",r["summary"]["textAgrees"],"/",r["summary"]["usableText"])\nprint("No database mutation, no commit, no application implementation; .env contents not opened")']
+Unchanged application/infrastructure/dependency files: 25
+No stage-2 application tests created
+Commits: 0
+Complete measured table: 70 unique missing-town rows plus 58 text-town rows; 51 reference points
+Proposed 20 km: {'km': 20, 'missingMapped': 57, 'missingUnknown': 13, 'textWithinLimit': 51, 'textAgreesWithinLimit': 30}
+Overall text agreement: 30 / 58
+No database mutation, no commit, no application implementation; .env contents not opened
+
+exit=0

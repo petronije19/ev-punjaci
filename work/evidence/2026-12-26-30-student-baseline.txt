@@ -1,0 +1,117 @@
+Docker server: 29.10.0
+Docker Compose version v5.6.0
+NAME                       IMAGE                                  COMMAND                  SERVICE     CREATED             STATUS                       PORTS
+hello-lambda-ministack-1   ministackorg/ministack:1.5.41          "python -m ministack"    ministack   About an hour ago   Up About an hour (healthy)   2222/tcp, 0.0.0.0:4566->4566/tcp, [::]:4566->4566/tcp
+hello-lambda-stackdeck-1   ghcr.io/liammizrahi/stackdeck:26.0.4   "docker-entrypoint.s…"   stackdeck   About an hour ago   Up About an hour             0.0.0.0:4577->4577/tcp, [::]:4577->4577/tcp
+MiniStack: {"services": {"apigateway": "available", "cloudformation": "available", "dynamodb": "available", "events": "available", "iam": "available", "lambda": "available", "logs": "available", "s3": "available", "secretsmanager": "available", "sts": "available"}, "auth": "disabled", "edition": "light", "version": "1.5.41", "iot_mtls": "listening", "ready_scripts": {"status": "completed", "total": 0, "completed": 0, "failed": 0}}
+StackDeck HTTP: 200
+## No commits yet on main
+A  .agents/skills/evidence-driven-cloud-project/SKILL.md
+A  .agents/skills/evidence-driven-cloud-project/references/aws-serverless-checklist.md
+A  .agents/skills/evidence-driven-cloud-project/references/defense-prep.md
+A  .agents/skills/evidence-driven-cloud-project/references/templates.md
+A  .claude/skills/evidence-driven-cloud-project/SKILL.md
+A  .claude/skills/evidence-driven-cloud-project/references/aws-serverless-checklist.md
+A  .claude/skills/evidence-driven-cloud-project/references/defense-prep.md
+A  .claude/skills/evidence-driven-cloud-project/references/templates.md
+A  .env.example
+A  .gitignore
+A  AGENTS.md
+A  CLAUDE.md
+A  GEMINI.md
+A  README.md
+A  bin/_run
+A  bin/activate
+A  bin/activate.cmd
+A  bin/activate.ps1
+A  bin/node
+A  bin/node.cmd
+A  bin/npm
+A  bin/npm.cmd
+A  bin/npx
+A  bin/npx.cmd
+A  bin/sls
+A  bin/sls.cmd
+A  docker-compose.yml
+A  docs/AI_USAGE.md
+A  docs/ZADATAK.md
+A  docs/architecture.png
+A  docs/architecture.py
+A  docs/ocm-primer.json
+A  docs/primer-aplikacije.jpg
+A  functions/db.py
+A  functions/get_chargers.py
+A  functions/responses.py
+A  functions/sync_chargers.py
+A  functions/towns.py
+A  package-lock.json
+A  package.json
+A  projekat.pdf
+A  scripts/check-no-secrets.sh
+A  scripts/upload-web.js
+A  serverless.yml
+A  web/app.js
+A  web/index.html
+A  web/style.css
+A  work/HANDOFF.md
+A  work/ISSUES_LOG.md
+A  work/WORK_LOG.md
+A  work/architecture.md
+A  work/defense.md
+A  work/evidence/2026-12-26-01-local-tools.txt
+A  work/evidence/2026-12-26-02-docker-preflight.txt
+A  work/evidence/2026-12-26-03-compose-start.txt
+A  work/evidence/2026-12-26-04-npm-install.txt
+A  work/evidence/2026-12-26-05-starter-deploy.txt
+A  work/evidence/2026-12-26-06-starter-integrity.txt
+A  work/evidence/2026-12-26-07-secret-check.txt
+A  work/evidence/2026-12-26-08-local-runtime.txt
+A  work/evidence/2026-12-26-09-serverless-version.txt
+A  work/evidence/2026-12-26-10-git-identity.txt
+A  work/evidence/2026-12-26-11-initial-attempts.txt
+A  work/evidence/2026-12-26-12-setup-inventory.txt
+A  work/evidence/2026-12-26-13-final-local-checks.txt
+A  work/evidence/2026-12-26-15-secret-check-repeat.txt
+A  work/evidence/2026-12-26-16-github-public-id.txt
+A  work/evidence/2026-12-26-17-secret-check-GREEN.txt
+A  work/evidence/2026-12-26-18-ocm-profile.json
+A  work/evidence/2026-12-26-18-ocm-profile.txt
+A  work/evidence/2026-12-26-19-baseline-GREEN.txt
+A  work/evidence/2026-12-26-21-approved-docs-check.txt
+A  work/evidence/2026-12-26-21b-approved-docs-check.txt
+A  work/evidence/2026-12-26-22-scan-baseline-counterexample.txt
+A  work/evidence/2026-12-26-23-city-reference.json
+A  work/evidence/2026-12-26-23-city-reference.txt
+A  work/evidence/2026-12-26-24-geography-fetch.txt
+A  work/evidence/2026-12-26-24-geography-snapshot.json
+A  work/evidence/2026-12-26-25-geography-missing.csv
+A  work/evidence/2026-12-26-25-geography-profile.json
+A  work/evidence/2026-12-26-25-geography-profile.txt
+A  work/evidence/2026-12-26-25-geography-with-text.csv
+A  work/evidence/2026-12-26-27-revised-baseline-GREEN.txt
+A  work/evidence/2026-12-26-28-revision-integrity.txt
+A  work/geography-measurement.md
+A  work/manual-checks.md
+A  work/plan.md
+A  work/probes/check-baseline.sh
+A  work/probes/geography-profile.py
+A  work/probes/ocm-geography-snapshot.mjs
+A  work/probes/ocm-profile.mjs
+A  work/probes/prepare-city-reference.py
+A  work/research.md
+A  work/review-checklist.md
+A  work/review-prompts.md
+A  work/spec.md
+A  work/tasks.md
+?? work/evidence/2026-12-26-30-student-baseline.txt
+Petar Popović
+147427595+petronije19@users.noreply.github.com
+.gitignore:3:.env	.env
+.gitignore:2:.serverless/	.serverless/x
+.gitignore:1:node_modules/	node_modules/x
+.gitignore:9:ev-punjaci-agent-kit.zip	ev-punjaci-agent-kit.zip
+.gitignore:11:POCNI-OVDE.md	POCNI-OVDE.md
+Identity, ignored artifacts and replacement AI rule: OK
+OK: the key is not in the repository
+Baseline checks completed; application functionality is not tested here.
+exit=0

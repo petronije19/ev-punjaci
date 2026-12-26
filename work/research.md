@@ -1,0 +1,53 @@
+# Istraživanje — važeće stanje 26.12.2026.
+
+**Provereno** = izvor otvoren ili navedena komanda izvršena; dokumentacija nije dokaz ponašanja emulatora. **Predlog/Pretpostavka** = projektni izbor koji nije dokazan izvršavanjem. **Neprovereno** = dokaz nedostaje. Plan, noreply i semantika priključaka potvrđeni su Petrovim porukama. Claude chat pregled bio je ograničen na poslate spec/plan/tasks i OCM merenje; nema pregleda celog repozitorijuma/koda. Petar je prihvatio nalaze i tražio važeće izmene u ovoj reviziji.
+
+## Otvoreni izvori i tekuće odluke
+Sve adrese u tabeli stvarno su otvorene 26.12.2026, osim zasebno navedenih neuspelih pokušaja.
+
+| Izvor | Nalaz i važeća odluka |
+|---|---|
+| S1 [kurs PROJEKAT](https://github.com/filhebriv/matf26-materijali/tree/main/PROJEKAT), Git SHA507f17f85d5eb806966299da4a2c1cf2ed29a3dd; pročitan07/07-shop | Zadržan kursni stek i izvorni aplikativni fajlovi. Nije pronađen LICENSE u korenu; ne pripisujemo izmišljenu licencu. evidence/06 i21b. |
+| S2 [OCM održavalac](https://community.openchargemap.org/t/api-keys-are-now-required/161), [uslovi](https://openchargemap.org/develop) | X-API-Key i keširanje; period60/5 prema Petru; jedan zahtev10000 po sync-u. Atribucija OCM/provajdera. |
+| S3 [AWS GSI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html), [Query paginacija](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html) | Grad koristi Query, pratiti LastEvaluatedKey do kraja. Lokalna integracija još nije izvedena. |
+| S4 [Serverless HTTP API](https://www.serverless.com/framework/docs/providers/aws/events/http-api), [plugin](https://www.serverless.com/plugins/serverless-localstack); instalirani v3 vodiči node_modules/serverless/docs/providers/aws/events/{http-api,schedule}.md | CORS samo poreklo naše stranice i GET; sintaksa pročitana i iz stvarno instaliranog3.40.0. |
+| S5 [EventBridge rate pravila](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html) | Staro pravilo kao na vežbama; nova Scheduler usluga nije dodata. Dva automatska poziva tek dokazati u fazi3. |
+| S6 [Python3.11 unicodedata](https://docs.python.org/3.11/library/unicodedata.html) | Transliteracija/NFKD, razmaci i eksplicitni aliasi; Petar potvrdio Indija=Indjija. Geofallback je zasebna čista funkcija. |
+| S7 [OCM semantika](https://community.openchargemap.org/t/search-for-locations-with-x-amount-of-connectors/499), [zvanična šema](https://github.com/openchargemap/ocm-docs/blob/master/Model/schema/ocm-openapi-spec.yaml) | Quantity nisu isto što i NumberOfPoints; Petar konačno potvrdio potpun zbir iliN/A, broj mesta posebno. |
+| S8 [AWS TTL](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) | Odloženo uklanjanje nije izbor za poređenje izvora; kontrolisani delete posle upisa. Stari predlog trajnog upsert-a nije važeći. |
+| S9 [boto3 batch_writer](https://docs.aws.amazon.com/boto3/latest/reference/services/dynamodb/table/batch_writer.html) | Bafer i retry neprerađenih zahteva; eksplicitna deterministična deduplikacija pre poziva. Otvoren vodič1.45.8; glavni proces emulatora1.43.124; Lambda verziju tek izmeriti. |
+| S10 [Python3.11 urllib.request](https://docs.python.org/3.11/library/urllib.request.html) | Zaglavlja, User-Agent i timeout bez nove HTTP biblioteke. |
+| S11 [Compose profiles](https://docs.docker.com/compose/how-tos/profiles/), [Leaflet1.9.4](https://leafletjs.com/reference-1.9.4.html) | Test profil tek u fazi2; DOM/textContent u popup-u. |
+| S12 [S3 website prava](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.html), [PutObjectCommand](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/s3/command/PutObjectCommand/) | Javno GetObject samo nad objektima; ContentType primer pročitan u07-shop. Web SDK stranica nije dala upotrebljiv tekst. |
+| S13 [Grad Beograd](https://www.beograd.rs/lat/gradska-vlast/a88363/O-Gradskoj-vlasti.html) | Svih17 opština u spec.md; tekstualno mapiranje na Beograd, uz očuvan townRaw. |
+| S16 [GeoNames dump](https://download.geonames.org/export/dump/), [Readme](https://download.geonames.org/export/dump/readme.txt), [About](https://www.geonames.org/about.html) | cities15000: naseljena mesta preko15000 ili glavni gradovi; WGS84 koordinate, CC BY4.0 i bez garancije tačnosti. Svi51 RS zapisi izdvojeni unapred, bez izbora prema OCM lokacijama. To su referentni centri, ne administrativne granice. |
+| S17 [AWS Scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) | Jedna stranica najviše1MB; sve stranice, ConsistentRead=true. Strong Scan nema snapshot izolaciju pri drugim piscima; plan zahteva jedan sync i bez drugih pisaca. |
+
+## S14 — OCM profil, već izvršen
+Dva serijska zahteva10000/20000: obaHTTP200,128 jedinstvenih ispravnih ID-jeva, isti tačan skup/SHA256,0 duplih ID-jeva i0 nevalidnih koordinata. evidence/2026-12-26-18-ocm-profile.txt/.json, sonda work/probes/ocm-profile.mjs. Ovo je ranije empirijsko istraživanje, **ne** budući protokol svakog sync-a i ne apsolutna garancija izvora. DurationMs u tom probe-u meri do zaglavlja, ne celo parsiranje.
+Quantity potpun122, delimičan1, bez validnih5; NumberOfPoints128; obe veličine122, iste81, različite41. Nedostajući Town70, popunjeni Town sađ/ђ0. Konačna korisnička odluka: priključci su zbir potpunihQuantity, inačeN/A; NumberOfPoints broj mesta posebno.
+
+## S15 — obe20% zaštite i uklanjanje zasebnog broja
+Pad>20% je konzervativna projektna heuristika, ne pravilo AWS-a ili OCM-a, niti statistički izvedena garancija. Prethodni broj sada je stvarni paginirani Scan pre upisa, ne poslednji uspešni broj. Ciljni broj je |V∪P| prema spec/plan; procenat neispravnih redova B/R računa se odvojeno pre deduplikacije. Tačno20% prolazi, preko20% odbija ceo uvoz bez mutacije.
+**Provereno proračunom pre promene:**100starih+100 potpuno novih upisanih, delete zakaže→200 u tabeli; retry100 iz izvora izgleda kao pad50% i blokira se. Stari sačuvani uspešni broj100 to ne bi blokirao. evidence/2026-12-26-22-scan-baseline-counterexample.txt. Primer prikazan Petru pre izmene; nije simulirana DynamoDB greška. Izričito prihvaćena jednostavnija arhitektura po njegovom zahtevu nema dodatni state; ograničenje i ručni oporavak su u README-u. Nema sync GetItem/PutItem dozvola.
+
+## S18 — istraživanje Boljeg grada pre predloga praga
+Preuzeta GeoNames cities15000 arhiva, SHA256 `1fc54d0179faf83f29f344ff4ec863e2285c899ea65e7ff4525a84faaeccd070`; lista51RS tačke i izvorna imena/ID/koordinate/populacija/datum u evidence/2026-12-26-23-city-reference.json. Posle17 beogradskih aliasa to je47 kanonskih naziva. Ne tvrdimo da je lista potpuna mapa svih srpskih gradova ili njihovih granica. Nema upita GeoNames-u pri radu aplikacije. Podaci će tek u fazi2 biti preneti u statički aplikativni fajl sa atribucijom.
+Jedan novi OCM zahtev maxresults10000 vratio128 i isti ID-set SHA kao prethodno merenje (evidence/24). Sveden snimak sadrži samo ID/naziv/Town/koordinate, bez tajni. Istraživačka Haversine sonda koristi projektnu konstantu R6371.0088km i determinističan tie-break najmanjim geonameId, ne produkcionu funkciju. Komande u evidence/23/24/25; pune70+58 tabele u geography-measurement.md i JSON/CSV dokazima.
+
+| Najveća udaljenost km | Od70 dobija grad | Ostaje nepoznato |
+|---:|---:|---:|
+|10|48|22|
+|15|53|17|
+|20|57|13|
+|25|59|11|
+|30|68|2|
+|40|69|1|
+|50|70|0|
+
+**Predlog posle merenja:**20km uključivo, bez zaokruživanja pre poređenja. To pokriva81,43% nedostajućih, a izostavlja udaljene asocijacije poput Kopaonik→NoviPazar29km i Termovent→Negotin44,52km; ne služi maksimalnom popunjavanju praznina po svaku cenu. Prag još čeka Petrov izbor; nije implementiran.
+Sa tekstom58 lokacija:30 se slaže sa najbližim kanonskim gradom (51,72%),28 razlikuje;23 tekstualna mesta nisu na listi. Od35 tekstova koji jesu na listi30 se slaže (85,71%). Obe stope zavise od definicije „najbliži centar“ i nisu tačnost administrativne pripadnosti. Tekst ima prednost u svih58. Ne menjati ga samo zbog neslaganja ili zato što je malo mesto van liste.
+
+## Nedostupno i još neprovereno
+Web PROJEKAT nije otvoren, pročitan stvarni Git klon. OCM/develop/api dao je samo navigaciju; Swagger, pretpostavljeniAPI/README, sirovi Serverlessv3 vodič i verzijski boto1.43.124URL nisu bili dostupni. Za Serverless pročitan lokalni vodič. Ovi neuspešni izvori nisu dokaz.
+Verzije: Serverless3.40.0/plugin1.4.0,Leaflet1.9.4,MiniStack1.5.41,StackDeck26.0.4,S3SDK3.1185.0 zaključan lock-om; node22-alpine tag nije immutable pin. Test runner, aplikacija, stvarnaLambda,IAM/CORS/rate/paginacija/S3/browser tek se proveravaju. GeoNames i OCM merenja su istraživanje faze1, ne početak faze2 ili prolaz aplikativnog testa.

@@ -1,0 +1,40 @@
+# Dnevnik rada
+
+**Tekuće stanje:** plan, noreply i Quantity potvrđeni; Claude chat pregled bio je delimičan i prihvaćen. Važi poslednji odeljak i HANDOFF. Prethodni blokovi su istorija tadašnjih predloga/provera, ne važeća pravila.
+
+## 2026-12-26 — faza 0, tehnička priprema
+**Provereno:** sva tri ulazna fajla dostupna; ZIP raspakovan u `/tmp/ev-agent-kit-j5hq8q98`; AGENTS, ZADATAK, skill i sve tri reference pročitani redom, potom PDF i mejl, kao i lokalni POCNI-OVDE. instaliraj.sh nije pokrenut. Kurs kloniran u `/tmp/ev-course-materials-20261226`, SHA 507f17f85d5eb806966299da4a2c1cf2ed29a3dd. Kopirano 33 fajla, uključujući skrivene; originalni PDF identičan. Dodati svi traženi paket fajlovi i skill na oba mesta, work/evidence, Git main i ignorisanje.
+
+**Provereno:** Ubuntu 26.04.1, Git 2.53.0, Docker CLI 29.10.2/server 29.10.0, Compose v5.6.0; postojeći tuđi kontejneri nisu dirani. MiniStack i StackDeck pokrenuti; npm install i početni deploy neizmenjenog startera exit=0. Nema implementiranih aplikativnih resursa; deploy je prijavio da nema izmena za postavljanje. Sadržaj .env nikada nije otvoren agentu. Tajni skener je pokrenut i bez otkrivanja vrednosti prijavio nepopunjen ključ. Dokazi: evidence/2026-12-26-01 do 10, puni nazivi u folderu.
+
+**Provereno:** Petar potvrdio samostalan rad i dao ime i način formiranja noreply mejla. Javni GitHub API vratio ID 147427595; postavljeno isključivo lokalno Petar Popović / 147427595+petronije19@users.noreply.github.com. Poređenje je u kasnijoj poruci potvrdio u GitHub podešavanjima. Nije napravljen commit, remote, repo na GitHub-u ili push.
+
+**Istorijski je tada čekalo (kasnije secret-check prošao u17):** pun secret-check sa unetim ključem, Petrov browser pregled StackDeck-a, GitHub prijava, autorska potvrda i kapija B. Faza 0 nije proglašena kompletno završenom. Problemi i prvi neuspeli pokušaji sačuvani; nema brisanja.
+
+## 2026-12-26 — faza 1, kapija A pripremljena
+**Provereno:** pročitana kursna osnova i primer 07-shop; otvoreni izvori i ograničenja zapisani u research.md. Napisani architecture/spec/plan/tasks/manual-checks/defense i prompt za Claude pregled; docs/AI_USAGE.md beleži samo izvršeno. AGENTS AI pravilo ažurirano prema Petrovoj izričitoj instrukciji, uz navođenje izvora.
+
+**Pretpostavka / predlog:** dve funkcije, jedna tabela + indeks, HTTP API i S3; 60-minutni sync; jedinstvena normalizacija; Qty za priključke; upsert sa otvorenim ograničenjem nestalih zapisa; Cela Srbija + Detalji kao dva proširenja. **Tada neprovereno:** pregled Claude-a, odobrenje Petra i ponašanje buduće aplikacije. Plan je kasnije odobren, a Claude je uradio prijavljen delimičan chat pregled; aplikacija i dalje nije implementirana. Aplikativni kod nije menjan. Sada se staje na kapiji A.
+
+**Provereno završnom kontrolom:** oba skill-a identična paketu, aplikativni kod/infrastruktura/wrapperi/package manifest/lock identični kursu; inventar u evidence/2026-12-26-12-setup-inventory.txt. README izmenjen samo radi tačnog trenutnog stanja, porekla i uklanjanja primera ključa u URL-u i neproverene tvrdnje o bezopasnim ranjivostima. Agentov pregled plana po celoj serverless listi u review-checklist.md nije predstavljen kao Claude pregled. Ponovljena provera tajni i dalje exit=1 zbog nepopunjenog ključa, evidence/2026-12-26-15-secret-check-repeat.txt. Javni ID dokumentovan u evidence/2026-12-26-16-github-public-id.txt. Nije izvršeno slanje na GitHub niti spoljnim recenzentima.
+
+
+## 2026-12-26 — odobrenje plana, sedam dopuna i priprema kapije B
+**Provereno iz Petrove poruke:** ključ samostalno upisan, njegova provera tajni prošla i OCM HTTP200; noreply tačan u GitHub podešavanjima. Plan i Cela Srbija/Detalji odobreni uz sedam dopuna. Najpre su dopune zapisane u spec/plan/tasks, potom je obavljeno istraživanje i dokumenti su potpuno usklađeni, bez starog upsert predloga.
+**Provereno agentovim izvršenjem:** secret-check exit0 (evidence/17), OCM dva zahteva10000/20000 oba200 i isti128ID skup (evidence/18); Quantity122/128, NumberOfPoints128/128, razlika41/122, bezTown70/128, sađ/ђ0. Potpunost je potvrđena dogovorenim empirijskim poređenjem, ne apsolutnom garancijom. Zvaničan gradski izvor otvoren i svih17opština upisano, research S13.
+**Važeći plan:** kontrolisano brisanje tek nakon uspešnog upisa; >20% pad blokira mutaciju i loguje razlog, baseline se čuva u internom sync-state zapisu; jedan parametar60/5; Indija eksplicitni alias; canonical town uz rawTown za popup. Količina priključaka je tada bila preporuka; u poslednjoj poruci potvrdio je potpun Quantity iliN/A, mesta odvojeno. scripts/functions/web/serverless nisu implementirani; dodat je samo istraživački probe i baseline checker u work/probes.
+Pripremljena njegova proverna komanda i diff pregled u manual-checks, dva pitanja u defense, ažuriran Claude prompt; pregled nije izvršen niti izmišljen. Prvi commit predložen, nije napravljen. Faza2 čeka commit i odgovore na kapijiB, kako Petar traži.
+
+Završna baseline provera evidence/2026-12-26-19-baseline-GREEN.txt potvrđuje servise, identitet, ignorisanje, jedno novo i odsustvo starog AI pravila i uspešan secret-check. Kontrola dokumentacije evidence/21 otkrila nedostajuće eksplicitne limite u tasks; dokument dopunjen, ista komanda bez izmene uslova prolazi u21b. Aplikativni fajlovi i infrastruktura ostali su identični kursu. Snapshot se priprema u indeksu radi stvarnog diff pregleda; to nije commit.
+
+
+## 2026-12-26 — prihvaćen delimičan Claude pregled i nova revizija
+Petar je prijavio Claude chat pregled spec/plan/tasks i OCM merenja; ceo repo nije viđen. Prihvatio je nalaze i zadao pet promena; originalni Claude prompt/transkript nije dostavljen i ne izmišljamo ga. docs/AI_USAGE.md sada precizno beleži obim i šta je Petar prihvatio, bez zastarelih tvrdnji o neodobrenom planu ili adresi.
+Pre izmene pokazan je sintetički primer pogoršanja oporavka bez state-a:100starih+100novih,deletefailure→200, retry100 odbijen; evidence/22. Potom plan usklađen: jedanHTTP10000, skip/log pojedinačnih loših i deterministični duplikati,>20% loših odbija sve, zaštita poznatih starihID-jeva; Scan broj pre upisa,bez state, IAM samoScan+BatchWriteItem; oporavak README. Nema mutacije baze.
+GeoNames izvor stvarno otvoren i arhiva preuzeta;51RS tačka zamrznuta sa izvorom/CC BY4.0/hash,evidence/23. Jedan OCM zahtev10000 dao isti128ID skup,evidence/24. Istraživački proračun svih70 bez grada i58 sa tekstom sačuvan kao pun MD/CSV/JSON,evidence/25. Tabela pokazana pre predloga20km:57 pokrivenih,13unknown; slaganje30/58 ili30/35 među nazivima iz liste. Tekst ima prednost; prag20km još nije odobren i ne predstavlja administrativnu tačnost.
+Spec/plan/tasks/architecture/research i prateći AGENTS/README/checklist usklađeni. Bolji grad je sada odobren rad faza2/3 pre API-ja, zatim CelaSrbija/Detalji. Quantity konačno potvrđen. Prvo pitanje promenjeno, drugo očuvano; nove proverne komande pripremljene. Nema aplikativnog koda/testova, commita ili faze2; Petar to sada izričito zabranjuje. Istorijski dokazi ostaju.
+
+Završno provereno: nova baseline/secret provera27 exit0; integritet28 potvrđuje25 neizmenjenih aplikativnih/infrastrukturnih/zavisnih fajlova, nema tests foldera i broj commita0; izmerene tabele imaju svih70+58 jedinstvenih razdvojenihID-jeva. U izveštaju razjašnjeno da je udaljenost kanonskog Beograda do najbliže referentne tačke opštine, ne nužno centra grada. Nove proverne komande i oba pitanja spremni, indeks se ponovo priprema bez commita.
+
+## Prva kapija B odobrena
+Pročitan student baseline30 sa exit=0. Dva tačna odgovora dostavio Petar uz Claude pomoć, tako i zabeleženo. Prihvatio ograničenje oporavka i odobrio naslov initial commita. Faza2 odobrena zasebno sa boljom listom i15km; istraživanje/testovi još nisu pokrenuti.

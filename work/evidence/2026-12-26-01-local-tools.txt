@@ -1,0 +1,45 @@
+UTC: 2026-12-26T20:45:03.491948+00:00
+Command: ['bash', '-c', 'cat /etc/os-release; git --version; docker --version; docker compose version; command -v gh; git status -sb; git check-ignore -v .env .serverless/x node_modules/x ev-punjaci-agent-kit.zip POCNI-OVDE.md']
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+git version 2.53.0
+Docker version 29.10.2, build 57d3ebd
+Docker Compose version v5.6.0
+## No commits yet on main
+?? .agents/
+?? .claude/
+?? .env.example
+?? .gitignore
+?? AGENTS.md
+?? CLAUDE.md
+?? GEMINI.md
+?? README.md
+?? bin/
+?? docker-compose.yml
+?? docs/
+?? functions/
+?? package-lock.json
+?? package.json
+?? projekat.pdf
+?? scripts/
+?? serverless.yml
+?? web/
+?? work/
+.gitignore:3:.env	.env
+.gitignore:2:.serverless/	.serverless/x
+.gitignore:1:node_modules/	node_modules/x
+.gitignore:9:ev-punjaci-agent-kit.zip	ev-punjaci-agent-kit.zip
+.gitignore:11:POCNI-OVDE.md	POCNI-OVDE.md
+
+exit=0

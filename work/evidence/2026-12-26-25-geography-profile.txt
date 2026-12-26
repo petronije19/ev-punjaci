@@ -1,0 +1,147 @@
+UTC: 2026-12-26T21:39:04.911739+00:00
+Command: ['python3', 'work/probes/geography-profile.py']
+{
+  "snapshotCount": 128,
+  "sameIdsAsEarlierProfile": true,
+  "referencePoints": 51,
+  "canonicalNames": 47,
+  "missingTown": 70,
+  "usableText": 58,
+  "textAgrees": 30,
+  "textDiffers": 28,
+  "textOutsideReference": 23,
+  "thresholds": [
+    {
+      "km": 10,
+      "missingMapped": 48,
+      "missingUnknown": 22,
+      "textWithinLimit": 37,
+      "textAgreesWithinLimit": 27
+    },
+    {
+      "km": 15,
+      "missingMapped": 53,
+      "missingUnknown": 17,
+      "textWithinLimit": 45,
+      "textAgreesWithinLimit": 30
+    },
+    {
+      "km": 20,
+      "missingMapped": 57,
+      "missingUnknown": 13,
+      "textWithinLimit": 51,
+      "textAgreesWithinLimit": 30
+    },
+    {
+      "km": 25,
+      "missingMapped": 59,
+      "missingUnknown": 11,
+      "textWithinLimit": 54,
+      "textAgreesWithinLimit": 30
+    },
+    {
+      "km": 30,
+      "missingMapped": 68,
+      "missingUnknown": 2,
+      "textWithinLimit": 56,
+      "textAgreesWithinLimit": 30
+    },
+    {
+      "km": 40,
+      "missingMapped": 69,
+      "missingUnknown": 1,
+      "textWithinLimit": 58,
+      "textAgreesWithinLimit": 30
+    },
+    {
+      "km": 50,
+      "missingMapped": 70,
+      "missingUnknown": 0,
+      "textWithinLimit": 58,
+      "textAgreesWithinLimit": 30
+    }
+  ],
+  "maxMissingKm": 44.51999140444405,
+  "meaning": "Straight-line nearest reference centre; not a verified municipal boundary or proof that the text is wrong."
+}
+# Merenje predloga grada — 26.12.2026.
+
+**Provereno istraživačkim proračunom**, ne aplikativnim kodom. Izvor: GeoNames cities15000 (CC BY 4.0), svih 51 RS tačaka; beogradske opštine kanonizovane u Beograd. Pravolinijska Haversine udaljenost do najbliže referentne tačke; nije administrativna pripadnost. Jedan novi OCM zahtev maxresults10000, isti ID skup kao prethodno merenje. Prag još nije izabran u ovoj tabeli: prikazan je kandidat za svaku lokaciju bez obzira na udaljenost.
+
+## Svih 70 lokacija bez upotrebljivog grada
+
+| ID | Naziv | Predloženi grad | Udaljenost (km) |
+|---|---|---|---:|
+| 175794 | HOTEL VICEROY | Novi Pazar | 29.26 |
+| 175795 | KOPAONIK HOTEL VICEROY | Novi Pazar | 29.25 |
+| 260779 | Charge&GO OMV Bačka Topola | Bačka Topola | 5.37 |
+| 260780 | Charge&GO Gazprom Novi Sad 16 | Novi Sad | 7.15 |
+| 260781 | Charge&GO Gazprom Stari Banovci | Nova Pazova | 3.28 |
+| 260782 | Ledi MS Nova Pazova | Nova Pazova | 3.05 |
+| 260784 | Charge&GO Airport City Beograd | Beograd | 2.29 |
+| 260786 | Charge&GO Stop Shop Smederevo | Smederevo | 1.89 |
+| 260805 | Charge&GO Stop Shop Lazarevac | Beograd | 0.36 |
+| 260806 | Charge&GO BS Gazprom Sokolići | Čačak | 6.46 |
+| 260807 | Charge&GO Autočačak, Konjevići | Čačak | 4.14 |
+| 260809 | Charge&GO Stop Shop Valjevo | Valjevo | 0.49 |
+| 260810 | Charge&GO Stop Shop Šabac | Šabac | 2.33 |
+| 262055 | Charge&GO, Renault Hit Auto | Beograd | 1.58 |
+| 262197 | charge&go BS OMV Martinci 1 | Sremska Mitrovica | 14.36 |
+| 263893 | charge&go TC Promenada Novi Sad | Novi Sad | 0.80 |
+| 263895 | charge&go Big Fashion Kragujevac | Kragujevac | 1.86 |
+| 263897 | charge&go BS OMV Kruševac | Kruševac | 2.27 |
+| 263900 | charge&go BS OMV Doljevac | Niš | 16.12 |
+| 263902 | charge&go Stop Shop Vršac | Vršac | 2.16 |
+| 263904 | charge&go BS OMV Gradina | Pirot | 25.44 |
+| 264442 | charge&go Stop Shop Subotica | Subotica | 2.43 |
+| 264443 | charge&go Podrum Pevac | Kragujevac | 8.87 |
+| 264444 | charge&go Stop Shop Zaječar | Zaječar | 0.39 |
+| 264445 | charge&go Termovent | Negotin | 44.52 |
+| 264446 | charge&go Stop Shop Niš | Niš | 3.10 |
+| 264470 | Ledi MS Brestovac | Leskovac | 17.46 |
+| 264471 | Gazprom Petrol - Orion eMobility | Subotica | 12.51 |
+| 264472 | Gazprom Petrol - Orion eMobility | Nova Pazova | 10.51 |
+| 264473 | OMV - Orion eMobility | Ruma | 10.91 |
+| 264474 | NIS Zmaj 1 - Orion eMobility | Beograd | 2.95 |
+| 264497 | BS EVOIL Preljina | Čačak | 5.66 |
+| 265196 | charge&go Stop Shop Čačak | Čačak | 1.73 |
+| 265197 | charge&go ABB Beograd | Beograd | 4.25 |
+| 265198 | charge&go Roaming Networks | Beograd | 1.42 |
+| 265201 | charge&go BS OMV Vranje | Vranje | 0.79 |
+| 265202 | charge&go Stop Shop Leskovac | Leskovac | 0.54 |
+| 265214 | KPM Automobili Hyundai | Zrenjanin | 2.67 |
+| 265215 | Коњовићева | Sombor | 1.00 |
+| 265216 | MIF Petrol Bajina Bašta | Užice | 26.23 |
+| 265223 | Restoran Kapija Svrljiga | Niš | 18.74 |
+| 265530 | Kia centar Subotica | Subotica | 0.56 |
+| 265531 | Mercedes-Benz Martinci | Sremska Mitrovica | 13.98 |
+| 265532 | AC Brajić Šabac | Šabac | 2.96 |
+| 265533 | Ideal Auto Hyundai Niš | Niš | 7.09 |
+| 265534 | Kemoimpex | Niš | 2.45 |
+| 265586 | Jevtović Cars | Čačak | 6.99 |
+| 265795 | Sirius Office Building  | Beograd | 0.39 |
+| 273019 | Crowne Plaza  | Beograd | 1.06 |
+| 279311 | BIG Shopping Centar Karabirma | Beograd | 3.64 |
+| 279312 | BIG Shopping Centar Pančevo | Pančevo | 1.52 |
+| 279313 | BIG Shopping Centar Pazova | Nova Pazova | 2.05 |
+| 279314 | Kraljevi Čardaci - Garaža | Novi Pazar | 25.73 |
+| 279315 | Forma Ideale - Glecher 021 | Aranđelovac | 18.82 |
+| 279536 | BIG Shopping Centar Novi Sad | Novi Sad | 2.84 |
+| 287962 | OMV | Zaječar | 0.84 |
+| 287963 | BIG Inđija Charge & GO | Inđija | 4.80 |
+| 287965 | BIG Shopping Center Kruševac | Kruševac | 1.25 |
+| 287966 | DDCPunjač | Kragujevac | 1.68 |
+| 287967 | BIG Shopping Center Zrenjanin | Zrenjanin | 2.27 |
+| 475322 | Житна | Trstenik | 8.08 |
+| 475501 | Моравски коридор | Trstenik | 1.62 |
+| 475685 | Миодрага Петровића Чкаље | Kruševac | 8.30 |
+| 475708 | Relax Vuckovic | Čačak | 33.86 |
+| 478966 | A4 | Niš | 22.79 |
+| 478967 | A4 | Niš | 22.98 |
+| 499812 | Hotel O2 | Užice | 25.87 |
+| 499813 | Драгана Кондића Hotel O2 | Užice | 25.84 |
+| 499980 | Драгана Кондића | Užice | 25.88 |
+| 499981 | Hotel O2 Tornik | Užice | 25.88 |
+
+
+exit=0

@@ -1,0 +1,59 @@
+id,title,sourceTown,nearestCity,nearestKey,referenceCentre,geonameId,distanceKm,textKey,agrees,textInReference
+31458,Serbien (Säule 1),Belgrad,Beograd,beograd,Novi Beograd,787607,0.8322550957425194,beograd,True,True
+48798,Merkator Centar Novi Sad,Novi Sad,Novi Sad,novi sad,Novi Sad,3194360,1.0289097502824818,novi sad,True,True
+75741,CEEFOR,Beograd,Beograd,beograd,Belgrade,792680,2.468327633478528,beograd,True,True
+77175,Business Park,Backi Petrovac Municipality,Futog,futog,Futog,3200802,15.851681996161002,backi petrovac,False,False
+79019,Square Nine Hotel Belgrade,Beograd,Beograd,beograd,Belgrade,792680,1.8562609247055206,beograd,True,True
+84440,Alex Galan,Belgrade,Beograd,beograd,Belgrade,792680,5.008313688005322,beograd,True,True
+94048,ADAŠEVCI Toll station - Šid,Šid,Bačka Palanka,backa palanka,Bačka Palanka,3204674,27.6647684261567,sid,False,False
+97615,Hotel Tesla Smart Stay,Belgrade,Beograd,beograd,Belgrade,792680,1.1333897952932703,beograd,True,True
+97897,Hyatt Regency Belgrade,Belgrade,Beograd,beograd,Novi Beograd,787607,1.1414917471242214,beograd,True,True
+98070,Hotel Crowne Plaza Belgrade,Belgrade,Beograd,beograd,Novi Beograd,787607,0.9384092007016653,beograd,True,True
+107451,Roads of Serbia,Zeljusa,Pirot,pirot,Pirot,787050,18.92830445262693,zeljusa,False,False
+112837,Solaris Resort,Vrnjacka Banja,Trstenik,trstenik,Trstenik,784873,8.645647254768019,vrnjacka banja,False,False
+117649,Hotel Petrus,Paracin,Ćuprija,cuprija,Ćuprija,791678,7.892761545423143,paracin,False,False
+125797,Garage Obilićev venac,Stari Grad Urban Municipality,Beograd,beograd,Belgrade,792680,1.4334377618043288,beograd,True,True
+125973,Porsche Belgrad,Palilula Urban Municipality,Beograd,beograd,Belgrade,792680,4.5142645748791255,beograd,True,True
+127691,Roads of Serbia Charger,Presevo,Vranje,vranje,Vranje,784227,31.725710562832084,presevo,False,False
+135331,charge&go BS Gazprom Velika Plana,Velika Plana Municipality,Smederevska Palanka,smederevska palanka,Smederevska Palanka,785753,9.791267130307222,velika plana,False,False
+150105,Belgrade Supercharger,Belgrade,Beograd,beograd,Belgrade,792680,12.82007159902619,beograd,True,True
+150106,Aleksinac Supercharger,Aleksinac Municipality,Niš,nis,Niš,787657,27.502665547139497,aleksinac,False,False
+156416,RUŽO RUMENA,Belgrade,Sremčica,sremcica,Sremčica,785615,5.85312172226229,beograd,False,True
+156418,Restaurant Ružo Rumena,Cukarica Urban Municipality,Sremčica,sremcica,Sremčica,785615,5.8399413738832955,beograd,False,True
+156420,Autocentar SAVIN,ZEMUN,Beograd,beograd,Zemun,783920,0.5697232813258586,beograd,True,True
+175433,LAKE AUTO,Cacak,Čačak,cacak,Čačak,792078,2.8845829738583384,cacak,True,True
+175829,Autokomerc,Beograd,Beograd,beograd,Belgrade,792680,1.1208251238149698,beograd,True,True
+176246,Autoput NIS-BG,Niš,Niš,nis,Niš,787657,10.997171545767584,nis,True,True
+176249,charge&GO 023 - 53167 - JP Putevi Srbije Trupale,Градска општина Црвени Крст,Niš,nis,Niš,787657,11.007998245966073,crveni krst,False,False
+190760,Pod lipom,Novi Sad Municipality,Novi Sad,novi sad,Novi Sad,3194360,5.258280156552314,novi sad,True,True
+190761,42 Siriska,Novi Sad,Novi Sad,novi sad,Novi Sad,3194360,5.495586386990568,novi sad,True,True
+193121,charge&GO 032 - ОМV Lapovo sever,Lapovo Municipality,Smederevska Palanka,smederevska palanka,Smederevska Palanka,785753,21.396522529118798,lapovo,False,False
+202430,Туристичка Организација Златибор,Cajetina Municipality,Užice,uzice,Užice,3188434,18.546547797756205,cajetina,False,False
+210550,OMV Beška,Novi Sad,Inđija,indjija,Inđija,790015,11.208403661475774,novi sad,False,True
+213274,Партизанска,Novi Sad,Novi Sad,novi sad,Novi Sad,3194360,2.1525816745865156,novi sad,True,True
+260290,Pirot EV,Pirot,Pirot,pirot,Pirot,787050,0.6599355820486121,pirot,True,True
+260771,Владике Николаја,Сомбор,Sombor,sombor,Sombor,3190342,1.4958316266086795,sombor,True,True
+260778,Naplatna Stanica Subotica,Биково,Subotica,subotica,Subotica,3189595,10.204135472640951,bikovo,False,False
+260785,charge&go Stop Shop Borča,Борча,Beograd,beograd,Zemun,783920,6.533741654546249,borca,False,False
+260808,Charge&GO Intertrans Lučani,Лучани,Čačak,cacak,Čačak,792078,17.815956671623123,lucani,False,False
+265200,Free Charger at Toll Station direction Niš-Belgrad,Vrcin,Sremčica,sremcica,Sremčica,785615,17.40185211063643,vrcin,False,False
+265213,Golubački Trg,Голубац,Požarevac,pozarevac,Požarevac,786827,35.00379164672909,golubac,False,False
+265217,Mercedes-Benz Biševac,Нови Пазар,Novi Pazar,novi pazar,Novi Pazar,787595,4.7232554794826545,novi pazar,True,True
+265219,Marić centar Hyundai,Конарево,Kraljevo,kraljevo,Kraljevo,789107,10.342254573191099,konarevo,False,False
+265221,Hyundai Svetozarevo promet doo,Jagodina,Jagodina,jagodina,Jagodina,789923,1.131904057967577,jagodina,True,True
+265385,charge&go Stop Shop Požarevac,Пожаревац,Požarevac,pozarevac,Požarevac,786827,1.598048057712941,pozarevac,True,True
+265794,Duo-Pro,Ћуприја,Ćuprija,cuprija,Ćuprija,791678,0.6796422115501566,cuprija,True,True
+274114,International Inn,Paraćin,Ćuprija,cuprija,Ćuprija,791678,7.385431055733642,paracin,False,False
+287964,OMV Bubanj Potok,Градска општина Гроцка,Beograd,beograd,Belgrade,792680,13.472757906455092,beograd,True,True
+296382,Lidl Zlatibor,Златибор,Užice,uzice,Užice,3188434,18.34860661626698,zlatibor,False,False
+462512,Electric Vehicle Charging Station,Arilje,Užice,uzice,Užice,3188434,23.939353159809095,arilje,False,False
+494932,Despot Restoran,Mladenovac,Aranđelovac,arandjelovac,Aranđelovac,793111,11.695699288420139,beograd,False,True
+512681,Industrija Mesa Nedeljković,Šašinci,Ruma,ruma,Ruma,3191429,7.639991091283414,sasinci,False,False
+512905,Gradska Plaža Čačak,Čačak,Čačak,cacak,Čačak,792078,1.059898257200278,cacak,True,True
+513124,OMV Čačak 2,Čačak,Čačak,cacak,Čačak,792078,1.2649263894026042,cacak,True,True
+513125,OMV Čačak 1,Čačak,Čačak,cacak,Čačak,792078,2.184258455913331,cacak,True,True
+513126,BIG Čačak,Čačak,Čačak,cacak,Čačak,792078,1.7014724406499335,cacak,True,True
+513127,Čačak Istok (Naplatna Stanica),Baluga,Čačak,cacak,Čačak,792078,4.7580680645917734,baluga,False,False
+513286,Lidl,Novi Sad ,Novi Sad,novi sad,Novi Sad,3194360,1.8957028054327683,novi sad,True,True
+517383,Shell,Beograd,Nova Pazova,nova pazova,Nova Pazova,787615,7.2126114120980045,beograd,False,True
+518134,Bračinac Charge,Ražanj,Kruševac,krusevac,Kruševac,788975,20.092004140194152,razanj,False,False

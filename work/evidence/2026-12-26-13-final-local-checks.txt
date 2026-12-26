@@ -1,0 +1,35 @@
+UTC: 2026-12-26T20:53:43.631395+00:00
+Command: ['bash', '-c', 'git status -sb; git --no-pager diff --stat; git check-ignore -v .env .serverless/x node_modules/x ev-punjaci-agent-kit.zip POCNI-OVDE.md; bash -n scripts/check-no-secrets.sh; apt-cache policy gh']
+## No commits yet on main
+?? .agents/
+?? .claude/
+?? .env.example
+?? .gitignore
+?? AGENTS.md
+?? CLAUDE.md
+?? GEMINI.md
+?? README.md
+?? bin/
+?? docker-compose.yml
+?? docs/
+?? functions/
+?? package-lock.json
+?? package.json
+?? projekat.pdf
+?? scripts/
+?? serverless.yml
+?? web/
+?? work/
+.gitignore:3:.env	.env
+.gitignore:2:.serverless/	.serverless/x
+.gitignore:1:node_modules/	node_modules/x
+.gitignore:9:ev-punjaci-agent-kit.zip	ev-punjaci-agent-kit.zip
+.gitignore:11:POCNI-OVDE.md	POCNI-OVDE.md
+gh:
+  Installed: (none)
+  Candidate: 2.46.0-4
+  Version table:
+     2.46.0-4 500
+        500 http://rs.archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+
+exit=0

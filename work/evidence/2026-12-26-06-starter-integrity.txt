@@ -1,0 +1,8 @@
+UTC: 2026-12-26T20:45:54.572277+00:00
+Command: ['python3', '-c', 'from pathlib import Path; import hashlib; src=Path("/tmp/ev-course-materials-20261226/PROJEKAT"); dst=Path.cwd(); changed=[]; count=0\nfor p in sorted(src.rglob("*")):\n if p.is_file():\n  r=p.relative_to(src); q=dst/r; count+=1\n  if q.read_bytes()!=p.read_bytes(): changed.append(str(r))\nprint("Source commit: 507f17f85d5eb806966299da4a2c1cf2ed29a3dd"); print("Files compared:", count); print("Changed:", changed); print("PDF SHA256:",hashlib.sha256((dst/"projekat.pdf").read_bytes()).hexdigest()); assert set(changed)<={".gitignore","package-lock.json"}']
+Source commit: 507f17f85d5eb806966299da4a2c1cf2ed29a3dd
+Files compared: 33
+Changed: ['.gitignore']
+PDF SHA256: 823c56e57af2ca69ba1c72ff36d0ac9e76803128db687a87c15f43f8189ace51
+
+exit=0

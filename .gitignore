@@ -1,0 +1,11 @@
+node_modules/
+.serverless/
+.env
+
+resenje/
+VODIC.md
+PROJEKAT2026.md
+
+ev-punjaci-agent-kit.zip
+
+POCNI-OVDE.md

@@ -1,0 +1,152 @@
+# EV punjači u Srbiji: instructions for AI agents
+
+University project: a web map of EV chargers in Serbia on a local AWS emulator. Every agent (Codex, ChatGPT, Claude Code,
+Gemini) follows this file and the skill `evidence-driven-cloud-project` (`.agents/skills/`). If the skill did not load by
+itself, open its `SKILL.md` and follow it.
+
+- **Requirements:** `docs/ZADATAK.md` (checklist) and `projekat.pdf` (original; it wins if they differ).
+- **Deadline:** 2026-12-30 at 12:00, by e-mail. Oral defense the same day, on the student's own computer.
+- **Goal:** all minimum requirements first, then 2 to 4 extensions done well. A student who can explain every line.
+
+## Language
+- Talk to the student in Serbian, Latin script, short and concrete. Explain each new cloud term once.
+- Page text and `README.md`: Serbian. Code, comments, tests, commits: English, like the starter.
+
+## Do not do
+- Do not put the Open Charge Map key anywhere except `.env`. Never ask for it in chat, print it, or read it out of `.env`
+  into your context. If it leaks, tell the student to make a new key.
+- Do not deploy to real AWS. Everything runs on MiniStack.
+- Do not run `npm audit fix --force`, and do not upgrade Serverless v3 or pinned images without approval.
+- Do not copy another student's solution. Record any borrowed code and its licence in the README.
+- AI use is allowed according to Petar's explicit report on 2026-12-26 of the lecturers' instructions in class.
+  The PDF itself is silent. Record actual AI use and student verification in `docs/AI_USAGE.md`; never invent either.
+  Codex works with Petar; Claude independently reviews each major stage; Gemini gives a second opinion when needed.
+
+## Environment (from the course starter)
+| Part | Value |
+|---|---|
+| Emulator | MiniStack `1.5.41`, `localhost:4566`, state in memory only |
+| Console | StackDeck, `http://localhost:4577` |
+| Lambda | Python 3.11, `boto3`; HTTP with the standard library `urllib.request` |
+| Infrastructure | `serverless.yml`, Serverless 3.40.0, `serverless-localstack` |
+| Page | plain HTML, CSS, JavaScript, Leaflet 1.9.4; no build step |
+| Node | through `./bin/npm` (Docker), so Node does not have to be installed |
+
+```sh
+docker compose up -d
+./bin/npm install
+./bin/npm run deploy
+./bin/npm run invoke -- syncChargers
+./bin/npm run upload
+./bin/npm run url
+./bin/npm run logs -- syncChargers
+bash scripts/check-no-secrets.sh        # before every commit
+```
+
+Style reference: lesson `07/07-shop` in github.com/filhebriv/matf26-materijali (CORS, bucket, bucket policy, upload script,
+README form). Keep the starter's file layout and style: short functions, short comments that say why.
+
+## Target architecture (proposal; confirm it in the plan)
+1. EventBridge schedule → `syncChargers` → Open Charge Map → DynamoDB table `chargers-local`.
+2. Browser → API Gateway HTTP API `GET /chargers?town=` → `getChargers` → Query on the index `TownIndex`.
+3. Browser → S3 website bucket `ev-chargers-web-local` with the page.
+
+The browser never calls Open Charge Map.
+
+## Known facts and traps
+**Checked on 2026-12-26 on MiniStack 1.5.41** (small probe, not this project's code; repeat as tests here):
+- A scheduled rule `rate(1 minute)` fired first after about one minute, not at deploy. So the start script must invoke
+  `syncChargers` once itself, or the page is empty at first.
+- One Query returned 1,670 of 3,000 items and a `LastEvaluatedKey`. Reading one page silently loses chargers.
+- An item without `town` is stored but is missing from `TownIndex`. An empty string as `town` is rejected.
+- A Python `float` is rejected. The same key twice in one batch is rejected (`batch_writer(overwrite_by_pkeys=[...])`
+  removes duplicates).
+- CORS answered only the allowed origin. `POST` must be added to `allowedMethods` if manual refresh is built.
+- `serverless package` writes the key from `.env` in plain text into `.serverless/`. That folder must stay ignored and must
+  never be copied into evidence or the submission.
+
+**From documentation and data:**
+- Open Charge Map accepts the key in the `X-API-Key` header. Prefer that to `?key=`, so the key cannot end up in a logged URL.
+- Open Charge Map asks clients to cache and not to poll tightly. The course diagram uses `rate(5 minutes)`. Discuss the
+  interval in the plan and make it easy to change.
+- Users on the Open Charge Map forum reported receiving fewer results than `maxresults` asked for. Log the received count,
+  and treat a count equal to the limit as "possibly cut off".
+- The starter says postal codes 11000-11999 belong to Belgrade. That is not correct: 11300 is Smederevo, 11320 Velika Plana,
+  11420 Smederevska Palanka, while 11306 is Grocka, in Belgrade. The `11` prefix alone puts chargers in the wrong town.
+
+**Think through, decide and test:**
+- Normalization: `Beograd`, ` BEOGRAD `, `Београд`, `Belgrade`, `Novi Sad `, `Нови   Сад`, `Niš`/`Nis`/`Ниш`,
+  `Čačak`/`Чачак`, `Novi Sad Municipality`, `Градска општина Гроцка`, `None`, empty, spaces only, composed and decomposed
+  `č`. `đ` does not decompose with NFKD, so it needs its own rule. Petar approved an explicit alias: `Inđija`, `Indjija`,
+  `Indija` and `Инђија` all match `indjija`.
+- All 17 official Belgrade municipalities map to `Beograd` on write and search (official source in `work/spec.md`).
+  The page names the canonical result city; popups preserve the source town.
+- One OCM download per refresh, maxresults=10000; the earlier two-limit comparison is research, not the runtime protocol.
+  Reject the entire import before writes on HTTP/JSON/top-level failure, empty response, reaching the limit,
+  >20% invalid raw rows, or a >20% target-count drop against the complete pre-write Scan count.
+- Skip and log individual invalid rows. Preserve existing items whose known ID occurs in an invalid row.
+  Deduplicate deterministically: valid row first, newest valid UTC DateLastStatusUpdate, then lexically smallest canonical JSON.
+  Finish all upserts before deleting absent IDs. No __sync_state__ record or persistent last-success counter.
+  Sync IAM needs only Scan and BatchWriteItem. Scan-count recovery can block after partial errors; see README and work/plan.md.
+- Better town is required in stages 2 and 3, before the API: usable source text wins, otherwise use a pure nearest-city function
+  and a small attributed static coordinate list. Track townSource and label coordinate-derived towns in popups.
+  The proposed 20 km maximum is based on work/geography-measurement.md and awaits Petar's decision.
+- `IsRecentlyVerified` can be missing. Missing is not the same as "Ne". `NumberOfPoints` and the sum of
+  `Connections[].Quantity` can differ (see `docs/ocm-primer.json`). Petar confirmed complete Quantity sums as connectors,
+  otherwise N/A, and NumberOfPoints separately as charging places.
+- Leaflet popups: build DOM nodes with `textContent`. The data comes from strangers.
+- `*.localhost` names may not resolve in a terminal. For scripts, call `localhost:4566` with a `Host: <api-id>.execute-api.localhost:4566` header.
+- The API id changes at every restart of MiniStack, so the start script must print the full page address with `?api=`.
+
+## Stages
+Each stage ends with evidence, the student's check, two questions, and a commit.
+
+| Stage | Result | Aim to finish |
+|---|---|---|
+| 0 | Repository, identity, baseline run of the starter, secret check | 12-26 |
+| 1 | Architecture, research, spec, plan, tasks. **Gate A** | 12-27 midday |
+| 2 | Normalization and conversion of one charger, unit tests | 12-27 |
+| 3 | Table, `syncChargers`, schedule, permissions, run on MiniStack | 12-27 |
+| 4 | `getChargers`, API, CORS | 12-28 midday |
+| 5 | Page, bucket, upload; **all minimum requirements work** | 12-28 |
+| 6 | Extensions, one at a time, each a finished stage | 12-29 midday |
+| 7 | One-command start, README, fresh-clone rehearsal, mock defense | 12-29 evening |
+| 8 | Final checklist, e-mail. **Gate C** | 12-30 before 10:00 |
+
+If time runs short, drop extensions, never verification or the fresh-clone rehearsal.
+
+Suggested extensions, best learning value for the time: **Bolji grad** (fixes the postal code problem), **Cela Srbija**
+(a justified Scan with pagination, and its IAM permission), **Grupisanje markera**, then **Detalji punjača** (GetItem by id)
+if there is time. The student chooses in the plan. The assignment recommends using cloud services over page-only solutions.
+
+## Tests
+Python is not required on the student's machine, so run `pytest` in a `python:3.11` container (for example a `test` service
+under a Compose profile). Put the exact, verified command in this file once it exists:
+
+`TEST COMMAND: not decided yet`
+
+## GitHub
+- Only GitHub is used. The repository belongs to the student's account named at the start; ask once which account it is.
+- Set identity for this repository only, so a work or other personal identity is not used by accident:
+  `git config --local user.name ...` and `git config --local user.email ...`. Check with `gh auth status` and
+  `git log -1 --format='%an <%ae>'` before the first push.
+- The account owner signs in personally with `gh auth login`. Never ask for a password or token in chat.
+- If two students work on it, both are named in the submission e-mail, both commit their own work and both are at the defense.
+- `.env`, `.serverless/` and `node_modules/` stay ignored. The lecturers must be able to open the repository: public, or
+  private with them added as collaborators.
+
+## Done means
+Every line in `docs/ZADATAK.md` is ticked with evidence, a fresh clone starts with one command, the secret check passes, and
+the student has explained every part without help.
+
+## Approved scope update (2026-12-26)
+- Gate A approved by Petar with the amendments in `work/spec.md`, `work/plan.md` and `work/tasks.md`.
+- Extension order: **Bolji grad** (stages 2/3, before API), **Cela Srbija**, **Detalji punjača**; all are approved scope.
+- Schedule: one `SYNC_INTERVAL_MINUTES` setting, default 60, defense 5; prove two consecutive automatic runs.
+- Connector semantics were confirmed by Petar after `work/evidence/2026-12-26-18-ocm-profile.json`.
+- Git noreply identity was checked by Petar in GitHub settings. Stage 0 answers and student baseline were supplied and approved for the initial commit.
+
+- Claude reviewed spec/plan/tasks and OCM measurements in a chat arranged by Petar; this was not a full repository/code review.
+- Current instruction: initial commit approved after baseline30/secret check; stage 2 on its own branch after city-list research.
+  Use municipality seats checked against official sources, canonical settlements, Niš aliases and coordinate-disambiguated Palilula.
+  New maximum distance is 15 km; compare measurements before tests and proceed only if it remains justified.
