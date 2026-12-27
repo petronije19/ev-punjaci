@@ -207,3 +207,13 @@ Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.09
 - Playwright gets its own branch/PR and stays outside main pending review. Seed a stage6 integration branch from it. Each approved extension gets a child branch/PR, test first, and may merge into stage6 automatically after tests/secrets. Do not merge stage6 into main.
 - Extension order now: BetterTown already complete; AllSerbia, Leaflet.markercluster (exact CDN pin), ChargerDetails. Only approved libraries may be added.
 - Stop after stage6; leave local app running. Journals remain local and learning29.12 never blocks commits.
+
+## Petar's steering before stage6: PDF-first layout correction
+- Re-read PDF sections2/3 and audit every sentence in docs/ZADATAK with code/page/test/evidence/status. PDF overrides every other decision. The previous sidebar search was not literally at the top.
+- Finish/save the current Playwright step, then use a separate layout branch and RED tests before changes; do not start stage6 until layout correction is complete.
+- Move search to the top bar beside the brand, results/status immediately below; remove sidebar/hero/mapbadge/phone-only dot. Full-width flexible map with visible footer. Reserve space for AllSerbia.
+- Use SVG lightning in logo/markers, body/popup/status >=14px, secondary >=12px and text contrast >=4.5. Formal Serbian vi throughout.
+- Missing/unresponsive API must explain the address/start script; add a bounded fetch timeout. Enable wheel zoom; remove redundant input Enter handling if native form works.
+- Leaflet and later markercluster need computed SRI and crossorigin; prove browser loading. No new library beyond the two approvals. Preserve before/after desktop/mobile and popup screenshots.
+- Existing tests may change only for authorized layout/text differences, with recorded reasons. Do not alter expected data/safety behavior. Startup/README remain unfinished acceptance items until stage7 despite preliminary implementations.
+- Petar authorizes merge of successful Playwright and layout PRs into main, then stage6 child branches merge only into its integration branch. Final stop after6, app running at60minutes.

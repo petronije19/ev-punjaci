@@ -19,6 +19,7 @@ x-env: &env
   SLS_TELEMETRY_DISABLED: "1"
   SLS_NOTIFICATIONS_MODE: "off"
   NPM_CONFIG_UPDATE_NOTIFIER: "false"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
   # Lets `sls` / `serverless` from node_modules run directly in the container.
   PATH: /app/node_modules/.bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
@@ -77,3 +78,27 @@ services:
       - ./functions:/app/functions:ro
       - ./tests:/app/tests:ro
       - ./pytest.ini:/app/pytest.ini:ro
+
+  e2e:
+    profiles: ["e2e"]
+    image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+    init: true
+    user: "1000:1000"
+    working_dir: /app
+    # Browser localhost is MiniStack localhost; origins stay identical to the user's.
+    network_mode: service:ministack
+    shm_size: 1gb
+    depends_on:
+      ministack:
+        condition: service_healthy
+    environment:
+      E2E_SITE_URL: ${E2E_SITE_URL:-http://ev-chargers-web-local.s3-website.localhost:4566/index.html}
+      PLAYWRIGHT_RUN_ID: ${PLAYWRIGHT_RUN_ID:-manual}
+    volumes:
+      - ./node_modules:/app/node_modules:ro
+      - ./package.json:/app/package.json:ro
+      - ./playwright.config.js:/app/playwright.config.js:ro
+      - ./e2e:/app/e2e:ro
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+    command: ["./node_modules/.bin/playwright", "test"]

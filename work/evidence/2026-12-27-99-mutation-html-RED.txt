@@ -1,0 +1,57 @@
+UTC=2026-12-27T17:20:54.398173+00:00
+command=['bash', 'scripts/e2e.sh', '--project=racunar', '--grep', 'controlled missing data']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-a5d4562843d6 Creating 
+ Container hello-lambda-e2e-run-a5d4562843d6 Created 
+
+Running 1 test using 1 worker
+
+  ✘  1 [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (5.5s)
+
+
+  1) [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('article').getByRole('heading')
+    Expected: "<img src=x onerror=\"window.injected=true\">"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('article').getByRole('heading') with timeout 5000ms
+      - waiting for getByRole('article').getByRole('heading')
+        14 × locator resolved to <h3>…</h3>
+           - unexpected value ""
+
+
+       8 |     dataProviderUrl: "javascript:alert(1)" })]);
+       9 |   const article = await openPopup(page, "901");
+    > 10 |   await expect(article.getByRole("heading")).toHaveText(title);
+         |                                              ^
+      11 |   await expect(article.locator("img,script")).toHaveCount(0);
+      12 |   await expectField(article, "Adresa", "N/A");
+      13 |   await expectField(article, "Grad iz izvora", "N/A");
+        at /app/e2e/controlled.spec.js:10:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-182057-654346017/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-182057-654346017/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-182057-654346017/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-182057-654346017/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe 
+
+
+exit=1

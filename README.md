@@ -49,10 +49,10 @@ Terminalski DNS za *.localhost može izostati; skripte koriste localhost sa Host
 
 ## Provera stranice
 
-- Otvaranje učitava Beograd. U proverenom snimku prikazano je 29 od ukupno 128 punjača.
+- Otvaranje učitava Beograd. Broj se poredi sa tekućim API odgovorom.
 - U polje Grad upišite Zemun ili Београд, pritisnite Enter ili Pretraži: isti rezultat, naslov Beograd.
 - Kliknite marker: naziv, adresa, izvorni grad, poštanski broj, priključci, mesta, verifikacija i ID.
-- Inđija daje jedan marker BIG Inđija Charge & GO: izvorni grad N/A, koordinatni grad jasno označen.
+- Grad iz izvora ostaje u prozorčiću; koordinatno određen grad je posebno označen.
 - Palilula traži Beograd ili Niš. Nepostojeći grad daje 0 i poruku da nema rezultata.
 - Tab vodi do kontrola i markera; Enter ili razmak otvara fokusirani marker. Stranica radi i na telefonu.
 
@@ -67,19 +67,31 @@ Sporiji prethodni odgovor ne može prepisati novu pretragu.
 docker compose --profile test build test
 docker compose --profile test run --rm test
 ./bin/npm test
-bash work/check-stage-five.sh
+bash scripts/proveri.sh
 ```
 
-Provereno: 188 Python i 46 Node testova. Poslednja komanda automatski čuva sopstveni izlaz i exit kod
-u work/evidence. Proverava i postavljeni S3/API, CORS, raspored 60 minuta, tajne i stvarni Chrome.
-Za browser proveru koriste se već instalirani Chrome i Node 22 sa ugrađenim DevTools WebSocket-om;
-nisu dodati u zavisnosti projekta. Aplikaciji oni nisu potrebni van Docker-a.
-Privremena provera je u work/; trajna provera celog projekta i konačna proba dolaze u fazi 7.
+Playwright1.66.0 je tačno zaključan u devDependencies i lockfile-u, uz zvanični Dockerimage
+isteverzije1.66.0-noble i digest. Na host se ništa ne instalira. Dva projekta su računar i telefon.
+Browser deli mrežni prostor MiniStack-a: iste S3/API *.localhost adrese i istoCORS poreklo
+kao u korisnikovom browseru. webServer pokreće samo zasebnu stranicu za negativan CORS test.
 
-Dokazi browsera: [provera 71](work/evidence/2026-12-27-71-real-browser-GREEN.txt),
-[računar](work/evidence/2026-12-27-73-screenshots/desktop.png),
-[telefon](work/evidence/2026-12-27-73-screenshots/mobile.png).
-Simulacije greške servera i sporog odgovora odvojene su od stvarnih pretraga.
+Cela provera i čuvanje izlaza:
+```sh
+bash scripts/proveri.sh
+```
+Samo browser testovi nad već postavljenom aplikacijom: bash scripts/e2e.sh.
+Testovi koriste role/label lokatore i assertion čekanje, bez test-retries/skip/only/waitForTimeout.
+PločiceOSM se ispunjavaju lokalnom slikom, a browserOCMpozivi su zabranjeni.
+Stvarni rezultati porede se sa tekućim API odgovorom, bez fiksnog broja punjača.
+Kontrolisani odgovori posebno proveravaju500, stariji spori odgovor, N/A/0/Ne i HTMLnapad.
+Failuretrace/screenshot i HTMLizveštaj ostaju u ignorisanim test-results/<runID> i playwright-report/<runID>.
+Svaki poziv čuva svoj direktorijum, pa kasniji uspeh ne briše trag prethodnog pada.
+Privremene CDP browser skripte su zamenjene Playwright-om i uklonjene.
+Tri privremene mutacije99/100/101 su detektovane; kod je vraćen bajt-po-bajt (hash98),
+puni prolaz102 je sačuvan. PredloženeizmeneGUIpremaPDF-u slede na zasebnojgrani.
+
+Start skripta i ovaj README su preliminarno provereni, ali završni acceptance ostaje
+**nije završeno do faze7**, prema Petrovom nalogu.
 
 ## Osvežavanje, dozvole i ključ
 

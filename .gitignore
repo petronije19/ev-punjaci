@@ -16,3 +16,7 @@ work/defense.md
 
 # Disposable development clones and browser artifacts.
 work/.local/
+
+# Local Playwright diagnostics, including failure traces and screenshots.
+/test-results/
+/playwright-report/

@@ -110,3 +110,15 @@ Otvoreni izvori27.12 za ovu izmenu:
 - S3websiteconfig: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-websiteconfiguration.html
 - S3 public policy: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.html —publicGetObject samoobjekti, newrite/list.
 Kursni raw upload-web.js URL nije bio dostupan; ne tvrdimo da je pročitan. Postojeći starter je stilskareferenca, noviupload je napisan sa već prisutnimSDK-jem.
+
+## Playwright, 27.12 — stvarno otvorena zvanična dokumentacija
+https://playwright.dev/docs/locators — role/label preporučeni, locator se ponovo razrešava.
+https://playwright.dev/docs/test-assertions — webassertions čekaju uslov, to nije ponavljanje celog testa.
+https://playwright.dev/docs/test-projects — DesktopChrome i Pixel7 projekti sa izolovanim context-om.
+https://playwright.dev/docs/test-webserver — posebni mali server samo za negativnoCORS poreklo; prava aplikacija ostajeS3.
+https://playwright.dev/docs/trace-viewer — retain-on-failure radi i uzretries0.
+https://playwright.dev/docs/docker — image1.66.0-noble sadrži browser, npm package posebno; verzije moraju odgovarati.
+Odabrano1.66.0 dostupno u npm, image povučen i digest34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe potvrđen.
+Mrežne opcije: host network zavisi odDockerDesktoppodešavanja; host-gateway/resolver zahteva dodatna imena;
+network_mode service:ministack deli loopback bez menjanja URL-a. Poslednja opcija stvarno proverena93,
+browser je dobio isti S3origin/status200. Nije potrebna host instalacija.
