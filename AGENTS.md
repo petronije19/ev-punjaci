@@ -129,7 +129,7 @@ under a Compose profile). Put the exact, verified command in this file once it e
 `TEST COMMAND: docker compose --profile test run --rm test`
 
 Build the test image first: `docker compose --profile test build test`. Tested on Python 3.11.18 / pytest 8.3.5;
-153 tests pass at stage3 (GREEN18). Original phase2 RED/GREEN hashes36–38 are preserved; Petar subsequently approved formatting only.
+178 tests pass through stage4 (GREEN29/combined35); stage3GREEN18 had153. Original phase2 RED/GREEN hashes36–38 are preserved; Petar subsequently approved formatting only.
 Current test hashes: work/evidence/2026-12-26-51-formatted-test-hashes.sha256; identical AST proof50b and GREEN52b.
 
 ## Commit messages
@@ -160,7 +160,7 @@ the student has explained every part without help.
 - Git noreply identity was checked by Petar in GitHub settings. Stage 0 answers and student baseline were supplied and approved for the initial commit.
 
 - Claude reviewed spec/plan/tasks and OCM measurements in a chat arranged by Petar; this was not a full repository/code review.
-- Current instruction: initial commit50f9bfa completed and pushed to private petronije19/ev-punjaci main; stage2 is on feature/town-normalization.
+- Current instruction: initial commit50f9bfa completed and pushed to private petronije19/ev-punjaci main; stage2 was merged through PR1 after student checks55/56.
   Stage2 checks55/56 both have exit=0; Petar authorized commit, push and PR merge.
   Use municipality seats checked against official sources, canonical settlements, Niš aliases and coordinate-disambiguated Palilula.
   New maximum distance is 15 km; compare measurements before tests and proceed only if it remains justified.
@@ -182,3 +182,9 @@ the student has explained every part without help.
 - Stage5 must ask for Beograd/Niš on bare Palilula and link dataProviderUrl only for http:// or https://.
 
 Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.099UTC, razmak300.02s, oba128bezgreške. Deploy24 i runtime25 potvrđuju povratak na rate60minutes i reservedConcurrency1. Role/schema26 potvrđuje Sync samoScan+BatchWriteItem na chargers-local; to nije AWS enforcement test. Faza3 spremna za nezavisnu Petrovuproveru; radna grana se commituje/pushuje bez merge-a u main po novom pravilu. Faza4 dalje zasebno, API pre UI-ja.
+
+## Current stop after stage4
+- Stage3 feature/sync-chargers PR2 targets main; stage4 feature/chargers-api targets feature/sync-chargers. They are intentionally stacked and unmerged pending Petar's check.
+- Verified command for both: bash scripts/check-stages-three-four.sh. Expected178tests,128cached,29identicalBeograd/Cyrillic/Zemun results, Palilula400 explanation, properCORS, default60. Evidence35.
+- Original stage2 hashes51 stay unchanged; stage3 current17, stage4current27. Independent handler review is pending, ready prompt work/review-prompts.md.
+- Do not begin stage5 now. Local AI_USAGE/defense stay ignored and untracked; preserve them and keep a backup before any branch transition involving historical tracked versions.

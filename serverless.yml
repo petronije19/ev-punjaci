@@ -9,6 +9,14 @@ provider:
   stage: local
   environment:
     TABLE_NAME: chargers-${sls:stage}
+  httpApi:
+    cors:
+      allowedOrigins:
+        - http://ev-chargers-web-local.s3-website.localhost:4566
+      allowedMethods:
+        - GET
+      allowedHeaders:
+        - Content-Type
 
 package:
   patterns:
@@ -40,6 +48,16 @@ functions:
       - schedule:
           name: ev-chargers-local-sync
           rate: rate(${self:custom.syncIntervalMinutes} minutes)
+
+  getChargers:
+    handler: functions/get_chargers.handler
+    timeout: 10
+    memorySize: 128
+    role: ReaderRole
+    events:
+      - httpApi:
+          path: /chargers
+          method: GET
 
 resources:
   Resources:
@@ -88,3 +106,28 @@ resources:
                     - logs:CreateLogStream
                     - logs:PutLogEvents
                   Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/ev-chargers-local-syncChargers:*
+
+    ReaderRole:
+      Type: AWS::IAM::Role
+      Properties:
+        AssumeRolePolicyDocument:
+          Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service: lambda.amazonaws.com
+              Action: sts:AssumeRole
+        Policies:
+          - PolicyName: query-town
+            PolicyDocument:
+              Version: "2012-10-17"
+              Statement:
+                - Effect: Allow
+                  Action:
+                    - dynamodb:Query
+                  Resource: !Join ["/", [!GetAtt ChargersTable.Arn, "index", "TownIndex"]]
+                - Effect: Allow
+                  Action:
+                    - logs:CreateLogStream
+                    - logs:PutLogEvents
+                  Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/ev-chargers-local-getChargers:*

@@ -1,6 +1,7 @@
 """Read deployed settings and cache without exposing Lambda environment values."""
 import datetime
 import json
+import sys
 
 import boto3
 
@@ -17,11 +18,16 @@ while True:
     arguments['ExclusiveStartKey'] = page['LastEvaluatedKey']
 print('UTC', datetime.datetime.now(datetime.timezone.utc).isoformat())
 print('count', len(items))
+assert items and all(i['chargerId'] != '__sync_state__' for i in items)
 print('townSource', {s: sum(i['townSource'] == s for i in items)
                      for s in ('text', 'coordinates', 'unknown')})
 events = boto3.client('events', **OPTIONS)
-print('rules', [(r['Name'], r.get('ScheduleExpression'), r['State'])
-                for r in events.list_rules()['Rules']])
+rules = events.list_rules()['Rules']
+print('rules', [(r['Name'], r.get('ScheduleExpression'), r['State']) for r in rules])
+if len(sys.argv) > 1:
+    rule = next(r for r in rules if r['Name'] == 'ev-chargers-local-sync')
+    assert rule['ScheduleExpression'] == f'rate({int(sys.argv[1])} minutes)'
+    assert rule['State'] == 'ENABLED'
 client = boto3.client('lambda', **OPTIONS)
 for name in ('syncChargers', 'getChargers'):
     function = 'ev-chargers-local-' + name
@@ -32,8 +38,13 @@ for name in ('syncChargers', 'getChargers'):
     print(name, 'runtime', config['Runtime'], 'timeout', config['Timeout'],
           'memory', config['MemorySize'], 'hasKey',
           'OCM_API_KEY' in config.get('Environment', {}).get('Variables', {}))
-    print(name, 'reservedConcurrency', client.get_function_concurrency(
-        FunctionName=function).get('ReservedConcurrentExecutions'))
+    concurrency = client.get_function_concurrency(
+        FunctionName=function).get('ReservedConcurrentExecutions')
+    print(name, 'reservedConcurrency', concurrency)
+    if name == 'syncChargers':
+        assert concurrency == 1
+    if name == 'getChargers':
+        assert 'OCM_API_KEY' not in config.get('Environment', {}).get('Variables', {})
 logs = boto3.client('logs', **OPTIONS)
 for event in logs.filter_log_events(
     logGroupName='/aws/lambda/ev-chargers-local-syncChargers')['events']:

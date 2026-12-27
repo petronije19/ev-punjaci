@@ -1,0 +1,12 @@
+UTC=2026-12-27T15:54:45.539449+00:00
+command=['bash', '-c', 'docker compose exec -T ministack python - < work/probes/check-pagination.py']
+single Scan returned 1434 hasLastEvaluatedKey True
+production paginated Scan IDs 3000
+Query page 1 returned 1434
+Query page 2 returned 1435
+Query page 3 returned 131
+paginated Query IDs 3000 pages 3
+production API query_chargers returned 3000
+owned probe table removed; application cache untouched
+
+exit=0
