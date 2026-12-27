@@ -65,3 +65,6 @@ Petrova ručna provera nove gornje trake još nije prijavljena; ranija laptop pr
 Završna UI revizija: 114 puna188Python/46Node/62browser provera exit0; 119 RED za preklop zuma i naslova, 120 puni64browser/slike/tajne. Slike su u ignorisanom test-results, konkretan run naveden u dokazu120.
 
 Konačna UI potvrda:122 exit0,64browser;121 slike bez preklopa.120 je neuspeo pokušaj, ne dokaz prolaza.
+
+### Cela Srbija
+Dugme „Cela Srbija“ šalje GET /chargers?all=true. Paginiran Scan uključuje i punjače bez town; za gradove ostaje Query TownIndex. Scan je ovde opravdan jer se traži ceo mali nacionalni keš, bez filtera; za veliku tabelu trebalo bi drugačije rešenje. Samo getChargers dobija dodatni Scan na tabeli, bez pristupa ključu ili upisu. Provere: test_all_chargers.py, all-serbia.spec.js i nezavisno poređenje API-ja sa svim Scan ID-jevima u check-api-runtime.py. Ciljani125 exit0; puni126 proveriti pre commita.

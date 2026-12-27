@@ -55,3 +55,5 @@ RED68 bezskripte, GREEN70 i ponovljeni72 exit0. Faza7 i dalje pravi trajni check
 Nema nove biblioteke ili verzije; package-lock nepromenjen. Chrome159/Node22 CDP provera je uwork/, bez dodatka udependency.
 Python188 i Node46 testova, neizmenjeni hash-evi, stvarniS3/API/CORS/browser u zajedničkom74 exit0.
 Main je bd5386f poslePR2 i ispravkeGit toka krozPR4; faza5 ostaje nafeature/charger-map bezmerge-a.
+
+Faza6: all=true isključivo bez town; paginiran Scan malog nacionalnog keša, čuva i neindeksirane punjače. Town Query ostaje isti. Frontend rezultat i count iz punog niza. Svako proširenje zaseban PR u feature/stage-six.

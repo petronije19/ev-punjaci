@@ -71,7 +71,7 @@ if (!window.L) {
     );
   }
 
-  async function loadChargers(town) {
+  async function loadChargers(town, national = false) {
     const request = ++latestRequest;
     setStatus("Učitavanje punjača…", "loading");
     const controller = new AbortController();
@@ -79,7 +79,7 @@ if (!window.L) {
     try {
       if (!API_URL) throw new Error("Missing local API configuration");
       const url = new URL(`${API_URL.replace(/\/$/, "")}/chargers`);
-      url.searchParams.set("town", town);
+      url.searchParams.set(national ? "all" : "town", national ? "true" : town);
       const response = await fetch(url, { cache: "no-store", signal: controller.signal });
       const data = await response.json();
       // Check after both awaits: an older response body can also arrive late.
@@ -111,6 +111,7 @@ if (!window.L) {
     }
   }
 
+  document.querySelector("#all-serbia").addEventListener("click", () => loadChargers(null, true));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     loadChargers(document.querySelector("#town").value);

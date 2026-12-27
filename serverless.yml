@@ -125,7 +125,7 @@ resources:
                 Service: lambda.amazonaws.com
               Action: sts:AssumeRole
         Policies:
-          - PolicyName: query-town
+          - PolicyName: read-chargers
             PolicyDocument:
               Version: "2012-10-17"
               Statement:
@@ -133,6 +133,10 @@ resources:
                   Action:
                     - dynamodb:Query
                   Resource: !Join ["/", [!GetAtt ChargersTable.Arn, "index", "TownIndex"]]
+                # Only the explicit national view scans the full small cache.
+                - Effect: Allow
+                  Action: dynamodb:Scan
+                  Resource: !GetAtt ChargersTable.Arn
                 - Effect: Allow
                   Action:
                     - logs:CreateLogStream

@@ -188,3 +188,6 @@ Petar Popović radi samostalno; stvarna AI pomoć i njegove provere beleže se u
 Razvojna napomena: Docker u ovom sandbox-u ne vidi sadržaj njegovog /tmp kroz bindmount.
 Sveže klonove za ovu proveru pravili smo u ignorisanom work/.local, koji Docker vidi, i uklonili ih
 posle provere. To nije promena zavisnosti ili prelazak na npm install; npm ci ostaje zaključan.
+
+### Cela Srbija
+Dugme „Cela Srbija“ šalje GET /chargers?all=true. Paginiran Scan uključuje i punjače bez town; za gradove ostaje Query TownIndex. Scan je ovde opravdan jer se traži ceo mali nacionalni keš, bez filtera; za veliku tabelu trebalo bi drugačije rešenje. Samo getChargers dobija dodatni Scan na tabeli, bez pristupa ključu ili upisu. Provere: test_all_chargers.py, all-serbia.spec.js i nezavisno poređenje API-ja sa svim Scan ID-jevima u check-api-runtime.py. Ciljani125 exit0; puni126 proveriti pre commita.

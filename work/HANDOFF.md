@@ -1,16 +1,10 @@
-# Nastavak: ispravke rasporeda pre faze 6
+# Faza6: Cela Srbija završena
 
-Provereno: feature/topbar-layout, main 46dc89a (Playwright PR6 spojen).
-Novi raspored: 188 Python + 46 Node + 62 Playwright prolaze, dokaz 114 exit=0.
-Preostalo: sačekati Leaflet fade/autopan pre slika, ponoviti puni Playwright,
-sačuvati desktop/telefon/popup, commit/push i odobreno spojiti UI PR u main.
-Potom feature/stage-six integraciona grana; proširenja Cela Srbija, grupisanje,
-detalji, svako posebna grana/PR sa RED/GREEN, merge samo u integracionu granu.
-Fazu6 NE spajati u main. Docker ostaje pokrenut, raspored60min.
-Testovi: bash scripts/e2e.sh; puna provera bash scripts/proveri.sh.
-.env se ne čita. AI_USAGE i defense ostaju lokalni/ignorisani.
+UI PR7 spojen u main b1d61e5. Integraciona grana feature/stage-six ne ide u main.
+feature/all-serbia: RED124b Python i124browser; GREEN125 ciljano,126 puni194Python/46Node/68Playwright + pravi API/Scan/IAM/raspored60/tajne/hash.
+Sledeći korak: commit/push/PR merge u feature/stage-six odobren; zatim feature/marker-clusters, prvo testovi.
+Potom zasebni charger-details. Posle svakog proširenja puni suite jednom, commit/push i HANDOFF.
+.env i lokalni dnevnici ostaju vanGit-a. Nema host instalacija. App pokrenut60min.
+Komanda: bash scripts/proveri.sh (konačna start/README prihvaćenost tek faza7).
 URL: http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566
-
-121 exit0: četiri ciljane browser provere/slike; popup se ne preklapa sa kontrolama. 120 prethodni pokušaj exit1 ostao sačuvan; CSS stacking pokušaj uklonjen i zamenjen javnim Leaflet padding/size opcijama. 122 puni64 Playwright + tajne i testhashes, rezultat proveriti pre commita. Python188/Node46 za ovaj produkcioni kod potvrđeni114 (od tada samo popup prostor).
-
-122 exit0:64 browser testa, tajne i oba nova manifesta prolaze. Sledeći korak odobren commit/push/UI PR merge main, zatim feature/stage-six.
+Slike novog rasporeda: test-results/20261227-231619-714593536/visual-save-page-and-popup-review-images-{racunar,telefon}/{page,popup}.png
