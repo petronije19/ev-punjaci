@@ -2,8 +2,10 @@
 
 Main b1d61e5 je UI PR7; PlaywrightPR6 ranije spojen.
 Integraciona feature/stage-six sadrži Cela Srbija243ef11/PR8 i klastere40c2488/PR9.
-Detalji su na feature/charger-details; sledeći odobren korak commit/push/PRmerge samo integracija,
-zatim pregledniPR ka main ostaje OPEN, bezmerge-a. Ne počinjati7.
+Detalji: commit476b188, PR10 spojen samo u integracionu granu (76de6c5).
+Aktuelna grana je feature/stage-six. Pregledni PR11 ka main je OTVOREN:
+https://github.com/petronije19/ev-punjaci/pull/11
+Main nije promenjen posle UI PR7. Ne spajati PR11 i ne počinjati fazu7 bez Petrovog sledećeg naloga.
 
 Dokazi:124b/130/136/137b RED.126/134 ranijiGREEN,138 ispravljene runtimeprovere,
 139/140 detalji ciljano.142 Python207/Node49pass,79/80browser (pad ostao),
@@ -25,3 +27,10 @@ OSMpločice su lokalna zamena utestovima; slike/trace/reportignored, nisuGit.
 docs/ZADATAK sadrži svaku rečenicuPDF2/3 + ostaleodeljke/status. Start/READMEkonačno
 prihvatanje tek7, predaja/pristup/odbrana8. Claude novi diff nije pregledao;
 spreman prompt work/review-prompts.md. AI_USAGE/defense ostaju lokalni.
+
+## Završni pregled
+146 potvrđuje pokrenute servise, pun URL, main==origin/main, otvoreni PR11,
+odsustvo lokalnih dnevnika i slika iz Git-a, sve trenutne test hash-eve i tajne.
+Poslednji commit je samo dokumentaciona dopuna HANDOFF/izveštaja; nema novih izmena aplikacije.
+Kratko uputstvo, statusi PDF-a i ručni koraci: work/stage-six-report.md.
+Petar nova proširenja još nije proverio; Claude ovaj novi diff nije pregledao.

@@ -123,3 +123,5 @@ Klasteri130 RED;131 prvi GREEN pokušaj zapravoexit1, očuvan.132 ciljani prolaz
 142 nijeGREEN:exit1 zbog telefonskog spiderfy marker/attribution preklopa;207/49unit i79/80browser. Ispravlja se samo Leafletpopup padding/maxHeight. Sve runtimeprovere saassertenabled prošle; sada143ciljano,144konačno ponavljanje zbog konkretne greške, ne radi prikrivanja pada.
 
 144 exit0:80Playwright + svi runtimeassertenabled API/IAM/S3/rate60/concurrency1, hash129/133/135 i tajne.143slike pregledane desktop/telefon/popup;144novi završni set sačuvan.142Python207/Node49 validno prošli i tajkodnije menjan nakon142.145novi zbirni hashmanifest; razlike starihtesthash samo odobren novi APIugovor alltrue i rasporedgrupisanja; sačuvani prethodni manifesti. Faza6 spremna zaproveru, nema faze7.
+
+Detalji476b188/PR10 spojeni samo u feature/stage-six76de6c5. Pregledni PR11 ka main je otvoren, bez merge-a. Završni report/HANDOFF ažurirani; zaustavljanje posle6. Nema novog studentovog/Claude pregleda.
