@@ -1,4 +1,4 @@
-import { countMessage, popupFor, valueLabel } from "./charger-view.js";
+import { countMessage, popupFor, valueLabel, lightningIcon } from "./charger-view.js";
 
 const API_URL = new URLSearchParams(location.search).get("api");
 const SERBIA_CENTER = [44.0165, 21.0059];
@@ -7,6 +7,8 @@ const resultTitle = document.querySelector("#result-title");
 const resultCount = document.querySelector("#result-count");
 const form = document.querySelector("#search");
 let latestRequest = 0;
+const FETCH_TIMEOUT_MS = 15000;
+const CONNECTION_HELP = "Nije moguće učitati punjače. Adresa možda nije ispravna. Koristite adresu koju ispisuje start skripta.";
 
 function setStatus(message, state) {
   status.textContent = message;
@@ -18,7 +20,7 @@ if (!window.L) {
   resultCount.textContent = "Mapa nije dostupna";
   setStatus("Mapa nije učitana. Proverite internet vezu i osvežite stranicu.", "error");
 } else {
-  const map = L.map("map", { scrollWheelZoom: false }).setView(SERBIA_CENTER, 7);
+  const map = L.map("map", { scrollWheelZoom: true }).setView(SERBIA_CENTER, 7);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 19,
@@ -30,14 +32,18 @@ if (!window.L) {
     for (const charger of data.chargers) {
       const symbol = document.createElement("span");
       symbol.className = "pin-symbol";
-      symbol.textContent = "ϟ";
+      symbol.append(lightningIcon());
       const icon = L.divIcon({
         className: "charger-pin", html: symbol,
         iconSize: [32, 38], iconAnchor: [16, 38], popupAnchor: [0, -35],
       });
       const marker = L.marker([charger.latitude, charger.longitude], {
         icon, title: valueLabel(charger.title), keyboard: true,
-      }).bindPopup(popupFor(charger), { maxWidth: 310, minWidth: 220 });
+      }).bindPopup(popupFor(charger), {
+        maxWidth: Math.min(310, map.getSize().x - 110), minWidth: 220,
+        autoPanPaddingTopLeft: [65, 100], autoPanPaddingBottomRight: [10, 10],
+        maxHeight: Math.max(120, Math.min(440, map.getSize().y - 150)),
+      });
       marker.addTo(markers);
       const element = marker.getElement();
       element.dataset.chargerId = charger.chargerId;
@@ -68,11 +74,13 @@ if (!window.L) {
   async function loadChargers(town) {
     const request = ++latestRequest;
     setStatus("Učitavanje punjača…", "loading");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
     try {
       if (!API_URL) throw new Error("Missing local API configuration");
       const url = new URL(`${API_URL.replace(/\/$/, "")}/chargers`);
       url.searchParams.set("town", town);
-      const response = await fetch(url, { cache: "no-store" });
+      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
       const data = await response.json();
       // Check after both awaits: an older response body can also arrive late.
       if (request !== latestRequest) return;
@@ -83,7 +91,7 @@ if (!window.L) {
         setStatus(
           response.status === 400 && typeof data.message === "string"
             ? data.message
-            : "Nije moguće učitati punjače. Pokušajte ponovo.",
+            : CONNECTION_HELP,
           "error",
         );
         return;
@@ -97,20 +105,15 @@ if (!window.L) {
       markers.clearLayers();
       resultTitle.textContent = "Pretraga nije uspela";
       resultCount.textContent = countMessage(0);
-      setStatus("Nije moguće učitati punjače. Proverite vezu i pokušajte ponovo.", "error");
+      setStatus(CONNECTION_HELP, "error");
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     loadChargers(document.querySelector("#town").value);
-  });
-  document.querySelector("#town").addEventListener("keydown", (event) => {
-    // Keep Enter explicit for keyboard and assistive input; do not submit IME.
-    if (event.key === "Enter" && !event.isComposing) {
-      event.preventDefault();
-      form.requestSubmit();
-    }
   });
   loadChargers(document.querySelector("#town").value);
 }

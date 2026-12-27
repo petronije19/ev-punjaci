@@ -100,3 +100,9 @@ mutacije99HTML/100knownFalse/101stale svaka1fail uztrace/sliku, sourcehash98isti
 Novi vizuelni test103/104 čuva pre-izmena računar/telefon i popup. Stari CDP i fazni browsercheckeri uklonjeni,
 postojeći dokazi ostali. Jedna komanda scripts/proveri.sh. Dopuna PDF-a pročitana i izvod2/3u97;
 stara bočna pretraga priznata kao odstupanje. Script/README finalacceptance ostaju za7.
+
+Nastavak: 114 exit0, 62 browser testa. openPopup sada čeka opacity1 i završetak auto-pan položaja pre slike; samo odobrena provera rasporeda, očekivani podaci i bezbednost nisu menjani. HANDOFF osvežen.
+
+119 RED: mobilni zoom prekriva naslov; CSS popup pane850 to popravlja. 120 puni browser+tajne. 114 prethodno188Python/46Node/62E2E; dodata dva viewport testa za sloj. Izvorni testovi podataka nisu oslabljeni; helper čeka završen raspored.
+
+120 exit1: pokušaj popup z-index850 nije pomogao jer Leaflet map-pane pravi roditeljski stacking context. Prethodna pretpostavka da je CSS sloj dovoljan nije potvrđena. Uklonjen taj pokušaj; rezervisan prostor za zoom pomoću autoPanPaddingTopLeft i odgovarajuće maksimalne širine/visine. Test119 ostao identičan. 121 ciljana provera/slike.

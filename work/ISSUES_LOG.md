@@ -77,3 +77,8 @@ Dodatna provera75 nije prošla: polje je sadržalo Inđija, ali poslati Enterkey
 
 ## Fresh-clone provera — stvarni završetak
 Prvi pokušaj82 (ime planiranoGREEN, stvarni izlazexit1 sačuvan) nije mogao npmci jer je Docker dobio prazan bind izsandbox/tmp. Lockfile je zaista trackovan; nije zamenjen npmci/nova verzija. Probe85iztmpvraća[],86izprojekta vidi fajl. Dodato ignorisanje work/.local, tu je kloniran privatniGitHub feature/charger-map a91de72, ključ kopiran samo uignorisan.env bezispisa.87i88kompletanstartobaexit0,89HEADa91de72ičistGit. Trap uklonio ceo privremeni klon i kopiju ključa. Završni90 proverava188Python/46Node, praviMiniStack/API/S3/CORS i samostalno pokrenuti Chrome, oba browsertesta i stabilne slike;exit0. Student ovo nije proverio, ne predstavljati kao njegovrezultat. Faza7 ostaje završni rehearsal/trajnichecker nakonproširenja; faza5neideumain.
+
+## Popup layer on mobile
+Provereno: 119 RED reproduces zoom controls covering the popup heading; popup pane700 below controls800. CSS popup pane850, regression checks elementFromPoint at the title. Targeted screenshot waits fade/autopan, not a fixed delay. 120 records final result.
+
+120 exit1: pokušaj popup z-index850 nije pomogao jer Leaflet map-pane pravi roditeljski stacking context. Prethodna pretpostavka da je CSS sloj dovoljan nije potvrđena. Uklonjen taj pokušaj; rezervisan prostor za zoom pomoću autoPanPaddingTopLeft i odgovarajuće maksimalne širine/visine. Test119 ostao identičan. 121 ciljana provera/slike.
