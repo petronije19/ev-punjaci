@@ -20,6 +20,7 @@ if (!window.L || !L.markerClusterGroup) {
   resultCount.textContent = "Mapa nije dostupna";
   setStatus("Mapa nije učitana. Proverite internet vezu i osvežite stranicu.", "error");
 } else {
+  // Keep markers stable during zoom and popup placement; avoid transient duplicates and motion.
   const map = L.map("map", {
     scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false,
   }).setView(SERBIA_CENTER, 7);

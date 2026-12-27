@@ -2,21 +2,10 @@ node_modules/
 .serverless/
 .env
 
-resenje/
-VODIC.md
-PROJEKAT2026.md
-
-ev-punjaci-agent-kit.zip
-
-POCNI-OVDE.md
-
-# Local learning and tool-use journals; retain existing history.
-docs/AI_USAGE.md
-work/defense.md
-
-# Disposable development clones and browser artifacts.
-work/.local/
-
-# Local Playwright diagnostics, including failure traces and screenshots.
+# Local test reports and browser diagnostics.
 /test-results/
 /playwright-report/
+
+# Python development caches.
+__pycache__/
+*.pyc

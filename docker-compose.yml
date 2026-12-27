@@ -3,9 +3,8 @@
 #   docker compose up -d   -> starts MiniStack (localhost:4566) and StackDeck (localhost:4577)
 #   docker compose down    -> stops everything (MiniStack keeps state in memory only)
 #
-# Same project name as the lessons: starting this folder replaces their MiniStack
-# instead of failing on an already allocated port 4566.
-name: hello-lambda
+# Separate project identity; stop the old course emulator before first startup.
+name: ev-punjaci
 
 x-env: &env
   # Dummy credentials - MiniStack accepts anything.
@@ -78,6 +77,11 @@ services:
       - ./functions:/app/functions:ro
       - ./tests:/app/tests:ro
       - ./pytest.ini:/app/pytest.ini:ro
+      - ./bin:/app/bin:ro
+      - ./package.json:/app/package.json:ro
+      - ./scripts:/app/scripts:ro
+      - ./pokreni.sh:/app/pokreni.sh:ro
+      - ./docker-compose.yml:/app/docker-compose.yml:ro
 
   e2e:
     profiles: ["e2e"]

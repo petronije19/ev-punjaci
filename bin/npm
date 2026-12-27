@@ -3,4 +3,12 @@ if [ "${1:-} ${2:-}" = "run deploy" ]; then
     "$(dirname "$0")/_run" npm "$@" || exit $?
     exec bash "$(dirname "$0")/../scripts/set-local-concurrency.sh"
 fi
+# Serverless reads stdin when no payload option is present, even outside a terminal.
+if [ "${1:-} ${2:-}" = "run invoke" ]; then
+    has_payload=false
+    for argument in "$@"; do
+        case "$argument" in --data|--data=*|--path|--path=*) has_payload=true ;; esac
+    done
+    if [ "$has_payload" = false ]; then set -- "$@" --data '{}'; fi
+fi
 exec "$(dirname "$0")/_run" npm "$@"

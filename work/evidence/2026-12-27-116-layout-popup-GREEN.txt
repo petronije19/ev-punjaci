@@ -1,5 +1,0 @@
-UTC=2026-12-27T22:14:11.283402+00:00
-command=['bash', 'scripts/e2e.sh', '--grep', 'save page|popup|prozor|font']
-permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
-
-exit=1

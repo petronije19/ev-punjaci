@@ -1734,5 +1734,5 @@
     "zlatibor": "cajetina",
     "zvezdara": "beograd"
   },
-  "coverageNote": "167 reference points /145 canonical names; 175 RZS rows linked,29 outside GeoNames RS export; some city municipalities use parent city centres. See work/municipal-reference-review.md."
+  "coverageNote": "167 reference points /145 canonical names; 175 RZS rows linked,29 outside GeoNames RS export; some city municipalities use parent city centres. Nearest seats are estimates, not administrative membership; see README.md."
 }

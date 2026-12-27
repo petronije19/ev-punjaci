@@ -12,6 +12,7 @@ client = boto3.client(
 name = 'ev-chargers-local-syncChargers'
 client.put_function_concurrency(FunctionName=name, ReservedConcurrentExecutions=1)
 actual = client.get_function_concurrency(FunctionName=name)
-assert actual.get('ReservedConcurrentExecutions') == 1
+if actual.get('ReservedConcurrentExecutions') != 1:
+    raise SystemExit('Concurrency check failed: expected 1; repeat the local deploy.')
 print('MiniStack sync reserved concurrency=1')
 PY
