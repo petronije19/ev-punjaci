@@ -1,4 +1,8 @@
 """Compare expanded POIs with a compact POI/reference-data join."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import json
 import pathlib
 import urllib.parse

@@ -46,6 +46,14 @@
         <div id="map" role="region" aria-label="Mapa punjača u Srbiji" tabindex="0"></div>
       </section>
     </main>
+    <dialog id="charger-details" aria-labelledby="details-heading">
+      <header class="details-header">
+        <h2 id="details-heading">Detalji punjača</h2>
+        <form method="dialog"><button>Zatvorite detalje</button></form>
+      </header>
+      <p id="details-status" role="status" aria-live="polite"></p>
+      <div id="details-content"></div>
+    </dialog>
     <footer class="site-footer">
       <p>Podaci: <a href="https://openchargemap.org" target="_blank" rel="noopener noreferrer">Open Charge Map</a>
         · Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>

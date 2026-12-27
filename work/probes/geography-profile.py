@@ -1,4 +1,8 @@
 """Exploratory calculations, separate from future tested application code."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import csv
 import hashlib
 import json

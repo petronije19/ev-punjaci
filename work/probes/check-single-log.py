@@ -1,4 +1,8 @@
 """One actual invocation must produce one completion event in MiniStack logs."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import base64
 import json
 import time

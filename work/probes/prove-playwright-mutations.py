@@ -1,4 +1,8 @@
 """Temporarily break three behaviors, require failure, and always restore bytes."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 from pathlib import Path
 import subprocess
 import sys

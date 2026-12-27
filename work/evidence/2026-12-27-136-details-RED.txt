@@ -1,0 +1,316 @@
+UTC=2026-12-27T22:26:45.551297+00:00
+command=['bash', 'scripts/e2e.sh', 'details']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-1bb22f42ac6c Creating 
+ Container hello-lambda-e2e-run-1bb22f42ac6c Created 
+
+Running 8 tests using 2 workers
+
+  ✘  1 [racunar] › e2e/details.spec.js:30:1 › details preserve missing zero and untrusted text without unsafe links (30.1s)
+  ✘  2 [racunar] › e2e/details.spec.js:6:1 › real detail endpoint shows stored connectors price and source (30.1s)
+  ✘  4 [racunar] › e2e/details.spec.js:54:3 › details explain HTTP 500 without exposing server text (30.1s)
+  ✘  3 [racunar] › e2e/details.spec.js:54:3 › details explain HTTP 404 without exposing server text (30.1s)
+  ✘  6 [telefon] › e2e/details.spec.js:30:1 › details preserve missing zero and untrusted text without unsafe links (30.2s)
+  ✘  5 [telefon] › e2e/details.spec.js:6:1 › real detail endpoint shows stored connectors price and source (30.2s)
+  ✘  7 [telefon] › e2e/details.spec.js:54:3 › details explain HTTP 404 without exposing server text (30.2s)
+  ✘  8 [telefon] › e2e/details.spec.js:54:3 › details explain HTTP 500 without exposing server text (30.2s)
+
+
+  1) [racunar] › e2e/details.spec.js:6:1 › real detail endpoint shows stored connectors price and source 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for response "http://c2705555.execute-api.localhost:4566/charge…"
+    ============================================================
+
+       8 |   const id = data.chargers[0].chargerId;
+       9 |   await openPopup(page, id);
+    > 10 |   const response = page.waitForResponse(apiUrl + "/chargers/" + id);
+         |                         ^
+      11 |   await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+      12 |   const result = await response;
+      13 |   expect(result.status()).toBe(200);
+        at /app/e2e/details.spec.js:10:25
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+       9 |   await openPopup(page, id);
+      10 |   const response = page.waitForResponse(apiUrl + "/chargers/" + id);
+    > 11 |   await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                         ^
+      12 |   const result = await response;
+      13 |   expect(result.status()).toBe(200);
+      14 |   const { charger } = await result.json();
+        at /app/e2e/details.spec.js:11:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-racunar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-racunar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-racunar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-racunar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [racunar] › e2e/details.spec.js:30:1 › details preserve missing zero and untrusted text without unsafe links 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+      35 |   await page.route(apiUrl + "/chargers/901", (route) => fulfill(route, { charger }));
+      36 |   await openPopup(page, "901");
+    > 37 |   await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                         ^
+      38 |   const dialog = page.getByRole("dialog", { name: "Detalji punjača", exact: true });
+      39 |   await expect(dialog.getByRole("heading", { name: charger.title, exact: true })).toBeVisible();
+      40 |   await expectField(dialog, "Cena", "N/A");
+        at /app/e2e/details.spec.js:37:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-racunar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-racunar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-racunar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-racunar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [racunar] › e2e/details.spec.js:54:3 › details explain HTTP 404 without exposing server text ──
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+      56 |     await page.route(apiUrl + "/chargers/901", (route) => fulfill(route, { message: "private detail" }, status));
+      57 |     await openPopup(page, "901");
+    > 58 |     await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                           ^
+      59 |     const dialog = page.getByRole("dialog", { name: "Detalji punjača", exact: true });
+      60 |     await expect(dialog.getByRole("status")).toContainText(status === 404 ? "nije pronađen" : "Pokušajte ponovo");
+      61 |     await expect(dialog).not.toContainText("private detail");
+        at /app/e2e/details.spec.js:58:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-racunar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-racunar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-racunar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-racunar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [racunar] › e2e/details.spec.js:54:3 › details explain HTTP 500 without exposing server text ──
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+      56 |     await page.route(apiUrl + "/chargers/901", (route) => fulfill(route, { message: "private detail" }, status));
+      57 |     await openPopup(page, "901");
+    > 58 |     await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                           ^
+      59 |     const dialog = page.getByRole("dialog", { name: "Detalji punjača", exact: true });
+      60 |     await expect(dialog.getByRole("status")).toContainText(status === 404 ? "nije pronađen" : "Pokušajte ponovo");
+      61 |     await expect(dialog).not.toContainText("private detail");
+        at /app/e2e/details.spec.js:58:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-racunar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-racunar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-racunar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-racunar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [telefon] › e2e/details.spec.js:6:1 › real detail endpoint shows stored connectors price and source 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for response "http://c2705555.execute-api.localhost:4566/charge…"
+    ============================================================
+
+       8 |   const id = data.chargers[0].chargerId;
+       9 |   await openPopup(page, id);
+    > 10 |   const response = page.waitForResponse(apiUrl + "/chargers/" + id);
+         |                         ^
+      11 |   await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+      12 |   const result = await response;
+      13 |   expect(result.status()).toBe(200);
+        at /app/e2e/details.spec.js:10:25
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+       9 |   await openPopup(page, id);
+      10 |   const response = page.waitForResponse(apiUrl + "/chargers/" + id);
+    > 11 |   await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                         ^
+      12 |   const result = await response;
+      13 |   expect(result.status()).toBe(200);
+      14 |   const { charger } = await result.json();
+        at /app/e2e/details.spec.js:11:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-telefon/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-telefon/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-telefon/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-real-detail-endpoi-bbac0-connectors-price-and-source-telefon/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [telefon] › e2e/details.spec.js:30:1 › details preserve missing zero and untrusted text without unsafe links 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+      35 |   await page.route(apiUrl + "/chargers/901", (route) => fulfill(route, { charger }));
+      36 |   await openPopup(page, "901");
+    > 37 |   await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                         ^
+      38 |   const dialog = page.getByRole("dialog", { name: "Detalji punjača", exact: true });
+      39 |   await expect(dialog.getByRole("heading", { name: charger.title, exact: true })).toBeVisible();
+      40 |   await expectField(dialog, "Cena", "N/A");
+        at /app/e2e/details.spec.js:37:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-telefon/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-telefon/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-telefon/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-details-preserve-m-5d0b9-d-text-without-unsafe-links-telefon/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [telefon] › e2e/details.spec.js:54:3 › details explain HTTP 404 without exposing server text ──
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+      56 |     await page.route(apiUrl + "/chargers/901", (route) => fulfill(route, { message: "private detail" }, status));
+      57 |     await openPopup(page, "901");
+    > 58 |     await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                           ^
+      59 |     const dialog = page.getByRole("dialog", { name: "Detalji punjača", exact: true });
+      60 |     await expect(dialog.getByRole("status")).toContainText(status === 404 ? "nije pronađen" : "Pokušajte ponovo");
+      61 |     await expect(dialog).not.toContainText("private detail");
+        at /app/e2e/details.spec.js:58:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-telefon/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-telefon/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-telefon/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-details-explain-HT-547ed-ithout-exposing-server-text-telefon/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [telefon] › e2e/details.spec.js:54:3 › details explain HTTP 500 without exposing server text ──
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Više detalja', exact: true })
+
+
+      56 |     await page.route(apiUrl + "/chargers/901", (route) => fulfill(route, { message: "private detail" }, status));
+      57 |     await openPopup(page, "901");
+    > 58 |     await page.getByRole("button", { name: "Više detalja", exact: true }).click();
+         |                                                                           ^
+      59 |     const dialog = page.getByRole("dialog", { name: "Detalji punjača", exact: true });
+      60 |     await expect(dialog.getByRole("status")).toContainText(status === 404 ? "nije pronađen" : "Pokušajte ponovo");
+      61 |     await expect(dialog).not.toContainText("private detail");
+        at /app/e2e/details.spec.js:58:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-telefon/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-telefon/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-telefon/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-232648-937054714/details-details-explain-HT-f6921-ithout-exposing-server-text-telefon/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8 failed
+    [racunar] › e2e/details.spec.js:6:1 › real detail endpoint shows stored connectors price and source 
+    [racunar] › e2e/details.spec.js:30:1 › details preserve missing zero and untrusted text without unsafe links 
+    [racunar] › e2e/details.spec.js:54:3 › details explain HTTP 404 without exposing server text ───
+    [racunar] › e2e/details.spec.js:54:3 › details explain HTTP 500 without exposing server text ───
+    [telefon] › e2e/details.spec.js:6:1 › real detail endpoint shows stored connectors price and source 
+    [telefon] › e2e/details.spec.js:30:1 › details preserve missing zero and untrusted text without unsafe links 
+    [telefon] › e2e/details.spec.js:54:3 › details explain HTTP 404 without exposing server text ───
+    [telefon] › e2e/details.spec.js:54:3 › details explain HTTP 500 without exposing server text ───
+
+
+exit=1

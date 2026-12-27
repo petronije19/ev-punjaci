@@ -1,4 +1,8 @@
 """Observe two real scheduled completions; never invokes the function."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import datetime
 import time
 

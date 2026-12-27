@@ -1,0 +1,8 @@
+UTC=2026-12-27T22:27:30.907765+00:00
+command=['bash', '-c', 'docker compose exec -T -e PYTHONOPTIMIZE=0 ministack python - < work/probes/check-details-runtime.py']
+existing ID 107451 HTTP 404
+Traceback (most recent call last):
+  File "<stdin>", line 42, in <module>
+AssertionError
+
+exit=1
