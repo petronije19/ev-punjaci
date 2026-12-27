@@ -131,3 +131,5 @@ https://github.com/Leaflet/Leaflet.markercluster
 Odobren Leaflet plugin, MIT, spiderfy za preklopljene markere; pin1.5.3 proveriti iz paketa pre implementacije.
 https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html
 GetItem koristi primarni ključ; odsustvo Item znači404, ne400. Posebna funkcija i uloga samo GetItem.
+
+Markercluster1.5.3: web alat nije otvorio raw/unpkg URL, zatim zvanični npm paket preuzet urllib-om. README/package.json/MIT-LICENCE pročitani iz ignorisanog vendor foldera;1.5.3 potvrđen, SRI128 iz stvarnih bajtova. Prilagođen iconCreateFunction znači da Default.css nije potreban (README). Bez animacije i bez removeOutsideVisibleBounds: mali keš, jednostavniji i stabilan pristupačan prikaz celog rezultata.

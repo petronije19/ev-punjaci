@@ -82,3 +82,5 @@ Prvi pokušaj82 (ime planiranoGREEN, stvarni izlazexit1 sačuvan) nije mogao npm
 Provereno: 119 RED reproduces zoom controls covering the popup heading; popup pane700 below controls800. CSS popup pane850, regression checks elementFromPoint at the title. Targeted screenshot waits fade/autopan, not a fixed delay. 120 records final result.
 
 120 exit1: pokušaj popup z-index850 nije pomogao jer Leaflet map-pane pravi roditeljski stacking context. Prethodna pretpostavka da je CSS sloj dovoljan nije potvrđena. Uklonjen taj pokušaj; rezervisan prostor za zoom pomoću autoPanPaddingTopLeft i odgovarajuće maksimalne širine/visine. Test119 ostao identičan. 121 ciljana provera/slike.
+
+131: klaster prelazi uz map zoom animaciju privremeno predstavljali stare i noveID istovremeno; fade starog popup-a ostavljao2article, a izbor samo vidljivog pojedinačnog markera nije radio kad su svi grupisani. Produkcija isključuje zoom/fade/marker animacije, testovi otvaraju isti APIID kroz grupu. Podaci/očekivaniID ostali isti;132 ciljani dokaz.

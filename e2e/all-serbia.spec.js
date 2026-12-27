@@ -1,4 +1,4 @@
-import { test, expect, openRealPage, apiUrl, heading, countPattern, markers,
+import { test, expect, openRealPage, apiUrl, heading, countPattern, mapIds, markers,
   controlled, fixture, fulfill } from "./helpers.js";
 
 test("national view matches the real API and can return to town search", async ({ page }) => {
@@ -10,7 +10,7 @@ test("national view matches the real API and can return to town search", async (
   const data = await result.json();
   await expect(heading(page)).toHaveText("Rezultati za: Cela Srbija");
   await expect(page.getByText(countPattern(data.count))).toBeVisible();
-  expect((await markers(page).evaluateAll((nodes) => nodes.map((n) => n.dataset.chargerId))).sort())
+  expect(await mapIds(page))
     .toEqual(data.chargers.map((c) => c.chargerId).sort());
   await page.getByLabel("Grad", { exact: true }).fill("Zemun");
   await page.getByLabel("Grad", { exact: true }).press("Enter");

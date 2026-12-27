@@ -1,10 +1,13 @@
-# Faza6: Cela Srbija završena
+# Faza6: grupisanje završeno
 
-UI PR7 spojen u main b1d61e5. Integraciona grana feature/stage-six ne ide u main.
-feature/all-serbia: RED124b Python i124browser; GREEN125 ciljano,126 puni194Python/46Node/68Playwright + pravi API/Scan/IAM/raspored60/tajne/hash.
-Sledeći korak: commit/push/PR merge u feature/stage-six odobren; zatim feature/marker-clusters, prvo testovi.
-Potom zasebni charger-details. Posle svakog proširenja puni suite jednom, commit/push i HANDOFF.
-.env i lokalni dnevnici ostaju vanGit-a. Nema host instalacija. App pokrenut60min.
-Komanda: bash scripts/proveri.sh (konačna start/README prihvaćenost tek faza7).
-URL: http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566
-Slike novog rasporeda: test-results/20261227-231619-714593536/visual-save-page-and-popup-review-images-{racunar,telefon}/{page,popup}.png
+Main b1d61e5 sadrži odobren UI PR7; faza6 ostaje u feature/stage-six.
+Cela Srbija243ef11, PR8 merge d5c07a5. Sada feature/marker-clusters:
+RED130;131exit1 sačuvan;132ciljanoGREEN;134puni195Python/46Node/72Playwright +API/IAM/hash/tajne exit0.
+Plugin1.5.3 CDN/MIT/SRI128, bez novog hostpaketa. Merenje127:0istihkoordinata/128zapisa.
+Kontrolisani browser dokazuje3različitaID istihkoordinata i pristup svakom.
+Stari testovi prilagođeni samo grupisanom rasporedu, istiAPIID/count zahtevi.
+Sledeće: commit/push/merge ovog proširenja samo u integracionu granu, pa feature/charger-details REDtestovi.
+Nakon detalja: puni suite jednom, commit/push/merge samo integration, otvoren final PR ka main bez merge-a. Stati posle6.
+App ostaje pokrenut60min; .env se ne čita. AI_USAGE/defense lokalni.
+Komanda bash scripts/proveri.sh. Konačna start/README prihvaćenost tek7.
+URL http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566

@@ -16,16 +16,28 @@ function setStatus(message, state) {
   document.querySelector("#map").setAttribute("aria-busy", state === "loading");
 }
 
-if (!window.L) {
+if (!window.L || !L.markerClusterGroup) {
   resultCount.textContent = "Mapa nije dostupna";
   setStatus("Mapa nije učitana. Proverite internet vezu i osvežite stranicu.", "error");
 } else {
-  const map = L.map("map", { scrollWheelZoom: true }).setView(SERBIA_CENTER, 7);
+  const map = L.map("map", {
+    scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false,
+  }).setView(SERBIA_CENTER, 7);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 19,
   }).addTo(map);
-  const markers = L.featureGroup().addTo(map);
+  const markers = L.markerClusterGroup({
+    animate: false, showCoverageOnHover: false, removeOutsideVisibleBounds: false,
+    spiderfyDistanceMultiplier: 1.5,
+    iconCreateFunction(cluster) {
+      const label = document.createElement("span");
+      label.textContent = cluster.getChildCount();
+      label.setAttribute("aria-label", `Grupa od ${cluster.getChildCount()} punjača`);
+      label.dataset.chargerIds = cluster.getAllChildMarkers().map((m) => m.options.chargerId).join(" ");
+      return L.divIcon({ html: label, className: "charger-cluster", iconSize: [44, 44] });
+    },
+  }).addTo(map);
 
   function showChargers(data) {
     markers.clearLayers();
@@ -38,23 +50,25 @@ if (!window.L) {
         iconSize: [32, 38], iconAnchor: [16, 38], popupAnchor: [0, -35],
       });
       const marker = L.marker([charger.latitude, charger.longitude], {
-        icon, title: valueLabel(charger.title), keyboard: true,
+        icon, title: valueLabel(charger.title), keyboard: true, chargerId: charger.chargerId,
       }).bindPopup(popupFor(charger), {
         maxWidth: Math.min(310, map.getSize().x - 110), minWidth: 220,
         autoPanPaddingTopLeft: [65, 100], autoPanPaddingBottomRight: [10, 10],
         maxHeight: Math.max(120, Math.min(440, map.getSize().y - 150)),
       });
-      marker.addTo(markers);
-      const element = marker.getElement();
-      element.dataset.chargerId = charger.chargerId;
-      // Handle button keys directly instead of relying on legacy keypress.
-      element.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          marker.openPopup();
-        }
+      // Clustered children receive a DOM element only when they become visible.
+      marker.on("add", () => {
+        const element = marker.getElement();
+        element.dataset.chargerId = charger.chargerId;
+        element.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            marker.openPopup();
+          }
+        });
+        element.setAttribute("aria-label", `Detalji punjača: ${valueLabel(charger.title)}`);
       });
-      element.setAttribute("aria-label", `Detalji punjača: ${valueLabel(charger.title)}`);
+      marker.addTo(markers);
     }
     if (markers.getLayers().length) {
       map.fitBounds(markers.getBounds(), { padding: [45, 45], maxZoom: 13 });
