@@ -199,3 +199,11 @@ Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.09
 
 - Stage5 PR5 is open; core app commit a91de72 passed fresh-clone startup twice (87/88) and integrity89. Temporary clone/env/package output was removed. Docker cannot see this sandbox/tmp bind (85/86), so disposable clones use ignored work/.local.
 - Stronger Enter regression75 first failed; explicit input keydown/requestSubmit with !isComposing fixed it. Identical test76hash passes78. The final checker includes both real browser cases and stable screenshots;90exit0.
+
+## Current authorization: Playwright and stage6
+- Student180227 passed and Petar manually checked the page on his laptop. PR5 merge is authorized.
+- @playwright/test is approved as an exactly pinned devDependency with the exact matching official Docker image; nothing new installs on the host. Research locators/assertions/projects/webServer/trace/Docker before implementation.
+- Use e2e/ desktop/mobile projects, role/label locators, auto-waiting assertions, zero retries, no skip/only/waitForTimeout. Use the actual S3/API *.localhost origins in the container. Stub OSM tiles locally and retain failure traces/screenshots outside Git. Compare real data dynamically, never freeze source counts.
+- Playwright gets its own branch/PR and stays outside main pending review. Seed a stage6 integration branch from it. Each approved extension gets a child branch/PR, test first, and may merge into stage6 automatically after tests/secrets. Do not merge stage6 into main.
+- Extension order now: BetterTown already complete; AllSerbia, Leaflet.markercluster (exact CDN pin), ChargerDetails. Only approved libraries may be added.
+- Stop after stage6; leave local app running. Journals remain local and learning29.12 never blocks commits.
