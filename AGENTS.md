@@ -183,8 +183,27 @@ the student has explained every part without help.
 
 Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.099UTC, razmak300.02s, oba128bezgreške. Deploy24 i runtime25 potvrđuju povratak na rate60minutes i reservedConcurrency1. Role/schema26 potvrđuje Sync samoScan+BatchWriteItem na chargers-local; to nije AWS enforcement test. Faza3 spremna za nezavisnu Petrovuproveru; radna grana se commituje/pushuje bez merge-a u main po novom pravilu. Faza4 dalje zasebno, API pre UI-ja.
 
-## Current stop after stage4
-- Stage3 feature/sync-chargers PR2 targets main; stage4 feature/chargers-api targets feature/sync-chargers. They are intentionally stacked and unmerged pending Petar's check.
-- Verified command for both: bash work/check-stages-three-four.sh. Expected178tests,128cached,29identicalBeograd/Cyrillic/Zemun results, Palilula400 explanation, properCORS, default60. Evidence35.
-- Original stage2 hashes51 stay unchanged; stage3 current17, stage4current27. Independent handler review is pending, ready prompt work/review-prompts.md.
-- Do not begin stage5 now. Local AI_USAGE/defense stay ignored and untracked; preserve them and keep a backup before any branch transition involving historical tracked versions.
+## Current stage5 instructions (Petar, 2026-12-27)
+- Student40 ends with exit=0. Claude read the stages3/4 functions/serverless/scripts diff without executing code; approved corrections A are commit dbaaa68.
+- PR2 merged into main. CLI retarget of PR3 failed; PR3 merged into its former base. Follow-up PR4 brought the same approved code into main without rewriting history. Base main is bd5386f.
+- Current branch feature/charger-map is stage5. Commit/push autonomously after tests/secrets; do not merge stage5. Stop after page/S3/browser verification.
+- Public ID parser: charger_data.parse_charger_id. Logger uses an existing ancestor handler or one stdout handler, avoiding duplicate root output.
+- scripts/sync-schedule.cjs validates positive whole minutes before deployment and generates singular1/plural5/60. Actual MiniStack values verified, restored60.
+- Temporary checks live in work/: check-stages-three-four.sh and check-stage-five.sh. Stage7 must consolidate a permanent checker and include set-local-concurrency.sh in the start flow.
+- Minimal pokreni.sh now covers the required single-command startup; it includes the concurrency workaround through bin/npm deploy. Starts70/72 pass; fresh clone87/88 passed twice and89 stayed clean. Stage7 still repeats the final rehearsal after extensions.
+- Page: defaultBeograd, safe DOM popups, full/partialQuantity distinction, source town and coordinates label, explicit keyboard Enter/Space, request counter checked after JSON.
+- S3 address must include /index.html?api=... because bare MiniStack bucket root gives a REST listing. ./bin/npm run url prints the complete address.
+- Tests: docker compose --profile test run --rm test (188 Python); ./bin/npm test (46 Node). Browser uses existing Chrome159/Node22 CDP only, with no new dependency. Full check: bash work/check-stage-five.sh (automatically saves caller evidence).
+- Hash manifests51/17/27/41/55/64/69 remain unchanged. Browser71 passed, stable desktop/mobile screenshots73 inspected; combined90 exit0.
+- Existing evidence is immutable. Local docs/AI_USAGE.md and work/defense.md stay ignored and untracked. Record new review as a claim from Petar, never invent student checks or independent execution.
+
+- Stage5 PR5 is open; core app commit a91de72 passed fresh-clone startup twice (87/88) and integrity89. Temporary clone/env/package output was removed. Docker cannot see this sandbox/tmp bind (85/86), so disposable clones use ignored work/.local.
+- Stronger Enter regression75 first failed; explicit input keydown/requestSubmit with !isComposing fixed it. Identical test76hash passes78. The final checker includes both real browser cases and stable screenshots;90exit0.
+
+## Current authorization: Playwright and stage6
+- Student180227 passed and Petar manually checked the page on his laptop. PR5 merge is authorized.
+- @playwright/test is approved as an exactly pinned devDependency with the exact matching official Docker image; nothing new installs on the host. Research locators/assertions/projects/webServer/trace/Docker before implementation.
+- Use e2e/ desktop/mobile projects, role/label locators, auto-waiting assertions, zero retries, no skip/only/waitForTimeout. Use the actual S3/API *.localhost origins in the container. Stub OSM tiles locally and retain failure traces/screenshots outside Git. Compare real data dynamically, never freeze source counts.
+- Playwright gets its own branch/PR and stays outside main pending review. Seed a stage6 integration branch from it. Each approved extension gets a child branch/PR, test first, and may merge into stage6 automatically after tests/secrets. Do not merge stage6 into main.
+- Extension order now: BetterTown already complete; AllSerbia, Leaflet.markercluster (exact CDN pin), ChargerDetails. Only approved libraries may be added.
+- Stop after stage6; leave local app running. Journals remain local and learning29.12 never blocks commits.

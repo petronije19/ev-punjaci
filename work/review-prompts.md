@@ -1,12 +1,22 @@
-# Nezavisan pregled — status i prompt
+# Nezavisan pregled faze 5
 
-Provereno po Petrovoj poruci: Claude je čitanjem pregledao towns.py i charger_data.py i predložio proveru compact detalja, Palilula API objašnjenje, bezbedan link i Zlatibor ograničenje. Novi sync/API još nisu nezavisno pregledani.
+Petar je prijavio Claude čitanje diff-a faza3/4 bez izvršavanja; prihvaćene ispravkeA su urađene.
+Nova stranica/start/upload još nisu nezavisno pregledani.
 
-Prompt za pregled faza3/4, kad se završe:
 ```text
-Pregledaj samo diff feature/sync-chargers prema main i feature/chargers-api prema feature/sync-chargers. Ne menjaj kod/testove. Pročitaj AGENTS, spec/plan/tasks, architecture, research i dokaze27.12, uključujući RED/GREEN i hash manifest. Ne otvaraj .env/.serverless niti lokalne dnevnike bez potrebe.
-Proveri jedan compact=false zahtev/header/timeout, skip i zaštitu poznatihID, rawinvalid i targetdrop strogo>20%, deterministične duplikate, kompletanScan, upsertpredelete i vidljive delimične greške. Proveri scopeIAM obe role, concurrencyworkaround lokalnog CF-a i logove dva prava5min pokretanja/povratak60.
-Za API proveri QueryTownIndex sve stranice, ne Scan; ulaz400/Palilula objašnjenje, unknown200/prazno, greške500 bez internals, Decimal/null/false/0, isti Beograd/Београд/Zemun, CORS samoS3origin/GET, ključ samo u sync. Proveri granicu između budućeg UI-ja i stvarno završenogAPI-ja. Ne traži promenu testova radi prolaza.
-Vrati nalaze sa ozbiljnošću, file:line, reprodukcijom, uticajem i najmanjom ispravkom. Navedi precizan obim pročitanog/izvršenog. Ne tvrdi da je Petar proverio ove faze.
+Uradi nezavisan pregled feature/charger-map prema main; ne menjaj kod/testove. Pročitaj AGENTS,
+docs/ZADATAK, spec/plan/tasks i architecture. Ne otvaraj .env/.serverless ili lokalne dnevnike.
+Pregledaj web/index.html, app.js, charger-view.js, style.css, serverless S3 resources,
+scripts/upload-web.js, pokreni.sh, Node testove i work/browser provere.
+Proveri bezbedan DOM/textContent i http/https URL, N/A/0/Ne, mesta nasprampriključaka, izvorni grad
+i koordinatnu oznaku, oblike0/1/2/5/21, requestcounter posleJSON, loading/empty/Palilula/servererror,
+formulabel/Enter/markerEnterSpace/telefon, OCM/OSM/GeoNames atribucije.
+S3: samoGetObjectobjects policy, MIMEtipovi, upload bezručno kopiranja, index.html javnaadresa;
+MiniStackroot vraćaRESTlisting pa ne pretpostavljaj da je to AWSwebsitebehavior.
+Proveri188Python/46Node i neizmenjene testhash-eve, RED56/57/65/68, GREEN59/62/66/70/72/74,
+browser67failure→71pass,75Enterchangefailure→78pass (isti hash76) i stabilneslike73. Simulirane500/staleJSON nisu stvarnikvarbackend-a.
+Ne predstavljaj unit rezultate kao browser rezultate. Ne menjaj testove radi prolaza.
+Vrati ozbiljnost,file:line,reprodukciju,uticaj i najmanjuispravku. Navedi šta si stvarno čitao/pokrenuo.
+Petar još nije proverio ovu fazu i ona se ne spaja u main bez njegove provere.
 ```
-Gemini nije korišćen; ovaj prompt nije izvršen.
+Ovaj prompt nije izvršen u našem okruženju.

@@ -1,38 +1,34 @@
-# Faze 3 i 4: čeka se Petrova provera
+# Faza 5 završena na radnoj grani — čeka Petar
 
-Provereno 27.12: faza 2 je spojena kroz PR #1 nakon dokaza 55/56 sa exit=0.
-Main je na 6dcb6ea. Faza 3 je commit 53ceaa3 na feature/sync-chargers, PR #2 prema main.
-Faza 4 je na zasebnoj feature/chargers-api, zasnovanoj na grani faze 3.
-Njen PR poredi se sa feature/sync-chargers. Oba nova PR-a ostaju nespojena do Petrove provere.
+Main bd5386f sadrži prethodne faze i ispravkeA. PR2 je spojen prvo; neuspeh gh retarget-a doveo je
+do spajanja PR3 u njegovu staru granu. Dodatni PR4 preneo je isti odobren kod u main bez menjanja istorije.
+Greška i ispravka su objašnjene Petru i zabeležene. Ne ponavljati lanac mutacija bez fail-fast.
+Faza5 je feature/charger-map, commit a91de72 i dopunski dokazni commit; PR5 OPEN, ne spajati.
 
-Faza 3: 153 unit testa prolaze (18), RED 02/09, aktuelni hash 17.
-Jedan OCM zahtev sa compact=false i maxresults=10000 popunio je 128 punjača:
-57 gradova iz teksta, 69 iz koordinata, 2 nepoznata. Merenja 04b/21/23b proveravaju detalje,
-iste gradove i Quantity svakog priključka; nema nove biblioteke. Stvarni DynamoDB test 13 proverava
-zaštite i brisanje, 22 paginaciju. Dva automatska poziva u 19 završena su u 15:45:50.079 i
-15:50:50.099 UTC, razmak 300,02 s, oba sa 128 punjača. Dokazi 24/25 potvrđuju povratak na 60 minuta.
-MiniStack CloudFormation nije primenio konkurentnost 1: bin/npm je sada postavlja i proverava posle deploy-a.
-Eksplicitan stdout logger čuva INFO poruke u CloudWatch-u ovog emulatora.
+Student40 završava exit0. Claude je čitao diff faza3/4 functions/serverless/scripts bez izvršavanja;
+ispravkeA su dbaaa68, Python188/Node13, stvarni1/5/60 i jedan završni log53. Novi UI nije pregledao.
 
-Faza 4: 25 novih testova prvo pada u 28, zatim svih 178 prolazi u 29; hash 27 je isti.
-Query čita sve stranice TownIndex-a. Palilula daje jasnu poruku 400; nepoznat grad 200 i count=0;
-greške baze daju 500 bez internih detalja. Stvarni HTTP dokaz 34: Beograd/Београд/Zemun daju
-istih 29 ID-jeva, potvrđenih i potpunim Scan-om tabele sa 128 zapisa.
-CORS dozvoljava GET samo sa našeg budućeg S3 porekla; tuđem poreklu ne vraća dozvolu, preflight je 204.
-Produkcioni Query pomoćnik pročitao je svih 3.000 probnih zapisa (32). Probna tabela je uklonjena.
-Role (33): sync samo Scan/BatchWriteItem na tabeli, reader samo Query na TownIndex; ključ ima samo sync.
-To su dokazi MiniStack-a i postavljenih politika, ne test potpune AWS IAM izolacije.
+Faza5: početni Beograd, Grad/Pretraži/Enter, Leaflet markeri i izričit Enter/Space za prozorčić,
+DOM textContent/http(s) linkovi, N/A/0/Ne, priključci naspram mesta, originalni i koordinatni grad.
+Jasna stanja i brojač poslednjeg zahteva posle JSON await-a.188Python/46Node, neizmenjeni hash-evi,
+praviS3/API/CORS/Chrome i stabilne desktop/mobile slike73. Inđija78:1marker, N/A izvor,
+koordinatna oznaka,2priključka/2mesta/Ne, Space otvara. Browser75 je prvo otkrio Enter putanju
+koja nije promenila grad, popravljeno explicitrequestSubmit uz !isComposing i preventDefault.
+Prvobitna provera istog Beograda sama nije bila dovoljna, zato checker obavezno ima i različit grad.
 
-Za Petra: bash work/check-stages-three-four.sh. Agentov dokaz 35 ima exit=0.
-Sačuvati sopstvenu proveru kao 40-student-stages-three-four.txt; ona još nije dostavljena.
-Pitanja, objašnjenja i mesta u kodu ostaju u lokalnom work/defense.md za učenje 29.12.
-Oba lokalna dnevnika su ignorisana i nepraćena; pre prelaska preko istorijskih grana sačuvati kopiju.
-Raniji checkout je privremeno uklonio dnevnike: vraćeni su prethodni staged sadržaji iz blobova,
-a novi događaji ponovo zabeleženi. Rezervna kopija je u /tmp/ev-local-journals. Istorija nije prepravljana.
+Minimalna pokreni.sh proverava Docker/.env/tajne, Dockerup/npmci/deploy+concurrency/initialsync/upload.
+Prvi freshclone u/tmp82 je stao jer Docker ne vidi sandbox/tmp: probe85vraća[],86vidiisti lokalni fajl.
+Novi svež klon a91de72 iz GitHub-a u ignorisanom work/.local prošao je87/88 i ostaočist89.
+Privremeni klon i njegov.env/.serverless uklonjeni su automatski; ništa nije ispisalo ključ.
+Završni90 ponovo proverava aplikaciju posle klona i sam pokreće/gasi privremeni Chrome.
+Faza7 ostaje trajni checker, završna proba posle proširenja i učenje/odbrana. Nema novih biblioteka.
 
-Stati posle faze 4. Mapa, S3, provera browsera, sva proširenja, jedna start komanda i novi klon još slede.
-Za fazu 5: tražiti Beograd/Niš kada korisnik unese samo Palilula; provider URL pretvarati u link samo
-za http:// ili https://; koristiti textContent i označiti koordinatno procenjen grad.
-Tekst Zlatibor može dati drugačiji grad od obližnjeg fallback-a Čajetina; prag 15 km ostaje, bez ID izuzetaka.
-Claude je po Petrovoj prijavi čitao towns.py/charger_data.py i ranije dokumente/merenja, ne nove handlere.
-Gotov prompt za pregled je u work/review-prompts.md. Ne izmišljati pregled ili Petrovu proveru.
+URL trenutnog emulatora:
+http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566
+/index.html je obavezan zbog MiniStack rootlisting-a; ./bin/npm run url otkriva novi APIID posle restarta.
+MiniStack/StackDeck ostaju pokrenuti,128punjača,29Beograd,raspored60min,concurrency1.
+
+Petrova komanda: bash work/check-stage-five.sh. Automatski čuva izlaz i exitcode uwork/evidence/...student-stage-five.txt.
+Ručno proveriti prema manual-checks.md. Novi studentUI dokaz još nije dostavljen; ne izmišljati ga.
+LokalniAI_USAGE/defense su ignorisani/nepraćeni, backup/tmp/ev-local-journals. Prompt za Claude u review-prompts.md nijeizvršen.
+Stati posle5, ne počinjati6 niti spajatiPR5 bez sledećeg odobrenja.

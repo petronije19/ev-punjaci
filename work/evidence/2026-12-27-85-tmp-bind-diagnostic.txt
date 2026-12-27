@@ -1,0 +1,5 @@
+UTC=2026-12-27T16:41:06.006014+00:00
+command=['docker', 'run', '--rm', '-v', '/tmp/ev-bind-probe.wb1dZ5:/probe:ro', 'node:22-alpine', 'node', '-p', 'require("node:fs").readdirSync("/probe")']
+[]
+
+exit=0

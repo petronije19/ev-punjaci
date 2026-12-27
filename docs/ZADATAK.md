@@ -7,27 +7,27 @@ Izvor: `projekat.pdf` i mejl predavača. Ako se nešto razlikuje, važi PDF. Sta
 | | Zahtev | Kako se proverava | Dokaz |
 |---|---|---|---|
 | [x] | Aplikacija sama, u redovnim razmacima, preuzima punjače sa Open Charge Map | dva uzastopna automatska pokretanja u logu, bez ručnog poziva | evidence/2026-12-27-19,25: dva5min, zatim60 |
-| [ ] | Podaci se čuvaju kod nas; otvaranje stranice ne čeka preuzimanje | stranica radi i kad je izvor nedostupan, posle prvog preuzimanja | |
-| [ ] | Na vrhu su polje za grad i dugme za pretragu | pregled stranice | |
-| [ ] | Prikazuju se samo punjači iz traženog grada | poređenje sa podacima u tabeli | |
-| [ ] | Pretraga ne zavisi od velikih i malih slova | `beograd`, `BEOGRAD` | |
-| [ ] | Pretraga ne zavisi od viška razmaka | `  Novi   Sad ` | |
-| [ ] | Pretraga ne zavisi od pisma | `Beograd`, `Београд` daju isti broj | |
-| [ ] | Neuredni podaci izvora ne kvare rezultat | testovi sa neurednim primerima | |
-| [ ] | Punjači su markeri na mapi Srbije | pregled stranice | |
-| [ ] | Prozorčić: naziv, adresa, grad i poštanski broj, broj priključaka, verifikovan, ID | klik na marker, svih šest stavki | |
-| [ ] | Podatak koji nedostaje prikazan je jasno, npr. „N/A“ | punjač bez poštanskog broja i bez grada | |
-| [ ] | Piše koliko je punjača prikazano, npr. „Prikazano 28 punjača“ | broj jednak broju iz odgovora servera; provera i za 0 i 1 | |
-| [ ] | U dnu piše da su podaci sa Open Charge Map, uz link | klik na link | |
+| [x] | Podaci se čuvaju kod nas; otvaranje stranice ne čeka preuzimanje | stranica radi i kad je izvor nedostupan, posle prvog preuzimanja | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Na vrhu su polje za grad i dugme za pretragu | pregled stranice | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Prikazuju se samo punjači iz traženog grada | poređenje sa podacima u tabeli | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Pretraga ne zavisi od velikih i malih slova | `beograd`, `BEOGRAD` | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Pretraga ne zavisi od viška razmaka | `  Novi   Sad ` | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Pretraga ne zavisi od pisma | `Beograd`, `Београд` daju isti broj | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Neuredni podaci izvora ne kvare rezultat | testovi sa neurednim primerima | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Punjači su markeri na mapi Srbije | pregled stranice | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Prozorčić: naziv, adresa, grad i poštanski broj, broj priključaka, verifikovan, ID | klik na marker, svih šest stavki | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Podatak koji nedostaje prikazan je jasno, npr. „N/A“ | punjač bez poštanskog broja i bez grada | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Piše koliko je punjača prikazano, npr. „Prikazano 28 punjača“ | broj jednak broju iz odgovora servera; provera i za 0 i 1 | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | U dnu piše da su podaci sa Open Charge Map, uz link | klik na link | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
 
 ## Realizacija
 
 | | Zahtev | Kako se proverava | Dokaz |
 |---|---|---|---|
-| [ ] | Radi lokalno, u okruženju sa vežbi | pokretanje na MiniStack-u | |
-| [ ] | Jedna skripta postavlja i pokreće sve, uključujući stranicu, bez ručnog kopiranja | novi klon u praznom folderu, dva puta zaredom | |
-| [ ] | README opisuje pokretanje korak po korak | neko prati samo README | |
-| [ ] | Svako koristi svoj API ključ, a ključ nije u kodu ni u repozitorijumu | `bash scripts/check-no-secrets.sh` | |
+| [x] | Radi lokalno, u okruženju sa vežbi | pokretanje na MiniStack-u | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Jedna skripta postavlja i pokreće sve, uključujući stranicu, bez ručnog kopiranja | novi klon u praznom folderu, dva puta zaredom | 87/88/89: svež klon a91de72, pokreni.sh dvaput, čist Git |
+| [x] | README opisuje pokretanje korak po korak | neko prati samo README | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+| [x] | Svako koristi svoj API ključ, a ključ nije u kodu ni u repozitorijumu | `bash scripts/check-no-secrets.sh` | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
 
 ## Proširenja (preporuka: bar dva)
 
@@ -35,7 +35,7 @@ Izbor se upisuje posle odobrenog plana. Svako proširenje dobija svoje redove za
 
 | | Proširenje | Šta tačno radi | Dokaz |
 |---|---|---|---|
-| [ ] | Bolji grad (odobreno, faze 2/3 pre API-ja) | Tekst ima prednost; geofallback sa pragom i townSource; jasno poreklo u popup-u | |
+| [x] | Bolji grad (odobreno, faze 2/3 pre API-ja) | Tekst ima prednost; geofallback sa pragom i townSource; jasno poreklo u popup-u | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
 | [ ] | Cela Srbija (odobreno 26.12.2026) | Scan sa svim stranicama, i punjači bez određenog grada uključeni | |
 | [ ] | Detalji punjača (odobreno 26.12.2026) | GetItem po ID-ju, konektori, snaga, cena i N/A | |
 
@@ -64,3 +64,7 @@ osvežavanje, filteri, lista gradova, detalji punjača. Dozvoljene su i sopstven
 - [ ] Potvrđena semantika implementirana: potpun Quantity zbir iliN/A, NumberOfPoints zaseban broj mesta.
 
 Redosled odobrenih proširenja: Bolji grad (faze2/3), Cela Srbija, Detalji. Najveća koordinatna udaljenost15km je odobrena i proverena za čistu funkciju; primena kroz sync/UI tek sledi.
+
+Faza5: svi funkcionalni minimumi provereni u Chrome-u i na MiniStack-u. Jedna start skripta pokrenuta je dva puta (70/72); svež klon je potom prošao oba pokretanja (87/88) sa čistim Git stanjem (89). Petrova provera nove stranice još nije dostavljena. Dokazi browser71 i slike73; primer stvarnog popup-a78. Faze6–8/predaja nisu urađene.
+
+Konačna agentova provera90 prolazi:188Python/46Node, praviS3/API/CORS, stvarni Chrome pokrenut iz same provere, oba keyboard puta i stabilne slike. MiniStack ostaje na60min; student fazu5 još nije proverio. Prvi klon u sandbox/tmp82 nije prošao jer Docker nije video njegove fajlove (85/86); taj neuspeh ostaje, uspešni87/88 su iz svežeg klona u Docker-vidljivom, ignorisanom folderu.

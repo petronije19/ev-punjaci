@@ -1,0 +1,438 @@
+UTC=2026-12-27T16:38:37.153642+00:00
+command=['bash', 'work/check-stage-five.sh', '--run']
+ Container hello-lambda-test-run-24316af816af Creating 
+ Container hello-lambda-test-run-24316af816af Created 
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.5, pluggy-1.5.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 188 items
+
+tests/test_charger_data.py ..................................            [ 18%]
+tests/test_get_chargers.py .........................                     [ 31%]
+tests/test_review_fixes.py ..........                                    [ 36%]
+tests/test_sync_chargers.py ......................                       [ 48%]
+tests/test_towns.py .................................................... [ 76%]
+.............................................                            [100%]
+
+============================= 188 passed in 0.31s ==============================
+
+> ev-chargers@1.0.0 test
+> node --test tests/test*.cjs tests/test*.mjs
+
+TAP version 13
+# Subtest: schedule 1 becomes rate(1 minute)
+ok 1 - schedule 1 becomes rate(1 minute)
+  ---
+  duration_ms: 1.589403
+  type: 'test'
+  ...
+# Subtest: schedule 5 becomes rate(5 minutes)
+ok 2 - schedule 5 becomes rate(5 minutes)
+  ---
+  duration_ms: 0.208932
+  type: 'test'
+  ...
+# Subtest: schedule 60 becomes rate(60 minutes)
+ok 3 - schedule 60 becomes rate(60 minutes)
+  ---
+  duration_ms: 0.092395
+  type: 'test'
+  ...
+# Subtest: schedule 01 becomes rate(1 minute)
+ok 4 - schedule 01 becomes rate(1 minute)
+  ---
+  duration_ms: 0.078666
+  type: 'test'
+  ...
+# Subtest: invalid interval "" stops configuration
+ok 5 - invalid interval "" stops configuration
+  ---
+  duration_ms: 0.640262
+  type: 'test'
+  ...
+# Subtest: invalid interval "0" stops configuration
+ok 6 - invalid interval "0" stops configuration
+  ---
+  duration_ms: 0.826702
+  type: 'test'
+  ...
+# Subtest: invalid interval "-1" stops configuration
+ok 7 - invalid interval "-1" stops configuration
+  ---
+  duration_ms: 0.189267
+  type: 'test'
+  ...
+# Subtest: invalid interval "1.5" stops configuration
+ok 8 - invalid interval "1.5" stops configuration
+  ---
+  duration_ms: 0.094487
+  type: 'test'
+  ...
+# Subtest: invalid interval "abc" stops configuration
+ok 9 - invalid interval "abc" stops configuration
+  ---
+  duration_ms: 0.276562
+  type: 'test'
+  ...
+# Subtest: invalid interval " 5" stops configuration
+ok 10 - invalid interval " 5" stops configuration
+  ---
+  duration_ms: 0.443515
+  type: 'test'
+  ...
+# Subtest: invalid interval "5 minutes" stops configuration
+ok 11 - invalid interval "5 minutes" stops configuration
+  ---
+  duration_ms: 0.200387
+  type: 'test'
+  ...
+# Subtest: invalid interval "1e2" stops configuration
+ok 12 - invalid interval "1e2" stops configuration
+  ---
+  duration_ms: 0.113323
+  type: 'test'
+  ...
+# Subtest: Serverless resolves the validated expression before deployment
+ok 13 - Serverless resolves the validated expression before deployment
+  ---
+  duration_ms: 0.388534
+  type: 'test'
+  ...
+# Subtest: correct ContentType for index.html
+ok 14 - correct ContentType for index.html
+  ---
+  duration_ms: 1.119473
+  type: 'test'
+  ...
+# Subtest: correct ContentType for style.css
+ok 15 - correct ContentType for style.css
+  ---
+  duration_ms: 0.114748
+  type: 'test'
+  ...
+# Subtest: correct ContentType for app.js
+ok 16 - correct ContentType for app.js
+  ---
+  duration_ms: 0.0796
+  type: 'test'
+  ...
+# Subtest: correct ContentType for data.json
+ok 17 - correct ContentType for data.json
+  ---
+  duration_ms: 0.086919
+  type: 'test'
+  ...
+# Subtest: correct ContentType for icon.svg
+ok 18 - correct ContentType for icon.svg
+  ---
+  duration_ms: 0.080783
+  type: 'test'
+  ...
+# Subtest: correct ContentType for tile.png
+ok 19 - correct ContentType for tile.png
+  ---
+  duration_ms: 0.072585
+  type: 'test'
+  ...
+# Subtest: upload recurses into web assets and excludes hidden local files
+ok 20 - upload recurses into web assets and excludes hidden local files
+  ---
+  duration_ms: 18.801123
+  type: 'test'
+  ...
+# Subtest: upload failure stays visible
+ok 21 - upload failure stays visible
+  ---
+  duration_ms: 1.470673
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 0
+ok 22 - Serbian count agreement for 0
+  ---
+  duration_ms: 1.859018
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 1
+ok 23 - Serbian count agreement for 1
+  ---
+  duration_ms: 0.316248
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 2
+ok 24 - Serbian count agreement for 2
+  ---
+  duration_ms: 0.200382
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 5
+ok 25 - Serbian count agreement for 5
+  ---
+  duration_ms: 0.139208
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 21
+ok 26 - Serbian count agreement for 21
+  ---
+  duration_ms: 0.152728
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 11
+ok 27 - Serbian count agreement for 11
+  ---
+  duration_ms: 0.157206
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 12
+ok 28 - Serbian count agreement for 12
+  ---
+  duration_ms: 0.141942
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 22
+ok 29 - Serbian count agreement for 22
+  ---
+  duration_ms: 0.140941
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 111
+ok 30 - Serbian count agreement for 111
+  ---
+  duration_ms: 0.595737
+  type: 'test'
+  ...
+# Subtest: missing value null is N/A
+ok 31 - missing value null is N/A
+  ---
+  duration_ms: 0.741624
+  type: 'test'
+  ...
+# Subtest: missing value undefined is N/A
+ok 32 - missing value undefined is N/A
+  ---
+  duration_ms: 0.206971
+  type: 'test'
+  ...
+# Subtest: missing value "" is N/A
+ok 33 - missing value "" is N/A
+  ---
+  duration_ms: 0.115291
+  type: 'test'
+  ...
+# Subtest: missing value "   " is N/A
+ok 34 - missing value "   " is N/A
+  ---
+  duration_ms: 0.085326
+  type: 'test'
+  ...
+# Subtest: zero is known and false verification is Ne
+ok 35 - zero is known and false verification is Ne
+  ---
+  duration_ms: 0.20548
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "javascript:alert(1)" is not a link
+ok 36 - unsafe provider value "javascript:alert(1)" is not a link
+  ---
+  duration_ms: 0.268911
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "data:text/html,hello" is not a link
+ok 37 - unsafe provider value "data:text/html,hello" is not a link
+  ---
+  duration_ms: 0.124907
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "ftp://example.org" is not a link
+ok 38 - unsafe provider value "ftp://example.org" is not a link
+  ---
+  duration_ms: 0.072118
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "//example.org" is not a link
+ok 39 - unsafe provider value "//example.org" is not a link
+  ---
+  duration_ms: 1.031214
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "not a url" is not a link
+ok 40 - unsafe provider value "not a url" is not a link
+  ---
+  duration_ms: 0.10983
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "https://" is not a link
+ok 41 - unsafe provider value "https://" is not a link
+  ---
+  duration_ms: 0.165735
+  type: 'test'
+  ...
+# Subtest: unsafe provider value null is not a link
+ok 42 - unsafe provider value null is not a link
+  ---
+  duration_ms: 0.082052
+  type: 'test'
+  ...
+# Subtest: safe provider link http://example.org/ is preserved
+ok 43 - safe provider link http://example.org/ is preserved
+  ---
+  duration_ms: 0.299697
+  type: 'test'
+  ...
+# Subtest: safe provider link https://example.org/path is preserved
+ok 44 - safe provider link https://example.org/path is preserved
+  ---
+  duration_ms: 0.081768
+  type: 'test'
+  ...
+# Subtest: search has a visible label and live feedback without a build step
+ok 45 - search has a visible label and live feedback without a build step
+  ---
+  duration_ms: 0.554004
+  type: 'test'
+  ...
+# Subtest: local website address names index.html instead of MiniStack's bucket listing
+ok 46 - local website address names index.html instead of MiniStack's bucket listing
+  ---
+  duration_ms: 0.939182
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 207.435985
+tests/test_towns.py: OK
+tests/test_charger_data.py: OK
+tests/test_sync_chargers.py: OK
+tests/test_get_chargers.py: OK
+tests/test_review_fixes.py: OK
+tests/test_schedule.cjs: OK
+tests/test_web.mjs: OK
+tests/test_upload_web.mjs: OK
+tests/test_website_url.mjs: OK
+work/browser/check-page.mjs: OK
+work/browser/check-indjija.mjs: OK
+UTC 2026-12-27T16:38:39.091726+00:00
+count 128
+townSource {'text': 57, 'coordinates': 69, 'unknown': 2}
+rules [('ev-chargers-local-sync', 'rate(60 minutes)', 'ENABLED')]
+syncChargers runtime python3.11 timeout 60 memory 256 hasKey True
+syncChargers reservedConcurrency 1
+getChargers runtime python3.11 timeout 10 memory 128 hasKey False
+getChargers reservedConcurrency None
+LOG 2026-12-27T15:44:29.202000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T15:45:50.079000+00:00 sync_complete trigger=scheduled summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T15:50:50.099000+00:00 sync_complete trigger=scheduled summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:12:17.160000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:25:58.803000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:27:12.082000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+table chargers-local [{'AttributeName': 'chargerId', 'KeyType': 'HASH'}]
+indexes [('TownIndex', [{'AttributeName': 'town', 'KeyType': 'HASH'}], {'ProjectionType': 'ALL'})]
+syncChargers DynamoDB actions ['dynamodb:BatchWriteItem', 'dynamodb:Scan'] resources ['arn:aws:dynamodb:us-east-1:000000000000:table/chargers-local']
+syncChargers hasOCMKey True
+getChargers DynamoDB actions ['dynamodb:Query'] resources ['arn:aws:dynamodb:us-east-1:000000000000:table/chargers-local/index/TownIndex']
+getChargers hasOCMKey False
+policy configuration verified; not a real-AWS IAM enforcement test
+api_id c2705555
+api_url http://c2705555.execute-api.localhost:4566/chargers
+cors_config {"AllowHeaders": ["Content-Type"], "AllowMethods": ["GET"], "AllowOrigins": ["http://ev-chargers-web-local.s3-website.localhost:4566"]}
+GET Beograd status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+GET Београд status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+GET Zemun status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+independent complete table Scan 128 Beograd IDs 29
+Palilula 400 {'code': 'AMBIGUOUS_TOWN', 'message': 'Palilula postoji u Beogradu i Nišu. Upišite Beograd ili Niš.'}
+missing town 400 {'message': 'Unesite samo parametar town.'}
+unknown town 200 count 0
+disallowed origin: no Access-Control-Allow-Origin
+preflight 204 origin http://ev-chargers-web-local.s3-website.localhost:4566 methods GET
+CORS verified as HTTP headers; browser/UI verification belongs to stage5
+website index and public GetObject-only policy verified
+index.html 200 text/html; charset=utf-8 3594
+style.css 200 text/css; charset=utf-8 8735
+app.js 200 text/javascript; charset=utf-8 4631
+charger-view.js 200 text/javascript; charset=utf-8 2519
+S3 website verified on MiniStack; no real-AWS deployment
+PASS real default Beograd, 29 markers match API IDs, OCM browser requests blocked
+PASS real keyboard Enter: Zemun, Cyrillic and uppercase return identical Beograd markers
+PASS extra spaces and real search button: Novi Sad
+PASS real Palilula explains both cities and clears markers
+PASS real empty search: clear zero count and message
+PASS real DOM: source HTML stays text, no unsafe links, zero/Ne/N/A and coordinate provenance preserved
+PASS simulated HTTP500: friendly error without internals
+PASS slow older JSON body cannot overwrite the newer result; loading state is visible
+PASS real marker opens popup with keyboard Enter
+PASS screenshot /tmp/ev-stage-five-screenshots.sb0urD/desktop.png
+PASS screenshot /tmp/ev-stage-five-screenshots.sb0urD/mobile.png
+PASS 390px mobile layout: no horizontal overflow,44px controls and keyboard search
+PASS footer attribution and no browser OCM API requests
+browser verification complete
+Real Inđija search: one marker, singular count, Space opens popup
+{"Adresa":"Лукачева","Grad iz izvora":"N/A","Grad za pretragu":"Inđija (određen po koordinatama)","Poštanski broj":"22322","Broj priključaka":"2","Broj mesta":"2","Verifikovan":"Ne","ID":"287963"}
+OK: the key is not in the repository
+## feature/charger-map
+ M AGENTS.md
+ M README.md
+ M docs/ZADATAK.md
+ M package.json
+ M scripts/upload-web.js
+ M serverless.yml
+ M web/app.js
+ M web/index.html
+ M web/style.css
+ M work/HANDOFF.md
+ M work/ISSUES_LOG.md
+ M work/WORK_LOG.md
+ M work/architecture.md
+ M work/manual-checks.md
+ M work/plan.md
+ M work/research.md
+ M work/review-prompts.md
+ M work/spec.md
+ M work/tasks.md
+?? pokreni.sh
+?? tests/test_upload_web.mjs
+?? tests/test_web.mjs
+?? tests/test_website_url.mjs
+?? web/charger-view.js
+?? work/browser/
+?? work/check-stage-five.sh
+?? work/evidence/2026-12-27-55-page-test-hashes.sha256
+?? work/evidence/2026-12-27-56-page-unit-RED.txt
+?? work/evidence/2026-12-27-57-website-RED.txt
+?? work/evidence/2026-12-27-58-view-GREEN.txt
+?? work/evidence/2026-12-27-59-page-unit-GREEN.txt
+?? work/evidence/2026-12-27-60-website-deploy.txt
+?? work/evidence/2026-12-27-61-website-upload.txt
+?? work/evidence/2026-12-27-62-website-runtime-GREEN.txt
+?? work/evidence/2026-12-27-63-real-browser.txt
+?? work/evidence/2026-12-27-64-website-url-test-hash.sha256
+?? work/evidence/2026-12-27-65-website-url-RED.txt
+?? work/evidence/2026-12-27-66-website-url-GREEN.txt
+?? work/evidence/2026-12-27-67-real-browser.txt
+?? work/evidence/2026-12-27-68-start-RED.txt
+?? work/evidence/2026-12-27-69-browser-check-hash.sha256
+?? work/evidence/2026-12-27-70-start-GREEN.txt
+?? work/evidence/2026-12-27-71-real-browser-GREEN.txt
+?? work/evidence/2026-12-27-71-screenshots/
+?? work/evidence/2026-12-27-72-repeat-start-GREEN.txt
+?? work/evidence/2026-12-27-73-screenshots/
+?? work/evidence/2026-12-27-73-stable-screenshots.txt
+?? work/evidence/2026-12-27-74-complete-stage-five-GREEN.txt
+?? work/evidence/2026-12-27-75-real-indjija-popup.txt
+?? work/evidence/2026-12-27-76-indjija-browser-hash.sha256
+?? work/evidence/2026-12-27-77-keyboard-upload.txt
+?? work/evidence/2026-12-27-78-indjija-popup.png
+?? work/evidence/2026-12-27-78-real-indjija-GREEN.txt
+?? work/evidence/2026-12-27-79-complete-stage-five-GREEN.txt
+?? work/evidence/2026-12-27-80-full-browser-and-regression.txt
+?? work/probes/check-website-runtime.py
+http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566
+Provera faze5 je prošla.
+
+exit=0

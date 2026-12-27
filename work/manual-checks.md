@@ -1,22 +1,38 @@
-# Petrova provera faza3 i4
+# Petrova provera faze 5
 
-Faza2: Petar je dostavio55/56, obaexit0; odobrio commit/push/PR1merge. Njegovi poslednji odgovori su materijal za učenje, nisu samostalni odgovori.
-Faze3/4: agentova kombinovana provera35 exit0; Petrova još nije dostavljena.
+Prethodno: Petrov dokaz40 završava exit0; prijavio je Claude čitanje diff-a bez pokretanja.
+Ispravke A i spajanje su bili unapred odobreni. Greška gh retarget-a ispravljena je kroz dodatni PR4
+bez prepravljanja istorije; main bd5386f sadrži prethodne faze. Faza5 još nije spojena.
 
-```bash
-set -o pipefail
-( bash work/check-stages-three-four.sh; code=$?; echo "exit=$code"; exit "$code" ) 2>&1 | tee work/evidence/2026-12-27-40-student-stages-three-four.txt
+Puna adresa u tekućem emulatoru:
+http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566
+Posle restarta adresu ispisuje ./bin/npm run url; stari API ID tada ne važi.
+
+1. Otvori adresu: Grad je Beograd, „Rezultati za: Beograd“, „Prikazano 29 punjača“.
+2. Upiši Zemun i pritisni Enter: isti 29 markera i naslov Beograd. Ponovi sa Београд.
+3. Klikni zeleni marker: naziv, adresa, grad iz izvora, poštanski broj, priključci, mesta, verifikovan i ID.
+4. Pretraži Inđija: jedan marker BIG Inđija Charge & GO. Otvori ga: grad iz izvora N/A,
+   grad za pretragu „Inđija (određen po koordinatama)“, priključci2, mesta2, verifikovanNe.
+5. Upiši Palilula: objašnjenje da postoji u Beogradu i Nišu, bez markera.
+6. Upiši Nepostojeći grad: 0, poruka da nema rezultata.
+7. Tab do polja/dugmeta/markera; Enter ili razmak na markeru otvara prozorčić.
+8. Suzi prozor na telefon: polje i dugme dostupni, nema horizontalnog skrola; footer imaOCM/OSM/GeoNames.
+
+Jedna komanda za automatsku proveru i sopstveni dokaz:
+```sh
+bash work/check-stage-five.sh
 ```
-
-Očekivano:178test prolazi; svi hash-eviOK; tabela128, beogradski29saistimID hashomzatriunosa; Palilula400 saobagradova; unknown200/0; našorigin dozvoljen,tuđinemadozvolu; preflight204/GET. Trenutni raspored60min, concurrency1; samoSyncimaOCMključ (ispisuje sebool,nikadključ). Istorijski dokaz19 pokazuje dva stvarna automatska5min uspeha, razmak300.02s. Kraj proveretajniOK i exit0. Komanda ne pokreće sync, ne deployuje i ne menja tabelu.
+Očekivano188Python i46Node, svi hash-eviOK, pravaS3/API/CORS/browser provera i tajneOK,
+trenutni raspored60min, završetakexit0. Skripta ispisuje putanju work/evidence/...-student-stage-five.txt.
+Ne resetuje emulator ili tabelu. Browser test koristi postojeće razvojneChrome/Node alate bez novihdependencies.
 
 | Provera | Agent | Petar |
 |---|---|---|
-| Unit/RED/GREEN/hash |28RED/29GREEN,35ukupno178/hashOK | čeka40 |
-| Sync/DDB/raspored |13/19/25,128/300.02s/default60 | čeka40 |
-| API ista3unosa |34/35,29ID,isti setkaoScan | čeka40 |
-| CORS/headeri i role |33/34/35 | čeka40 |
-| Tajne/lokalnidnevnici |35OK/ignored,nisu praćeni | čeka40 |
-| Browser | nije proveravan; mapa/S3tek5 | tek5 |
+| Unit/hash/MiniStack/browser |90exit0 | čeka novu proveru |
+| Stvarni podaci/Enter/Space/N/A |71/78,29Beograd i1Inđija | čeka klikove |
+| Računar/telefon |73stabilne slike pregledane | čeka |
+| Startup dva puta |70/72exit0, isti postojeći emulator | čeka |
+| Svež klon |87/88 oba exit0,89 čist Git | čeka |
 
-Pregled diff-a: git diff --stat main...HEAD; git diff main...HEAD -- functions/sync_chargers.py functions/get_chargers.py serverless.yml. Otvoriti pune RED02/28 i GREEN18/29; ne menjati testove. PR2 je faza3 prema main, PRfaze4 prema grani3. Ne spajati bez Petrove provere. Ako je emulator restartovan, prvo ponoviti deploy/initialinvoke; istorijski dokaz19 ostaje,novo automatskopokretanje se ne izmišlja.
+Simulirani500 i sporiJSON provereni su browser71; to nisu tvrdnje o kvaru pravogservera.
+Samostalni odgovori ne traže se sada; učenje29.12, lokalni defense.md.

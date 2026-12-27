@@ -1,0 +1,158 @@
+UTC=2026-12-27T16:19:29.577410+00:00
+command=['./bin/node', '--test', 'tests/test_web.mjs']
+TAP version 13
+# Subtest: Serbian count agreement for 0
+ok 1 - Serbian count agreement for 0
+  ---
+  duration_ms: 1.148087
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 1
+ok 2 - Serbian count agreement for 1
+  ---
+  duration_ms: 0.166598
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 2
+ok 3 - Serbian count agreement for 2
+  ---
+  duration_ms: 0.076743
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 5
+ok 4 - Serbian count agreement for 5
+  ---
+  duration_ms: 0.070898
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 21
+ok 5 - Serbian count agreement for 21
+  ---
+  duration_ms: 0.077787
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 11
+ok 6 - Serbian count agreement for 11
+  ---
+  duration_ms: 0.075606
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 12
+ok 7 - Serbian count agreement for 12
+  ---
+  duration_ms: 0.06778
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 22
+ok 8 - Serbian count agreement for 22
+  ---
+  duration_ms: 0.068075
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 111
+ok 9 - Serbian count agreement for 111
+  ---
+  duration_ms: 0.526462
+  type: 'test'
+  ...
+# Subtest: missing value null is N/A
+ok 10 - missing value null is N/A
+  ---
+  duration_ms: 0.420571
+  type: 'test'
+  ...
+# Subtest: missing value undefined is N/A
+ok 11 - missing value undefined is N/A
+  ---
+  duration_ms: 0.144339
+  type: 'test'
+  ...
+# Subtest: missing value "" is N/A
+ok 12 - missing value "" is N/A
+  ---
+  duration_ms: 0.064677
+  type: 'test'
+  ...
+# Subtest: missing value "   " is N/A
+ok 13 - missing value "   " is N/A
+  ---
+  duration_ms: 0.042812
+  type: 'test'
+  ...
+# Subtest: zero is known and false verification is Ne
+ok 14 - zero is known and false verification is Ne
+  ---
+  duration_ms: 0.108771
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "javascript:alert(1)" is not a link
+ok 15 - unsafe provider value "javascript:alert(1)" is not a link
+  ---
+  duration_ms: 0.18741
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "data:text/html,hello" is not a link
+ok 16 - unsafe provider value "data:text/html,hello" is not a link
+  ---
+  duration_ms: 0.082612
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "ftp://example.org" is not a link
+ok 17 - unsafe provider value "ftp://example.org" is not a link
+  ---
+  duration_ms: 0.042552
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "//example.org" is not a link
+ok 18 - unsafe provider value "//example.org" is not a link
+  ---
+  duration_ms: 0.042893
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "not a url" is not a link
+ok 19 - unsafe provider value "not a url" is not a link
+  ---
+  duration_ms: 0.082785
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "https://" is not a link
+ok 20 - unsafe provider value "https://" is not a link
+  ---
+  duration_ms: 0.081181
+  type: 'test'
+  ...
+# Subtest: unsafe provider value null is not a link
+ok 21 - unsafe provider value null is not a link
+  ---
+  duration_ms: 0.03668
+  type: 'test'
+  ...
+# Subtest: safe provider link http://example.org/ is preserved
+ok 22 - safe provider link http://example.org/ is preserved
+  ---
+  duration_ms: 0.117211
+  type: 'test'
+  ...
+# Subtest: safe provider link https://example.org/path is preserved
+ok 23 - safe provider link https://example.org/path is preserved
+  ---
+  duration_ms: 0.042293
+  type: 'test'
+  ...
+# Subtest: search has a visible label and live feedback without a build step
+ok 24 - search has a visible label and live feedback without a build step
+  ---
+  duration_ms: 0.378943
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.184887
+
+exit=0
