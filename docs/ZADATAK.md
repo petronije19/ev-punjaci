@@ -28,8 +28,8 @@ Provere se odnose na lokalni MiniStack, ne na pravi AWS. „Ispunjeno“ zahteva
 | 2, brojač | Vidljiv broj trenutno prikazanih punjača | `countMessage`, `#result-count` | Node i dinamički API/browser testovi | Ispunjeno |
 | 2, izvor | OCM atribucija i link u dnu | `footer` | Footer/layout testovi, oba viewport-a | Ispunjeno |
 | 3 | Lokalno okruženje sa vežbi | MiniStack 1.5.41, StackDeck, Serverless v3 | Stvarni deploy i runtime probe | Ispunjeno |
-| 3 | Automatizovano postavljanje cele aplikacije i stranice | `bash pokreni.sh` | Objedinjeni start i dve završne probe iz svežeg klona | Čeka završne probe |
-| 3 | README sa koracima pokretanja | `README.md` | Dva nova foldera prate samo README | Čeka završne probe |
+| 3 | Automatizovano postavljanje cele aplikacije i stranice | `bash pokreni.sh` | Objedinjeni start i dve završne probe iz svežeg klona | Ispunjeno — dve probe iz novog klona, oba exit=0 |
+| 3 | README sa koracima pokretanja | `README.md` | Dva nova foldera prate samo README | Ispunjeno — dve probe iz novog klona, oba exit=0 |
 | 3 | Besplatan lični OCM ključ preko registracije | Autor lokalno pravi svoj ključ i `.env` | Autorova prijava; stvarni autorizovani uvoz | Ispunjeno po prijavi autora i izvršenom uvozu; registracija nije automatizovana |
 | 3 | Ključ ne sme u kod/repozitorijum | `.gitignore`, `check-no-secrets.sh` | Provera trenutnog ključa u radnim/staged fajlovima i celoj lokalnoj Git istoriji | Ispunjeno u izvršenoj proveri |
 | 4 | Polazna struktura je predlog i sme se menjati | Zadržan osnovni raspored, Compose projekat `ev-punjaci` | PDF ne propisuje ime kontejnera | Dozvola, ne dodatni zahtev |
@@ -45,5 +45,5 @@ Provere se odnose na lokalni MiniStack, ne na pravi AWS. „Ispunjeno“ zahteva
 | 7 | Mejl navodi samostalni rad ili oba imena | Petar Popović, samostalno | Izjava autora; pripremljen tekst u README-u | Slanje ostaje Petru |
 | 7 | Izmene dozvoljene do početka odbrane | Pravilo PDF-a | Nije funkcija softvera | Važeće pravilo |
 | 8 | Usmena odbrana na fakultetu 30.12; vreme/učionica naknadno | Autor proverava obaveštenje | Nije održana; tačno vreme/učionica nisu potvrđeni | Ostaje Petru |
-| 8 | Sopstveni računar i pokretanje od početka | README i dve generalne probe | Tehničke probe ne zamenjuju stvarnu odbranu | Probe u toku; odbrana ostaje Petru |
+| 8 | Sopstveni računar i pokretanje od početka | README i dve generalne probe | Tehničke probe ne zamenjuju stvarnu odbranu | Dve tehničke probe ispunjene; stvarna odbrana ostaje Petru |
 | 8 | Za rad u paru oba studenta prisutna | Samostalan projekat | Izjava autora | Nije primenljivo |

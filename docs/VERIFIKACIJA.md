@@ -38,9 +38,25 @@ stablu, `npm audit --omit=dev`:0. Bez promene verzija ili prinudnog ažuriranja.
 
 ## Generalne probe
 
-Dve završne probe novih klonova još nisu izvršene. Rezultati i vremena će biti
-upisani tek posle izvršavanja. Docker slike i npm registry cache mogu biti topli;
-„od nule“ znači novi folder bez node_modules i bez memorijskog stanja emulatora.
+Dva nezavisna GitHub klona grane `feature/startup-final-review`, commit
+`507011437441302507c3daf99e91915d10ca544d`. Pre svakog klona ugašen emulator;
+`.env` prenet samo komandom `cp`, bez čitanja vrednosti. U novom klonu nema
+`node_modules` ni `work/`. Izvršeni su koraci iz README-a i zatim puna provera.
+
+| Proba | Start do pune adrese | Kloniranje do spremnog sajta | Cela provera | Rezultat |
+|---|---:|---:|---:|---|
+| 1 | 38,35 s | 40 s | 53,74 s | 221 Python / 49 Node / 80 browser; exit=0 |
+| 2 | 38,24 s | 41 s | 54,29 s | 221 Python / 49 Node / 80 browser; exit=0 |
+
+Oba radna stabla ostala su čista; `work/` nije napravljen. Ponovljeni start unutar
+pune provere uspeo je bez ponovne instalacije nepromenjenih zavisnosti. Izlazi su
+sačuvani lokalno kao `test-results/checks/final-rehearsal-1.txt` i
+`test-results/checks/final-rehearsal-2.txt`; slike imaju odvojene foldere.
+Docker slike su bile ranije preuzete, a registry cache može biti topao. Vremena
+ne predstavljaju preuzimanje svih slika na potpuno praznom računaru.
+
+Naknadna dopuna menja samo dokumentaciju rezultata i komentar o postojećim
+isključenim animacijama, bez promene izvršivog ponašanja ili postojećih testova.
 
 ## Granice potvrde
 
@@ -52,3 +68,15 @@ ne predstavljaju tvrdnju da svaki budući poziv uspeva.
 Privatni repozitorijum i pristup predavača, slanje mejla, tačno vreme/učionica i
 stvarna samostalna odbrana ostaju obaveze autora. Nije slat mejl niti menjana
 vidljivost repozitorijuma. Nativni Windows/macOS i pravi AWS nisu proveravani.
+
+## Vraćeno završno okruženje
+
+Posle obe probe aplikacija je ponovo postavljena iz `/home/petar/Desktop/ev_punjaci`.
+Runtime provera potvrdila je `rate(60 minutes)`, concurrency1, 128 tadašnja zapisa,
+Query/Scan/GetItem rezultate, IAM konfiguraciju i javni S3 sa odgovarajućim tipovima.
+S3 `app.js` ima isti SHA256 kao izvorni fajl. Stari i novi test hash-evi ostali su isti;
+provera trenutnog ključa kroz celu lokalnu Git istoriju i odsustva `.env` u istoriji
+završila je sa exit=0. Ta provera ne tvrdi da može prepoznati svaki nepoznati nekadašnji ključ.
+
+Pregledane završne slike stranice na računaru i popup-a na telefonu. U tim testovima
+OSM pločice su lokalna prazna zamena; to nije provera dostupnosti pravih OSM pločica.

@@ -43,10 +43,13 @@ Nativni macOS i Windows izvan WSL-a nisu provereni.
 
 ## Preuzimanje i API ključ
 
+Dok završni PR nije spojen, proverena verzija je u grani `feature/startup-final-review`.
+Posle spajanja može se koristiti `--branch main` umesto nje.
+
 1. Preuzmite repozitorijum. Za privatni repozitorijum prijavite se svojim GitHub nalogom koji ima pristup.
 
    ```sh
-   git clone https://github.com/petronije19/ev-punjaci.git
+   git clone --branch feature/startup-final-review https://github.com/petronije19/ev-punjaci.git
    cd ev-punjaci
    cp .env.example .env
    ```
