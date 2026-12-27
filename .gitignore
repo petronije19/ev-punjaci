@@ -20,3 +20,15 @@ work/.local/
 # Local Playwright diagnostics, including failure traces and screenshots.
 /test-results/
 /playwright-report/
+
+# Local project workflow and review material; files remain on disk.
+work/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.claude/
+
+# Python development caches
+__pycache__/
+*.pyc

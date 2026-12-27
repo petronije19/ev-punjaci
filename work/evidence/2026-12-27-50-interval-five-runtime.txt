@@ -1,5 +1,0 @@
-UTC=2026-12-27T16:11:26.098183+00:00
-command=['docker', 'compose', 'exec', '-T', 'ministack', 'python', '-c', "import boto3; r=boto3.client('events',endpoint_url='http://localhost:4566',region_name='us-east-1',aws_access_key_id='test',aws_secret_access_key='test').describe_rule(Name='ev-chargers-local-sync'); print(r['ScheduleExpression']); assert r['ScheduleExpression']=='rate(5 minutes)'"]
-rate(5 minutes)
-
-exit=0

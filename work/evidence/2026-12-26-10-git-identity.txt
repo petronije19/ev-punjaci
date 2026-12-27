@@ -1,7 +1,0 @@
-UTC: 2026-12-26T20:49:04.105430+00:00
-Command: ['bash', '-c', 'git config --local --get user.name; git config --local --get user.email; git branch --show-current']
-Petar Popović
-147427595+petronije19@users.noreply.github.com
-main
-
-exit=0

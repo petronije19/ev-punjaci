@@ -1,9 +1,0 @@
-UTC=2026-12-27T15:51:36.142484+00:00
-command=['bash', '-c', 'docker compose exec -T ministack python - < work/probes/check-permissions.py']
-table chargers-local [{'AttributeName': 'chargerId', 'KeyType': 'HASH'}]
-indexes [('TownIndex', [{'AttributeName': 'town', 'KeyType': 'HASH'}], {'ProjectionType': 'ALL'})]
-syncChargers DynamoDB actions ['dynamodb:BatchWriteItem', 'dynamodb:Scan'] resources ['arn:aws:dynamodb:us-east-1:000000000000:table/chargers-local']
-syncChargers hasOCMKey True
-policy configuration verified; not a real-AWS IAM enforcement test
-
-exit=0

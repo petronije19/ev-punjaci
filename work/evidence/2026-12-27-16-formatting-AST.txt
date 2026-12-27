@@ -1,2 +1,0 @@
-functions/sync_chargers.py identical AST; formatting only
-tests/test_sync_chargers.py identical AST; formatting only

@@ -1,9 +1,0 @@
-UTC: 2026-12-26T22:32:43.257688+00:00
-Command: ['python3', '-c', 'import subprocess,re; msg=subprocess.check_output(["git","show","-s","--format=%B","main"],text=True); print("Full first commit message:"); print(msg,end=""); print("Forbidden tool-name or AI mention:",bool(re.search(r"ChatGPT|Codex|Claude|\\bAI\\b",msg,re.I))); print("Co-authored-by trailer:",bool(re.search(r"^Co-authored-by:",msg,re.I|re.M)))']
-Full first commit message:
-Initialize course starter and approved project plan
-
-Forbidden tool-name or AI mention: False
-Co-authored-by trailer: False
-
-exit=0

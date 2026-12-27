@@ -1,201 +1,226 @@
 # EV punjači u Srbiji
 
-Petar Popović, samostalan projekat iz predmeta Razvoj aplikacija u oblaku.
-Rok: 30.12.2026. u 12h. Zahtevi: [projekat.pdf](projekat.pdf).
+Petar Popović — samostalan projekat, MATF, Razvoj aplikacija u oblaku, 2026/2027.
+[Originalni zadatak](projekat.pdf) · [Tabela zahteva i provera](docs/ZADATAK.md).
 
-Stranica prikazuje sačuvane punjače po gradu. EventBridge periodično pokreće
-Python Lambda funkciju koja preuzima Open Charge Map podatke u DynamoDB.
-Browser preuzima stranicu iz S3 i čita naš HTTP API; ne preuzima podatke direktno iz OCM-a.
-Sve radi na lokalnom MiniStack-u, bez pravog AWS naloga.
+Aplikacija prikazuje punjače za električna vozila na mapi Srbije. Pretraga prihvata
+latinicu, ćirilicu, različita velika slova i razmake. Klik na marker prikazuje naziv,
+adresu, izvorni grad, poštanski broj, broj priključaka, verifikaciju i ID. Nedostajući
+podaci imaju oznaku N/A. Brojač prikazuje broj punjača, uključujući članove grupa.
+Na dnu je link ka Open Charge Map, izvoru podataka.
 
-## Preduslovi i prvo pokretanje
+## Arhitektura
 
-Potrebni su Git i Docker sa Compose. Node i Python nisu potrebni na računaru za pokretanje aplikacije.
-Potrebna je internet veza za prvo preuzimanje paketa, OCM i spoljne Leaflet/OSM resurse.
-Za stranicu koristite Chrome ili Firefox.
+Sve se izvršava lokalno na MiniStack 1.5.41; pravi AWS nalog nije potreban.
+StackDeck je lokalna konzola za pregled resursa. Node i Python rade u Docker-u.
 
-Osnovna aplikacija i Playwright provere su u main-u:
-
-```sh
-git clone --branch main https://github.com/petronije19/ev-punjaci.git
-cd ev-punjaci
-test -f .env || cp .env.example .env
+```mermaid
+flowchart LR
+  E[EventBridge: raspored] --> S[Lambda: syncChargers]
+  S --> O[Open Charge Map]
+  S --> D[(DynamoDB: chargers-local)]
+  B[Pregledač] --> W[S3: statička stranica]
+  B --> A[API Gateway: HTTP API]
+  A --> Q[Lambda: getChargers / getCharger]
+  Q --> D
 ```
 
-Vlasnik računara sam upisuje OCM_API_KEY u lokalni .env. Postojeći .env ne prepisujte.
-Ključ se dobija na Open Charge Map: My profile → My apps → Register an Application.
-Potom je dovoljna jedna komanda:
+EventBridge je vremenski raspored, Lambda izvršava funkcije, a DynamoDB čuva keš
+(podatke preuzete ranije). API Gateway izlaže naš HTTP API. S3 čuva HTML, CSS i
+JavaScript. Pregledač nikada ne traži OCM ključ i ne poziva OCM API.
+
+## Preduslovi
+
+- Linux sa Bash-om, Git-om i GNU coreutils (`timeout`, `sha256sum`). Na Windows-u koristite WSL2 sa Docker integracijom.
+- Pokrenut Docker sa Compose v2 dodatkom: `docker info` i `docker compose version` moraju uspeti.
+- Slobodni portovi 4566 (MiniStack) i 4577 (StackDeck).
+- Internet za Docker slike, npm pakete, Open Charge Map, Leaflet CDN i OSM pločice.
+- Chrome ili Firefox. Za testove je odobren Playwright 1.66.0 sa zvaničnom Docker slikom iste verzije i zaključanim digestom.
+
+Ne instalirajte Node ili Python na svoj računar. Docker preuzima potrebne verzije.
+Prvi start može trajati duže zbog preuzimanja slika; obezbedite slobodan prostor za njih.
+Nativni macOS i Windows izvan WSL-a nisu provereni.
+
+## Preuzimanje i API ključ
+
+1. Preuzmite repozitorijum. Za privatni repozitorijum prijavite se svojim GitHub nalogom koji ima pristup.
+
+   ```sh
+   git clone https://github.com/petronije19/ev-punjaci.git
+   cd ev-punjaci
+   cp .env.example .env
+   ```
+
+2. Registrujte se na [Open Charge Map](https://openchargemap.org/), otvorite profil i odeljak za aplikacije/API ključeve i napravite svoju aplikaciju.
+   [Uputstvo za API](https://openchargemap.org/site/develop/api) sadrži aktuelan postupak.
+3. U lokalnom editoru otvorite `.env` i zamenite `your-key-here` svojim ključem u redu `OCM_API_KEY=...`.
+   Postojeći `.env` ne prepisujte. Ne šaljite ključ u poruci, ne stavljajte ga u README ili Git.
+
+`.env`, `.serverless/` i `node_modules/` su ignorisani. Serverless tokom deploy-a kopira
+ključ u lokalne generisane datoteke u `.serverless/`: ne šaljite taj folder uz projekat.
+Skripta proverava popunjenost i odsustvo ključa iz Git-a bez prikazivanja vrednosti.
+
+## Jedna komanda za pokretanje
 
 ```sh
 bash pokreni.sh
 ```
 
-Skripta proverava Docker i tajne, podiže MiniStack/StackDeck, instalira zaključane npm pakete,
-deployuje resurse, postavlja konkurentnost jednog sync pisca, jednom odmah popunjava tabelu
-i postavlja sve web fajlove sa odgovarajućim ContentType. Na kraju ispisuje punu adresu za browser.
-Može se ponoviti bez ručnog kopiranja ili resetovanja podataka.
-Provereno iz svežeg GitHub klona a91de72, dva puta zaredom (dokazi87/88), sa čistim Git stanjem89.
+Skripta proverava Docker, Compose, portove i ključ, čeka spremnost servisa, instalira
+pakete iz `package-lock.json` kada se promeni manifest ili nema prethodne uspešne instalacije,
+postavlja resurse, podešava jednog sync izvršioca, odmah popunjava tabelu i postavlja sajt.
+Svaki duži korak ima vremensko ograničenje i poruku za oporavak; Ctrl+C prekida rad.
+Ako ručno oštetite `node_modules`, uklonite `node_modules/.install.sha256` i ponovite start.
 
-MiniStack: localhost:4566. StackDeck konzola: http://localhost:4577.
-Stanje emulatora je u memoriji: docker compose down ga briše; posle restarta ponovite pokreni.sh.
-API dobija novi ID posle restarta; novu punu adresu možete dobiti bez ponovnog upload-a:
+Na kraju kopirajte **celu ispisanu http adresu**, uključujući `/index.html?api=...`,
+u pregledač. API ID se menja kada se emulator ponovo napravi. Goli koren bucket-a
+u ovoj verziji MiniStack-a prikazuje spisak fajlova. Adresu ponovo dobijate komandom:
 
 ```sh
 ./bin/npm run url
 ```
 
-Adresa namerno sadrži /index.html?api=... jer ovaj MiniStack na korenu bucket-a vraća REST spisak fajlova.
-Terminalski DNS za *.localhost može izostati; skripte koriste localhost sa Host zaglavljem.
+Konzola je na http://localhost:4577, emulator na http://localhost:4566.
+Ponovljeni `bash pokreni.sh` zadržava podatke dok kontejner radi i ponovo postavlja aplikaciju.
 
-## Provera stranice
+## Provera
 
-- Otvaranje učitava Beograd. Broj se poredi sa tekućim API odgovorom.
-- U polje Grad upišite Zemun ili Београд, pritisnite Enter ili Pretražite: isti rezultat, naslov Beograd.
-- Kliknite marker: naziv, adresa, izvorni grad, poštanski broj, priključci, mesta, verifikacija i ID.
-- Grad iz izvora ostaje u prozorčiću; koordinatno određen grad je posebno označen.
-- Palilula traži Beograd ili Niš. Nepostojeći grad daje 0 i poruku da nema rezultata.
-- Tab vodi do kontrola i markera; Enter ili razmak otvara fokusirani marker. Stranica radi i na telefonu.
+```sh
+bash scripts/proveri.sh
+```
 
-Priključci su zbir samo kada su svi Quantity poznati; inače N/A. NumberOfPoints je zaseban broj mesta.
-False se prikazuje kao Ne, a 0 kao 0. Verifikacija ne govori da li je punjač trenutno slobodan.
-Podaci iz izvora prikazuju se kroz textContent; link izvora nastaje samo za http:// i https://.
-Sporiji prethodni odgovor ne može prepisati novu pretragu.
+Ova komanda obuhvata pokretanje, izgradnju test slike, sve Python i Node testove,
+stvarne runtime provere tabele/rasporeda/dozvola/API-ja/S3, testove u pregledaču na
+računaru i telefonu, pa proveru ključa kroz sve lokalne Git grane i celu istoriju.
+Ne zavisi od razvojnih dnevnika. Izlaz i završni kod čuva u `test-results/checks/`.
+Slike i tragovi neuspelih browser testova su u `test-results/`, HTML izveštaji u
+`playwright-report/`; svi ostaju lokalni. Testovi koriste lokalnu zamenu za OSM
+pločice, a stvarne API podatke porede dinamički, bez fiksnog broja punjača.
 
-## Testovi i radne provere
+Za odvojene provere:
 
 ```sh
 docker compose --profile test build test
 docker compose --profile test run --rm test
 ./bin/npm test
-bash scripts/proveri.sh
+bash scripts/e2e.sh
+bash scripts/check-no-secrets.sh
 ```
 
-Playwright1.66.0 je tačno zaključan u devDependencies i lockfile-u, uz zvanični Dockerimage
-isteverzije1.66.0-noble i digest. Na host se ništa ne instalira. Dva projekta su računar i telefon.
-Browser deli mrežni prostor MiniStack-a: iste S3/API *.localhost adrese i istoCORS poreklo
-kao u korisnikovom browseru. webServer pokreće samo zasebnu stranicu za negativan CORS test.
+Ručna provera: otvorite ispisanu adresu, potražite `Beograd`, ` БЕОГРАД ` i `Zemun`
+(isti kanonski grad), zatim `Novi Sad`. Proverite marker i „Više detalja“, dugme
+„Cela Srbija“, uvećanje grupe i rad tastaturom. `Palilula` traži da odaberete Beograd
+ili Niš; nepoznat grad prikazuje nulu. Proverite i uzak prozor/telefon.
 
-Cela provera i čuvanje izlaza:
+## Interval i odbrana
+
+Podrazumevani raspored je 60 minuta. Za demonstraciju na 5 minuta:
+
 ```sh
-bash scripts/proveri.sh
+bash pokreni.sh --odbrana
 ```
-Samo browser testovi nad već postavljenom aplikacijom: bash scripts/e2e.sh.
-Testovi koriste role/label lokatore i assertion čekanje, bez test-retries/skip/only/waitForTimeout.
-PločiceOSM se ispunjavaju lokalnom slikom, a browserOCMpozivi su zabranjeni.
-Stvarni rezultati porede se sa tekućim API odgovorom, bez fiksnog broja punjača.
-Kontrolisani odgovori posebno proveravaju500, stariji spori odgovor, N/A/0/Ne i HTMLnapad.
-Failuretrace/screenshot i HTMLizveštaj ostaju u ignorisanim test-results/<runID> i playwright-report/<runID>.
-Svaki poziv čuva svoj direktorijum, pa kasniji uspeh ne briše trag prethodnog pada.
-Privremene CDP browser skripte su zamenjene Playwright-om i uklonjene.
-Tri privremene mutacije99/100/101 su detektovane; kod je vraćen bajt-po-bajt (hash98),
-puni prolaz102 je sačuvan. Pretraga je sada u gornjoj traci, sa rezultatima odmah ispod i mapom pune širine.
 
-Start skripta i ovaj README su preliminarno provereni, ali završni acceptance ostaje
-**nije završeno do faze7**, prema Petrovom nalogu.
-
-## Osvežavanje, dozvole i ključ
-
-Podrazumevani interval je 60 minuta. Menja se jednim podešavanjem:
+Za vraćanje na 60 minuta, bez nasleđenog podešavanja:
 
 ```sh
-SYNC_INTERVAL_MINUTES=5 ./bin/npm run deploy
-# Povratak na 60 minuta:
-./bin/npm run deploy
+SYNC_INTERVAL_MINUTES=60 bash pokreni.sh
+```
+
+Drugi pozitivan ceo broj: `SYNC_INTERVAL_MINUTES=30 bash pokreni.sh`.
+Neispravan interval prekida deploy. Prva sinhronizacija se uvek poziva odmah,
+jer raspored ne garantuje poziv pri deploy-u. Svaki CLI invoke ima eksplicitan
+`--data '{}'` da ne bi čekao nezatvoren standardni ulaz.
+
+```sh
+./bin/npm run invoke -- syncChargers --data '{}'
 ./bin/npm run logs -- syncChargers
 ```
 
-Samo pozitivan ceo broj je dozvoljen. Konfiguracija daje rate(1 minute), a za veće vrednosti minutes;
-neispravna vrednost prekida pre deploy-a. Proverene su vrednosti 1, 5 i 60 na MiniStack-u.
-Raniji dokaz 19 čuva dva prava automatska poziva na 5 minuta, razmak 300,02 sekunde.
+## Gašenje i pokretanje od nule
 
-Jedan OCM zahtev koristi RS/maxresults10000/compact=false i X-API-Key zaglavlje.
-Compact=false daje nazive konektora i izvora za 128/128 lokacija u proverenom snimku, bez drugog
-referentnog zahteva. Bar jednu snagu ima 123 lokacije, sve snage 122; gradovi i Quantity su isti
-kao u compact=true. To je merenje snimka, ne garancija buduće potpunosti.
-Greška, prazno, dostignut limit, više od 20% loših redova ili pad očekivanog broja veći od 20%
-odbijaju ceo uvoz pre upisa. Tačno 20% prolazi. Poznati ID lošeg reda štiti stari zapis.
-Deterministični duplikati: validan red, najnoviji validan UTC datum, najmanji kanonski JSON.
-Paginirani Scan prethodi svim upisima; brisanje odsutnih ID-jeva počinje tek kada svi upisi uspeju.
-Nema __sync_state__ zapisa i nema atomskog rollback-a.
+```sh
+docker compose down
+bash pokreni.sh
+```
 
-Sync ima samo Scan/BatchWriteItem na tabeli; API samo Query na TownIndex i nema OCM ključ.
-S3 bucket policy javno dozvoljava samo GetObject nad web objektima. Ovo je proverena konfiguracija;
-MiniStack ne predstavlja dokaz potpune AWS IAM izolacije. CORS dozvoljava GET našem S3 poreklu,
-a nije autentikacija. bin/npm posle deploy-a postavlja i proverava reservedConcurrency=1,
-jer lokalni CloudFormation nije primenio to svojstvo.
-.env, .serverless i node_modules ostaju ignorisani. .serverless sadrži upakovan ključ i ne ide u dokaze/predaju.
-Pre svakog commita: bash scripts/check-no-secrets.sh. Bezbedni logovi razlikuju HTTP status, timeout,
-mrežnu grešku i neispravan JSON, bez sirovih poruka/zaglavlja. Postojeći root logger se koristi bez dupliranja.
+MiniStack čuva stanje samo u memoriji: gašenje/rekreiranje kontejnera briše lokalne
+resurse i keš. Start ih ponovo pravi. Paketi i lokalni `.env` ostaju na disku.
+Za probu iz drugog foldera prvo ugasite ovaj projekat, napravite nov klon,
+napravite lokalni `.env` i pratite iste korake. Fiksni portovi dozvoljavaju jedno okruženje.
 
-## Veliki pad broja punjača i oporavak
+## Česti problemi
 
-Ako izvor vrati više od20% manje od ciljnog broja prema Scan stanju tabele,
-uvoz ne menja tabelu. Ponovljeni isti mali odgovor sam ne znači da je pad legitiman i ne spušta prag.
+| Simptom | Postupak |
+|---|---|
+| Docker nije dostupan | Pokrenite Docker; proverite `docker info` i dozvole korisnika za Docker. |
+| Compose komanda ne postoji | Instalirajte Docker Compose v2 dodatak. |
+| Port 4566/4577 je zauzet | Proverite `docker ps`. Za prethodno kursno okruženje: `docker compose -p hello-lambda down`; ne gasite nepovezane projekte naslepo. |
+| `.env` nije popunjen | Lokalno upišite svoj ključ, bez ispisa vrednosti. |
+| Prva sinhronizacija pada | Proverite internet, ključ i `./bin/npm run logs -- syncChargers`; stari keš ostaje pri neuspehu pre upisa. |
+| Isteklo vremensko ograničenje | Poruka imenuje korak. Proverite internet, prostor i `docker compose logs --tail=80`, pa ponovite start/proveru. |
+| Stranica prazna ili stari API | Uzmite novu **punu** adresu pomoću `./bin/npm run url`. |
+| Mapa nije učitana | Proverite internet i dostupnost CDN-a; osvežite stranicu. |
+| Terminal ne razrešava `*.localhost` | U pregledaču koristite punu adresu; runtime probe koriste `localhost:4566` sa odgovarajućim Host zaglavljem. |
+| Git prijavljuje pristup odbijen | Vlasnik mora dodati nalog kao saradnika ili omogućiti pristup repozitorijumu. |
 
-1. Sačuvaj logove i kompletan izvoz tabele kao lokalnu rezervnu kopiju bez ključa. Zabeleži stare i nove
-   ID-jeve, broj preskočenih i duplikata, status izvora i vreme. Ne prepisuj .env.
-2. Privremeno onemogući automatsku sinhronizaciju kroz EventBridge disable_rule(Name="ev-chargers-local-sync") na localhost:4566;
-   ne zaustavljaj/resetuj MiniStack pre rezervne kopije jer stanje emulatora živi u memoriji.
-3. Nezavisno proveri izvor i tačno koji ID-jevi nedostaju; pregledaj novo merenje i ranije uspešne logove.
-   Ako pad nije objašnjen, sačuvaj postojeće podatke i zaustavi dalje pokušaje. Nemoj automatski povećavati
-   dozvoljeni pad, isključivati zaštitu ili brisati celu tabelu.
-4. Ako je veliki pad zaista potvrđen, Petar posebno odobrava pregledan spisak uklanjanja. Nad sačuvanom
-   kopijom i trenutnim odgovorom proveri da ne uklanjaš postojeće poznate ID-jeve loših redova. Tek tada
-   se ti konkretni odsutni ID-jevi ručno uklanjaju u lokalnom okruženju, pa se kontrolisano ponovi sync.
-   Ovo nije automatski izuzetak od20% pravila. Administrativni pristup je samo lokalni emulator; runtime IAM se ne proširuje radi oporavka.
-5. Potvrdi sadržaj i broj tabele i tek onda vrati raspored. Zabeleži proveru i razlog ručne intervencije.
+## Proširenja i granice
 
-Bez posebnog broja poslednjeg uspeha, delimična greška može zahtevati isti postupak i kada nema pravog
-pada izvora. Primer:100 starih ID-jeva,100 novih upisanih, brisanje zakaže→tabela200; retry sa100 izgleda
-kao pad50%. Ovo ograničenje pokazano je Petru pre izmene plana; dokaz je
-[proračun delimične greške](work/evidence/2026-12-26-22-scan-baseline-counterexample.txt).
-Nema obećanja automatskog rollback-a ili da svaki ponovni poziv sam popravlja sve.
+- **Bolji grad:** normalizacija pisama i dijakritika, aliasi i gradske opštine; upotrebljiv izvorni tekst ima prednost. Inače najbliže referentno sedište do 15 km, uz vidljivu oznaku procene. Izvorni grad se čuva u popup-u. Najbliže sedište nije dokaz administrativne pripadnosti: Brestovac može dobiti Doljevac umesto Leskovca; nema izuzetaka po ID-ju.
+- **Cela Srbija:** paginiran Scan čita ceo mali nacionalni keš, uključujući nepoznate gradove. Pretraga grada koristi Query na `TownIndex`; veliki produkcioni skup zahtevao bi drugačiji pristup.
+- **Grupisanje:** Leaflet.markercluster 1.5.3; broj predstavlja sve punjače, a klik/Enter približava ili razdvaja poklopljene markere. Animacije su isključene radi stabilnih markera/prozorčića i manjeg pokreta.
+- **Detalji:** `GET /chargers/{id}` koristi GetItem. Dijalog prikazuje konektore, snagu, cenu i izvor/licencu; nepoznato je N/A. Zatvaranje ili timeout prekida čekanje.
 
-## Referentni gradovi
+`NumberOfPoints` označava mesta, a broj priključaka je samo potpun zbir poznatih
+`Connections[].Quantity`. Nula i „Ne“ se čuvaju; nedostajuće nije isto što i negativno.
+Verifikacija ne govori da li je punjač trenutno slobodan. OCM podatke unose korisnici.
+Ne garantuje se potpuna pokrivenost ili stanje uživo.
 
-Statička lista sadrži167 tačaka za145 kanonskih sedišta, izvedenih iz
-[GeoNames RS](https://download.geonames.org/export/dump/RS.zip), CC BY4.0, i upoređenih sa
-[RZS šifarnikom opština i gradova](https://data.gov.rs/sr/datasets/opshtine-i-gradovi/), Srpska licenca za
-Otvorene podatke; preuzeto26.12.2026. Izvori i promene jasno su navedeni u podacima i
-[poređenju celog spiska](work/municipal-reference-review.md).
-Od204 zvanična teritorijalna reda,175 je povezano u obuhvatu GeoNames RS izvoza,29 je van tog izvoza.
-Zbirni gradovi i gradske opštine nisu novi nezavisni gradovi; neka veza koristi roditeljski centar.
-Ne tvrdi se da lista sadrži sve zvanične prostorne jedinice ili administrativne granice.
+Jedan OCM zahtev po sinhronizaciji: RS, `maxresults=10000`, `compact=false`, ključ u
+`X-API-Key` zaglavlju. Prazan/neispravan odgovor, dostignut limit, više od 20% loših
+redova ili pad ciljnog broja veći od 20% odbijaju import pre upisa. Poznat ID lošeg
+reda štiti stari zapis. Duplikati se biraju deterministički: validan red, najnoviji
+validan UTC datum, pa najmanji kanonski JSON. Svi upisi prethode brisanju odsutnih.
 
-Futog/Sremčica i pregledana pridružena naselja imaju kanonski roditeljski grad. Niške opštine imaju aliase;
-Palilula bez gradskog određenja razrešava se koordinatama između Niša i Beograda. Izvorni Town se čuva.
-Tekst ima prednost; bez upotrebljivog teksta koordinatni fallback važi do15km uključivo. Poreklo i udaljenost
-čuvaju se uz zapis. [Ponovljeno merenje prikazuje samo promene, nepoznate i neslaganja](work/municipal-remeasurement.md).
-GeoNames/RZS atribucija će stajati i na aplikativnoj stranici. Koordinatni grad je procena, ne potvrđena pripadnost.
+Nema transakcije ni automatskog rollback-a. Ako upis delimično uspe, a brisanje padne,
+sledeći Scan može izgledati kao prevelik pad (100 starih + 100 novih → 200; retry 100
+izgleda kao pad 50%). Ne brišite tabelu i ne isključujte zaštitu da biste sakrili grešku.
+Sačuvajte lokalni izvoz i logove pre gašenja, privremeno isključite pravilo u StackDeck-u,
+proverite izvor i ID-jeve; tek posle pregledanog plana ručno ispravite konkretne zapise
+na emulatoru, proverite ceo sadržaj i vratite raspored. Ponavljanje malog odgovora samo
+po sebi ne dokazuje legitiman pad. Za predaju/odbranu dozvoljeno je namerno krenuti od nule.
 
+Sync ima Scan/BatchWriteItem, list API Query/Scan, a detail API samo GetItem. Reader
+funkcije nemaju ključ. S3 javno dopušta samo čitanje web objekata; CORS ograničava
+čitanje iz pregledača na naše poreklo, ali nije autentikacija. MiniStack provera
+konfiguracije nije dokaz stvarnog AWS IAM enforcement-a. Lokalni concurrency workaround
+postavlja i izričito proverava vrednost 1. Runtime provere rade i uz Python optimize=2.
 
+npm audit prijavljuje 14 razvojnih ranjivosti (5 kritičnih), pretežno kroz zaključani
+Serverless v3 i lokalni dodatak. Ovi npm paketi ne ulaze u Python Lambda ZIP ni u
+statičke web fajlove. To ne uklanja rizik za razvojni alat; ne koristite nepoverljive
+projekte/arhive. Nisu rađena nasilna ažuriranja ili prelazak na Serverless v4.
 
-## Ograničenja grada
+## Poreklo i licence
 
-Najbliže sedište nije potvrda opštine. Ledi MS Brestovac dobija Doljevac na 7,11 km, dok zvanični
-izvori naselje Brestovac svrstavaju u Leskovac, čiji je centar 17,46 km daleko.
-[Izvori i granice dokaza](work/geography-limitations.md). Tekst ima prednost: punjač sa tekstom Zlatibor
-traži se pod Zlatiborom, a obližnji bez grada može biti pod Čajetinom. Prag ostaje 15 km, bez izuzetaka po ID-ju.
+Polazni materijal je [MATF PROJEKAT](https://github.com/filhebriv/matf26-materijali/tree/main/PROJEKAT),
+commit `507f17f85d5eb806966299da4a2c1cf2ed29a3dd`, preuzet 26.12.2026; `07/07-shop`
+je referenca za stil. U korenu tada preuzetog materijala nije pronađen LICENSE;
+ne tvrdi se da ima određenu otvorenu licencu. Nije kopirano rešenje drugog studenta.
 
-## Poreklo i rad na projektu
+[Leaflet 1.9.4](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE) je BSD-2-Clause,
+[Leaflet.markercluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster/blob/v1.5.3/MIT-LICENCE.txt)
+je MIT. CDN resursi imaju izračunat SRI (provera integriteta bajtova) i `crossorigin`.
+OSM pločice i atribucija: [OpenStreetMap](https://www.openstreetmap.org/copyright).
+OCM i svaki dobavljač zadržavaju svoje uslove/licencu; izvor je naveden na stranici i u detaljima.
 
-Polazni materijal: [MATF, PROJEKAT](https://github.com/filhebriv/matf26-materijali/tree/main/PROJEKAT),
-commit `507f17f85d5eb806966299da4a2c1cf2ed29a3dd`, preuzet 26.12.2026. Kursni primer
-`07/07-shop` koristi se kao referenca za stil. U korenu preuzetog repozitorijuma nije pronađen LICENSE;
-ovde se ne tvrdi da materijal ima neku određenu otvorenu licencu. Naknadno preuzet kod beleži se posebno.
-Petar Popović radi samostalno; stvarna AI pomoć i njegove provere beleže se u lokalnom, nepraćenom docs/AI_USAGE.md.
+Statička referenca `functions/town_reference.json` sadrži 167 tačaka za 145 kanonskih
+sedišta, iz [GeoNames RS](https://download.geonames.org/export/dump/RS.zip), CC BY 4.0,
+upoređenih sa [RZS spiskom](https://data.gov.rs/sr/datasets/opshtine-i-gradovi/),
+Srpska licenca za otvorene podatke (preuzeto 26.12.2026). Od 204 reda, 175 je povezano
+u obuhvatu RS izvoza, 29 je van njega; lista nije administrativni poligon niti popis
+svih prostornih jedinica. Atribucije su i na stranici.
 
-Razvojna napomena: Docker u ovom sandbox-u ne vidi sadržaj njegovog /tmp kroz bindmount.
-Sveže klonove za ovu proveru pravili smo u ignorisanom work/.local, koji Docker vidi, i uklonili ih
-posle provere. To nije promena zavisnosti ili prelazak na npm install; npm ci ostaje zaključan.
-
-### Cela Srbija
-Dugme „Cela Srbija“ šalje GET /chargers?all=true. Paginiran Scan uključuje i punjače bez town; za gradove ostaje Query TownIndex. Scan je ovde opravdan jer se traži ceo mali nacionalni keš, bez filtera; za veliku tabelu trebalo bi drugačije rešenje. Samo getChargers dobija dodatni Scan na tabeli, bez pristupa ključu ili upisu. Provere: test_all_chargers.py, all-serbia.spec.js i nezavisno poređenje API-ja sa svim Scan ID-jevima u check-api-runtime.py. Ciljani125 exit0; puni126 proveriti pre commita.
-
-### Grupisanje markera
-Leaflet.markercluster1.5.3 (MIT, https://github.com/Leaflet/Leaflet.markercluster) učitan je sa tačnim CDN URL-om, izračunatim SRI i crossorigin. Klik ili Enter na grupu približava mapu ili razdvaja poklopljene markere, pa je svaki ID dostupan. Brojač je broj punjača, ne simbola. Merenje127: u tadašnjih128zapisa nema istih koordinata; kontrolisani test proverava3ID na istom mestu. Unit test čuva njihove različite identitete kroz konverziju, API provera poredi sveID sa tabelom. Bez animacija: izbegava prelazni dupli prikaz i smanjuje pokret. Privremene slike/trace ostaju lokalni.
-
-### Detalji punjača
-„Više detalja“ u prozorčiću otvara pristupačan dijalog i šalje GET /chargers/{id} našem API-ju. getCharger čita samo GetItem sa primarnim ključem chargerId, vraća200/400/404 i bezbedan500. Posebna DetailRole ima samo GetItem na tabeli, bez Scan/Query/upisa i bez OCM ključa. Prikazuju se tip, snaga i količina svakog konektora, cena i izvor/licenca. N/A nije0; tekst je textContent, link samo http/https. Zatvaranje ili timeout prekida čekanje; Escape zatvara dijalog. Testovi: test_get_charger.py, test_details.mjs, details.spec.js, check-details-runtime.py.139/140 ciljanoGREEN; konačni puni dokaz144.
-
-MiniStack postavlja PYTHONOPTIMIZE=2; runtime provere zato izričito koriste -e PYTHONOPTIMIZE=0 i same prekidaju ako su assert tvrdnje isključene. Ispravljeni dokazi138/140/144 zamenjuju ranije runtime tvrdnje, uz očuvane stare logove.
+Predaja je mejlom predavačima do 30.12.2026. u 12h: link repozitorijuma i podatak da
+Petar Popović radi samostalno. Proverite njihov pristup privatnom repozitorijumu.
+Odbrana je 30.12, uživo na fakultetu, na sopstvenom laptopu sa pokretanjem od početka;
+vreme i učionicu proverite u obaveštenju predmeta.

@@ -1,8 +1,0 @@
-UTC: 2026-12-26T20:46:20.288220+00:00
-Command: ['docker', 'compose', 'exec', '-T', 'ministack', 'python', '-c', 'import urllib.request,sys,boto3; print("Python:",sys.version); print("boto3:",boto3.__version__); print("Health:",urllib.request.urlopen("http://localhost:4566/_ministack/health",timeout=5).read().decode()); print("StackDeck HTTP:",urllib.request.urlopen("http://stackdeck:4577",timeout=5).status)']
-Python: 3.13.18 (main, Nov  5 2026, 19:26:36) [GCC 15.2.0]
-boto3: 1.43.124
-Health: {"services": {"apigateway": "available", "cloudformation": "available", "dynamodb": "available", "events": "available", "iam": "available", "lambda": "available", "logs": "available", "s3": "available", "secretsmanager": "available", "sts": "available"}, "auth": "disabled", "edition": "light", "version": "1.5.41", "iot_mtls": "listening", "ready_scripts": {"status": "completed", "total": 0, "completed": 0, "failed": 0}}
-StackDeck HTTP: 200
-
-exit=0

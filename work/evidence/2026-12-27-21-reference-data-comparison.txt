@@ -1,9 +1,0 @@
-UTC=2026-12-27T15:47:17.935601+00:00
-command=['python3', '-B', 'work/probes/compare-reference-data.py']
-poi {'countrycode': 'RS', 'maxresults': 10000, 'verbose': 'false', 'output': 'json', 'compact': 'true'} bytes 118412
-poi {'countrycode': 'RS', 'maxresults': 10000, 'verbose': 'false', 'output': 'json', 'compact': 'false'} bytes 467354
-referencedata {'output': 'json'} bytes 532270
-all128 locations: expanded connector/provider names equal compact+reference join
-choose expanded: one request and no reference cache/join/staleness handling
-
-exit=0

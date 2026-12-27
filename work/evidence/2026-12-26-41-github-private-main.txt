@@ -1,5 +1,0 @@
-UTC: 2026-12-26T22:18:05.679597+00:00
-Command: ['gh', 'repo', 'view', 'petronije19/ev-punjaci', '--json', 'nameWithOwner,isPrivate,url,defaultBranchRef']
-{"defaultBranchRef":{"name":"main"},"isPrivate":true,"nameWithOwner":"petronije19/ev-punjaci","url":"https://github.com/petronije19/ev-punjaci"}
-
-exit=0

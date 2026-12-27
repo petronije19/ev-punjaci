@@ -1,5 +1,0 @@
-UTC=2026-12-27T16:25:00.410389+00:00
-command=['bash', 'pokreni.sh']
-bash: pokreni.sh: No such file or directory
-
-exit=127

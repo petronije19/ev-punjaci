@@ -1,8 +1,0 @@
-UTC: 2026-12-26T20:46:22.885739+00:00
-Command: ['./bin/npm', 'exec', '--', 'serverless', '--version']
-Framework Core: 3.40.0 (local)
-Plugin: 7.2.3
-SDK: 4.5.1
-
-
-exit=0

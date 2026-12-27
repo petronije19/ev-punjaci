@@ -1,8 +1,0 @@
-UTC: 2026-12-26T20:45:06.052074+00:00
-Command: ['docker', 'ps', '-a', '--format', '{{.Names}} | {{.Status}} | {{.Ports}} | {{.Label "com.docker.compose.project.working_dir"}}']
-food-course-dynamodb-1 | Exited (255) 4 weeks ago | 127.0.0.1:18000->8000/tcp | /home/petar/Desktop/fakultet/miso/DB/DB course/Food_delivery
-food-course-ydb-1 | Exited (255) 4 weeks ago | 2135-2136/tcp, 9092/tcp, 127.0.0.1:12136->12136/tcp, 127.0.0.1:18765->8765/tcp | /home/petar/Desktop/fakultet/miso/DB/DB course/Food_delivery
-stupefied_khayyam | Exited (0) 2 months ago |  | 
-mydb2 | Exited (255) 16 months ago | 22/tcp, 55000/tcp, 60006-60007/tcp, 0.0.0.0:50000->50000/tcp, [::]:50000->50000/tcp | 
-
-exit=0

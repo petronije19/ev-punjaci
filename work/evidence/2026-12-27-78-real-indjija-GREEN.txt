@@ -1,6 +1,0 @@
-UTC=2026-12-27T16:37:29.688923+00:00
-command=['node', 'work/browser/check-indjija.mjs', 'http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566', 'work/evidence/2026-12-27-78-indjija-popup.png']
-Real Inđija search: one marker, singular count, Space opens popup
-{"Adresa":"Лукачева","Grad iz izvora":"N/A","Grad za pretragu":"Inđija (određen po koordinatama)","Poštanski broj":"22322","Broj priključaka":"2","Broj mesta":"2","Verifikovan":"Ne","ID":"287963"}
-
-exit=0
