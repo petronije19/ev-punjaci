@@ -1,0 +1,21 @@
+UTC: 2026-12-26T22:05:22.069452+00:00
+Command: ['python3', 'work/probes/prepare-municipal-reference.py']
+{
+  "officialTerritorialRows": 204,
+  "officialAggregateCities": 6,
+  "geoNamesAdministrativeSeatRows": 163,
+  "referencePoints": 167,
+  "canonicalTowns": 145,
+  "outsideRSExport": 29,
+  "missingInScope": [],
+  "otherStatuses": {
+    "administrative seat": 160,
+    "matching populated place": 4,
+    "canonical parent city centre": 4,
+    "exact name without municipality code": 6,
+    "canonical capital name alias": 1,
+    "outside GeoNames RS export": 29
+  }
+}
+
+exit=0

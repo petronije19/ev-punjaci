@@ -63,4 +63,4 @@ osvežavanje, filteri, lista gradova, detalji punjača. Dozvoljene su i sopstven
 - [ ] Jedno podešavanje menja 60 na 5 minuta; dva uzastopna automatska poziva sa dokazom.
 - [ ] Potvrđena semantika implementirana: potpun Quantity zbir iliN/A, NumberOfPoints zaseban broj mesta.
 
-Redosled odobrenih proširenja: Bolji grad (faze2/3), Cela Srbija, Detalji. Najveća koordinatna udaljenost20km je predlog posle merenja, još nije konačno izabrana.
+Redosled odobrenih proširenja: Bolji grad (faze2/3), Cela Srbija, Detalji. Najveća koordinatna udaljenost15km je odobrena i proverena za čistu funkciju; primena kroz sync/UI tek sledi.

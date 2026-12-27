@@ -1,0 +1,1242 @@
+{
+  "source": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/SIFOPS/1/json",
+  "accessed": "2026-12-26",
+  "records": [
+    {
+      "idjezik": 1,
+      "MBOPS": "33000",
+      "nOPS": "Иностранство",
+      "IDNSTJ": null
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "55001",
+      "nOPS": "Заводи за извршење заводских санкција",
+      "IDNSTJ": null
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70017",
+      "nOPS": "Александровац",
+      "IDNSTJ": "RS216"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70025",
+      "nOPS": "Алексинац",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70033",
+      "nOPS": "Аранђеловац",
+      "IDNSTJ": "RS218"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70041",
+      "nOPS": "Ариље",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70050",
+      "nOPS": "Бабушница",
+      "IDNSTJ": "RS226"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70068",
+      "nOPS": "Бајина Башта",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70076",
+      "nOPS": "Баточина",
+      "IDNSTJ": "RS218"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70084",
+      "nOPS": "Бела Паланка",
+      "IDNSTJ": "RS226"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70092",
+      "nOPS": "Барајево",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70106",
+      "nOPS": "Вождовац",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70114",
+      "nOPS": "Врачар",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70122",
+      "nOPS": "Гроцка",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70149",
+      "nOPS": "Звездара",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70157",
+      "nOPS": "Земун",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70165",
+      "nOPS": "Лазаревац",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70173",
+      "nOPS": "Младеновац",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70181",
+      "nOPS": "Нови Београд",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70190",
+      "nOPS": "Обреновац",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70203",
+      "nOPS": "Палилула (Београд)",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70211",
+      "nOPS": "Раковица",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70220",
+      "nOPS": "Савски венац",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70238",
+      "nOPS": "Сопот",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70246",
+      "nOPS": "Стари град",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70254",
+      "nOPS": "Чукарица",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70262",
+      "nOPS": "Блаце",
+      "IDNSTJ": "RS229"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70289",
+      "nOPS": "Богатић",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70297",
+      "nOPS": "Бојник",
+      "IDNSTJ": "RS224"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70319",
+      "nOPS": "Бољевац",
+      "IDNSTJ": "RS223"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70327",
+      "nOPS": "Бор",
+      "IDNSTJ": "RS221"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70335",
+      "nOPS": "Босилеград",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70343",
+      "nOPS": "Брус",
+      "IDNSTJ": "RS216"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70351",
+      "nOPS": "Бујановац",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70360",
+      "nOPS": "Ваљево",
+      "IDNSTJ": "RS212"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70378",
+      "nOPS": "Варварин",
+      "IDNSTJ": "RS216"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70386",
+      "nOPS": "Велика Плана",
+      "IDNSTJ": "RS227"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70394",
+      "nOPS": "Велико Градиште",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70408",
+      "nOPS": "Владимирци",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70416",
+      "nOPS": "Владичин Хан",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70424",
+      "nOPS": "Власотинце",
+      "IDNSTJ": "RS224"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70432",
+      "nOPS": "Врање",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70459",
+      "nOPS": "Врњачка Бања",
+      "IDNSTJ": "RS217"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70467",
+      "nOPS": "Гаџин Хан",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70475",
+      "nOPS": "Голубац",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70483",
+      "nOPS": "Горњи Милановац",
+      "IDNSTJ": "RS214"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70491",
+      "nOPS": "Деспотовац",
+      "IDNSTJ": "RS215"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70505",
+      "nOPS": "Димитровград",
+      "IDNSTJ": "RS226"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70513",
+      "nOPS": "Дољевац",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70521",
+      "nOPS": "Жабари",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70530",
+      "nOPS": "Жагубица",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70548",
+      "nOPS": "Житорађа",
+      "IDNSTJ": "RS229"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70556",
+      "nOPS": "Зајечар",
+      "IDNSTJ": "RS223"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70564",
+      "nOPS": "Ивањица",
+      "IDNSTJ": "RS214"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70572",
+      "nOPS": "Кладово",
+      "IDNSTJ": "RS221"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70599",
+      "nOPS": "Кнић",
+      "IDNSTJ": "RS218"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70602",
+      "nOPS": "Књажевац",
+      "IDNSTJ": "RS223"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70629",
+      "nOPS": "Косјерић",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70637",
+      "nOPS": "Коцељева",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70645",
+      "nOPS": "Крагујевац",
+      "IDNSTJ": "RS218"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70653",
+      "nOPS": "Краљево",
+      "IDNSTJ": "RS217"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70661",
+      "nOPS": "Крупањ",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70670",
+      "nOPS": "Крушевац",
+      "IDNSTJ": "RS216"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70688",
+      "nOPS": "Куршумлија",
+      "IDNSTJ": "RS229"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70696",
+      "nOPS": "Кучево",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70700",
+      "nOPS": "Лајковац",
+      "IDNSTJ": "RS212"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70718",
+      "nOPS": "Лебане",
+      "IDNSTJ": "RS224"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70726",
+      "nOPS": "Лесковац ",
+      "IDNSTJ": "RS224"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70734",
+      "nOPS": "Лозница",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70742",
+      "nOPS": "Лучани",
+      "IDNSTJ": "RS214"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70769",
+      "nOPS": "Љиг",
+      "IDNSTJ": "RS212"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70777",
+      "nOPS": "Љубовија",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70785",
+      "nOPS": "Мајданпек",
+      "IDNSTJ": "RS221"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70793",
+      "nOPS": "Мали Зворник",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70807",
+      "nOPS": "Мало Црниће",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70815",
+      "nOPS": "Медвеђа",
+      "IDNSTJ": "RS224"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70823",
+      "nOPS": "Мерошина",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70831",
+      "nOPS": "Мионица",
+      "IDNSTJ": "RS212"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70840",
+      "nOPS": "Неготин",
+      "IDNSTJ": "RS221"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70866",
+      "nOPS": "Нова Варош",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70874",
+      "nOPS": "Нови Пазар",
+      "IDNSTJ": "RS217"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70882",
+      "nOPS": "Осечина",
+      "IDNSTJ": "RS212"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70904",
+      "nOPS": "Параћин",
+      "IDNSTJ": "RS215"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70912",
+      "nOPS": "Петровац на Млави",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70939",
+      "nOPS": "Пирот",
+      "IDNSTJ": "RS226"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70947",
+      "nOPS": "Пожаревац",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70955",
+      "nOPS": "Пожега",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70963",
+      "nOPS": "Прешево",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70971",
+      "nOPS": "Прибој",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70980",
+      "nOPS": "Пријепоље",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "70998",
+      "nOPS": "Прокупље",
+      "IDNSTJ": "RS229"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71005",
+      "nOPS": "Ражањ",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71013",
+      "nOPS": "Рача",
+      "IDNSTJ": "RS218"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71021",
+      "nOPS": "Рашка",
+      "IDNSTJ": "RS217"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71030",
+      "nOPS": "Рековац",
+      "IDNSTJ": "RS215"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71048",
+      "nOPS": "Јагодина",
+      "IDNSTJ": "RS215"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71056",
+      "nOPS": "Свилајнац",
+      "IDNSTJ": "RS215"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71064",
+      "nOPS": "Сврљиг",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71072",
+      "nOPS": "Сјеница",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71099",
+      "nOPS": "Смедерево",
+      "IDNSTJ": "RS227"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71102",
+      "nOPS": "Смедеревска Паланка",
+      "IDNSTJ": "RS227"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71129",
+      "nOPS": "Сокобања",
+      "IDNSTJ": "RS223"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71137",
+      "nOPS": "Сурдулица",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71145",
+      "nOPS": "Ужице",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71153",
+      "nOPS": "Топола",
+      "IDNSTJ": "RS218"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71161",
+      "nOPS": "Трговиште",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71170",
+      "nOPS": "Трстеник",
+      "IDNSTJ": "RS216"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71188",
+      "nOPS": "Тутин",
+      "IDNSTJ": "RS217"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71196",
+      "nOPS": "Ћићевац",
+      "IDNSTJ": "RS216"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71200",
+      "nOPS": "Ћуприја",
+      "IDNSTJ": "RS215"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71218",
+      "nOPS": "Уб",
+      "IDNSTJ": "RS212"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71226",
+      "nOPS": "Црна Трава",
+      "IDNSTJ": "RS224"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71234",
+      "nOPS": "Чајетина",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71242",
+      "nOPS": "Чачак",
+      "IDNSTJ": "RS214"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71269",
+      "nOPS": "Шабац",
+      "IDNSTJ": "RS213"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71277",
+      "nOPS": "Лапово",
+      "IDNSTJ": "RS218"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71285",
+      "nOPS": "Нишка Бања",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71293",
+      "nOPS": "Сурчин",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71307",
+      "nOPS": "Пантелеј",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71315",
+      "nOPS": "Црвени крст",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71323",
+      "nOPS": "Палилула (Ниш)",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71331",
+      "nOPS": "Медијана",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71340",
+      "nOPS": "Костолац",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71358",
+      "nOPS": "Врањска Бања",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "71366",
+      "nOPS": "Севојно",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "79014",
+      "nOPS": "Град Београд",
+      "IDNSTJ": "RS110"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "79022",
+      "nOPS": "Град Ниш",
+      "IDNSTJ": "RS225"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "79049",
+      "nOPS": "Град Пожаревац",
+      "IDNSTJ": "RS222"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "79057",
+      "nOPS": "Град Врање",
+      "IDNSTJ": "RS228"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "79065",
+      "nOPS": "Град Ужице",
+      "IDNSTJ": "RS211"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80012",
+      "nOPS": "Ада",
+      "IDNSTJ": "RS124"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80039",
+      "nOPS": "Алибунар",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80047",
+      "nOPS": "Апатин",
+      "IDNSTJ": "RS121"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80055",
+      "nOPS": "Бач",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80063",
+      "nOPS": "Бачка Паланка",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80071",
+      "nOPS": "Бачка Топола",
+      "IDNSTJ": "RS125"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80080",
+      "nOPS": "Бачки Петровац",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80098",
+      "nOPS": "Бела Црква",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80101",
+      "nOPS": "Беочин",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80110",
+      "nOPS": "Бечеј",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80128",
+      "nOPS": "Вршац",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80136",
+      "nOPS": "Жабаљ",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80144",
+      "nOPS": "Житиште",
+      "IDNSTJ": "RS126"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80152",
+      "nOPS": "Зрењанин",
+      "IDNSTJ": "RS126"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80179",
+      "nOPS": "Инђија",
+      "IDNSTJ": "RS127"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80187",
+      "nOPS": "Ириг",
+      "IDNSTJ": "RS127"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80195",
+      "nOPS": "Кањижа",
+      "IDNSTJ": "RS124"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80209",
+      "nOPS": "Кикинда",
+      "IDNSTJ": "RS124"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80217",
+      "nOPS": "Ковачица",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80225",
+      "nOPS": "Ковин",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80233",
+      "nOPS": "Кула",
+      "IDNSTJ": "RS121"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80241",
+      "nOPS": "Мали Иђош",
+      "IDNSTJ": "RS125"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80250",
+      "nOPS": "Нова Црња",
+      "IDNSTJ": "RS126"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80268",
+      "nOPS": "Нови Бечеј",
+      "IDNSTJ": "RS126"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80276",
+      "nOPS": "Нови Кнежевац",
+      "IDNSTJ": "RS124"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80284",
+      "nOPS": "Нови Сад ",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80292",
+      "nOPS": "Опово",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80306",
+      "nOPS": "Оџаци",
+      "IDNSTJ": "RS121"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80314",
+      "nOPS": "Панчево",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80322",
+      "nOPS": "Пећинци",
+      "IDNSTJ": "RS127"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80349",
+      "nOPS": "Пландиште",
+      "IDNSTJ": "RS122"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80357",
+      "nOPS": "Рума",
+      "IDNSTJ": "RS127"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80365",
+      "nOPS": "Сента",
+      "IDNSTJ": "RS124"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80373",
+      "nOPS": "Сечањ",
+      "IDNSTJ": "RS126"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80381",
+      "nOPS": "Сомбор",
+      "IDNSTJ": "RS121"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80390",
+      "nOPS": "Србобран",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80403",
+      "nOPS": "Сремска Митровица",
+      "IDNSTJ": "RS127"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80411",
+      "nOPS": "Сремски Карловци",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80420",
+      "nOPS": "Стара Пазова",
+      "IDNSTJ": "RS127"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80438",
+      "nOPS": "Суботица",
+      "IDNSTJ": "RS125"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80446",
+      "nOPS": "Темерин",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80454",
+      "nOPS": "Тител",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80462",
+      "nOPS": "Врбас",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80489",
+      "nOPS": "Чока",
+      "IDNSTJ": "RS124"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80497",
+      "nOPS": "Шид",
+      "IDNSTJ": "RS127"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "80519",
+      "nOPS": "Петроварадин",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "89010",
+      "nOPS": "Град Нови Сад",
+      "IDNSTJ": "RS123"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90018",
+      "nOPS": "Витина",
+      "IDNSTJ": "RS233"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90026",
+      "nOPS": "Вучитрн",
+      "IDNSTJ": "RS232"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90034",
+      "nOPS": "Глоговац",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90042",
+      "nOPS": "Гњилане",
+      "IDNSTJ": "RS233"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90069",
+      "nOPS": "Дечани",
+      "IDNSTJ": "RS234"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90085",
+      "nOPS": "Ђаковица",
+      "IDNSTJ": "RS234"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90093",
+      "nOPS": "Зубин Поток",
+      "IDNSTJ": "RS232"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90107",
+      "nOPS": "Исток",
+      "IDNSTJ": "RS234"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90115",
+      "nOPS": "Качаник",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90123",
+      "nOPS": "Клина",
+      "IDNSTJ": "RS234"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90131",
+      "nOPS": "Косово Поље",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90140",
+      "nOPS": "Косовска Каменица",
+      "IDNSTJ": "RS233"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90158",
+      "nOPS": "Лепосавић",
+      "IDNSTJ": "RS232"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90166",
+      "nOPS": "Липљан",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90182",
+      "nOPS": "Ново Брдо",
+      "IDNSTJ": "RS233"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90204",
+      "nOPS": "Обилић",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90212",
+      "nOPS": "Ораховац",
+      "IDNSTJ": "RS235"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90239",
+      "nOPS": "Пећ",
+      "IDNSTJ": "RS234"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90247",
+      "nOPS": "Подујево",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90255",
+      "nOPS": "Призрен",
+      "IDNSTJ": "RS235"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90263",
+      "nOPS": "Приштина",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90271",
+      "nOPS": "Србица",
+      "IDNSTJ": "RS232"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90280",
+      "nOPS": "Сува Река",
+      "IDNSTJ": "RS235"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90298",
+      "nOPS": "Косовска Митровица",
+      "IDNSTJ": "RS232"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90301",
+      "nOPS": "Урошевац",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90310",
+      "nOPS": "Штимље",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90328",
+      "nOPS": "Штрпце",
+      "IDNSTJ": "RS231"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90336",
+      "nOPS": "Гора",
+      "IDNSTJ": "RS235"
+    },
+    {
+      "idjezik": 1,
+      "MBOPS": "90352",
+      "nOPS": "Звечан",
+      "IDNSTJ": "RS232"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Projekat: EV punjači u Srbiji
 
-**Stanje 26.12.2026:** polazna struktura je postavljena i početno okruženje provereno; aplikacija još nije
-implementirana. Petar je odobrio plan i prihvatio izmene posle delimičnog Claude chat pregleda u [work/plan.md](work/plan.md), a dokazi i otvorene provere
+**Stanje 26.12.2026:** početno okruženje i čiste funkcije faze2 su provereni; sync/API/mapa još nisu
+implementirani. Petar je odobrio plan i prihvatio izmene posle delimičnog Claude chat pregleda u [work/plan.md](work/plan.md), a dokazi i otvorene provere
 su u [work/HANDOFF.md](work/HANDOFF.md). `.env` je već napravljen iz šablona: vlasnik računara sam upisuje
 ključ, bez ponovnog kopiranja šablona preko svog fajla i bez slanja ključa agentu.
 
@@ -181,15 +181,38 @@ kao pad50%. Ovo ograničenje pokazano je Petru pre izmene plana; dokaz je
 [proračun delimične greške](work/evidence/2026-12-26-22-scan-baseline-counterexample.txt).
 Nema obećanja automatskog rollback-a ili da svaki ponovni poziv sam popravlja sve.
 
+## Faza 2: lokalna provera čistih funkcija
+
+Implementirane su normalizacija grada, razrešenje grada iz statičkih koordinata i konverzija jednog
+OCM punjača. Automatizovan sync, baza, API i funkcionalna mapa još slede. Testovi ne koriste OCM ključ,
+ne pozivaju mrežu i ne pišu bazu.
+
+```sh
+docker compose --profile test build test
+docker compose --profile test run --rm test
+sha256sum -c work/evidence/2026-12-26-51-formatted-test-hashes.sha256
+```
+
+Očekivano:131 test prolazi i oba nova test hash-a su OK. Petar je izričito odobrio samo formatiranje: stari RED/GREEN hash36 ostaje kao istorijski dokaz, a novi hash51 i identičan AST50b potvrđuju da očekivanja nisu promenjena. Python3.11.18/pytest8.3.5 rade u zasebnom kontejneru;
+Docker base digest i test zavisnosti su zaključani. Docker buildcontext isključuje .env i sve projektne fajlove
+osim testDockerfile-a i requirements-test.txt. Nema instalacije Python-a na računaru.
+
 ## Referentni gradovi
 
-Predlog za Bolji grad koristi statičku listu51 RS referentne tačke iz
-[GeoNames cities15000](https://download.geonames.org/export/dump/), preuzetu26.12.2026,
-[CC BY4.0](https://creativecommons.org/licenses/by/4.0/). WGS84 koordinate su približni centri naselja,
-ne granice gradova; tekst izvora ima prednost. Lista i hash izvora su u
-[istraživačkom snimku](work/evidence/2026-12-26-23-city-reference.json), a
-[svih70 predloga i58 tekstualnih poređenja](work/geography-measurement.md) su javno proverljivi u projektu.
-Aplikativna lista/funkcija još nisu implementirane. GeoNames atribucija će stajati i na stranici.
+Statička lista sadrži167 tačaka za145 kanonskih sedišta, izvedenih iz
+[GeoNames RS](https://download.geonames.org/export/dump/RS.zip), CC BY4.0, i upoređenih sa
+[RZS šifarnikom opština i gradova](https://data.gov.rs/sr/datasets/opshtine-i-gradovi/), Srpska licenca za
+Otvorene podatke; preuzeto26.12.2026. Izvori i promene jasno su navedeni u podacima i
+[poređenju celog spiska](work/municipal-reference-review.md).
+Od204 zvanična teritorijalna reda,175 je povezano u obuhvatu GeoNames RS izvoza,29 je van tog izvoza.
+Zbirni gradovi i gradske opštine nisu novi nezavisni gradovi; neka veza koristi roditeljski centar.
+Ne tvrdi se da lista sadrži sve zvanične prostorne jedinice ili administrativne granice.
+
+Futog/Sremčica i pregledana pridružena naselja imaju kanonski roditeljski grad. Niške opštine imaju aliase;
+Palilula bez gradskog određenja razrešava se koordinatama između Niša i Beograda. Izvorni Town se čuva.
+Tekst ima prednost; bez upotrebljivog teksta koordinatni fallback važi do15km uključivo. Poreklo i udaljenost
+čuvaju se uz zapis. [Ponovljeno merenje prikazuje samo promene, nepoznate i neslaganja](work/municipal-remeasurement.md).
+GeoNames/RZS atribucija će stajati i na aplikativnoj stranici. Koordinatni grad je procena, ne potvrđena pripadnost.
 
 ## Poreklo i rad na projektu
 
@@ -198,3 +221,7 @@ commit `507f17f85d5eb806966299da4a2c1cf2ed29a3dd`, preuzet 26.12.2026. Kursni pr
 `07/07-shop` koristi se kao referenca za stil. U korenu preuzetog repozitorijuma nije pronađen LICENSE;
 ovde se ne tvrdi da materijal ima neku određenu otvorenu licencu. Naknadno preuzet kod beleži se posebno.
 Petar Popović radi samostalno; stvarna AI pomoć i njegove provere beleže se u [docs/AI_USAGE.md](docs/AI_USAGE.md).
+
+
+## Ograničenje koordinatnog grada
+Najbliže sedište nije nužno prava opština. Ledi MS Brestovac dobija Doljevac7,11km, iako zvanični izvori naselje Brestovac svrstavaju u Leskovac, čiji je centar17,46km daleko. To je dokumentovan primer ograničenja, ne ispravljen izuzetak. Tačna pripadnost punjača bez granica nije potvrđena;15km i isti algoritam ostaju. [Izvori i dokaz](work/geography-limitations.md). Koordinatno određeni grad mora biti jasno označen kao procena.

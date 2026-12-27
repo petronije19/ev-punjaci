@@ -79,7 +79,8 @@ The browser never calls Open Charge Map.
   `Čačak`/`Чачак`, `Novi Sad Municipality`, `Градска општина Гроцка`, `None`, empty, spaces only, composed and decomposed
   `č`. `đ` does not decompose with NFKD, so it needs its own rule. Petar approved an explicit alias: `Inđija`, `Indjija`,
   `Indija` and `Инђија` all match `indjija`.
-- All 17 official Belgrade municipalities map to `Beograd` on write and search (official source in `work/spec.md`).
+- Belgrade municipalities map to `Beograd`; bare Palilula is ambiguous with Niš and uses coordinates.
+  Niš municipalities and canonical settlements (Sremčica→Beograd, Futog→Novi Sad) are listed in the static reference.
   The page names the canonical result city; popups preserve the source town.
 - One OCM download per refresh, maxresults=10000; the earlier two-limit comparison is research, not the runtime protocol.
   Reject the entire import before writes on HTTP/JSON/top-level failure, empty response, reaching the limit,
@@ -90,7 +91,8 @@ The browser never calls Open Charge Map.
   Sync IAM needs only Scan and BatchWriteItem. Scan-count recovery can block after partial errors; see README and work/plan.md.
 - Better town is required in stages 2 and 3, before the API: usable source text wins, otherwise use a pure nearest-city function
   and a small attributed static coordinate list. Track townSource and label coordinate-derived towns in popups.
-  The proposed 20 km maximum is based on work/geography-measurement.md and awaits Petar's decision.
+  The maximum is 15 km after the municipal-seat revision; source audit and differences are in work/municipal-reference-review.md
+  and work/municipal-remeasurement.md. Bare Palilula requires coordinate disambiguation between Belgrade and Niš.
 - `IsRecentlyVerified` can be missing. Missing is not the same as "Ne". `NumberOfPoints` and the sum of
   `Connections[].Quantity` can differ (see `docs/ocm-primer.json`). Petar confirmed complete Quantity sums as connectors,
   otherwise N/A, and NumberOfPoints separately as charging places.
@@ -99,7 +101,8 @@ The browser never calls Open Charge Map.
 - The API id changes at every restart of MiniStack, so the start script must print the full page address with `?api=`.
 
 ## Stages
-Each stage ends with evidence, the student's check, two questions, and a commit.
+Each stage ends with evidence, learning notes, and a commit on its working branch.
+Petar checks before merging into main. Learning is scheduled for 2026-12-29 and never blocks work.
 
 | Stage | Result | Aim to finish |
 |---|---|---|
@@ -123,7 +126,17 @@ if there is time. The student chooses in the plan. The assignment recommends usi
 Python is not required on the student's machine, so run `pytest` in a `python:3.11` container (for example a `test` service
 under a Compose profile). Put the exact, verified command in this file once it exists:
 
-`TEST COMMAND: not decided yet`
+`TEST COMMAND: docker compose --profile test run --rm test`
+
+Build the test image first: `docker compose --profile test build test`. Tested on Python 3.11.18 / pytest 8.3.5;
+131 tests pass. Original RED/GREEN hashes36–38 are preserved; Petar subsequently approved formatting only.
+Current test hashes: work/evidence/2026-12-26-51-formatted-test-hashes.sha256; identical AST proof50b and GREEN52b.
+
+## Commit messages
+- Never mention ChatGPT, Codex, Claude or AI in commit subjects or bodies.
+- Never add Co-authored-by trailers for tools. Human authorship must remain truthful.
+- Keep honest tool use, assistance and student verification in `docs/AI_USAGE.md`.
+- Inspect the full message before committing. Never rewrite existing history without Petar's explicit approval.
 
 ## GitHub
 - Only GitHub is used. The repository belongs to the student's account named at the start; ask once which account it is.
@@ -147,6 +160,16 @@ the student has explained every part without help.
 - Git noreply identity was checked by Petar in GitHub settings. Stage 0 answers and student baseline were supplied and approved for the initial commit.
 
 - Claude reviewed spec/plan/tasks and OCM measurements in a chat arranged by Petar; this was not a full repository/code review.
-- Current instruction: initial commit approved after baseline30/secret check; stage 2 on its own branch after city-list research.
+- Current instruction: initial commit50f9bfa completed and pushed to private petronije19/ev-punjaci main; stage2 is on feature/town-normalization.
+  Stage2 checks55/56 both have exit=0; Petar authorized commit, push and PR merge.
   Use municipality seats checked against official sources, canonical settlements, Niš aliases and coordinate-disambiguated Palilula.
   New maximum distance is 15 km; compare measurements before tests and proceed only if it remains justified.
+
+- Nearest-centre results do not prove municipal membership (documented Brestovac/Leskovac versus nearest Doljevac example).
+  Keep15km and provenance labels; do not add per-charger exceptions. See work/geography-limitations.md.
+
+## Current workflow (Petar, 2026-12-27; overrides earlier skill gates)
+- Do not wait for exam answers. Put questions, simple study answers and code locations for every stage in local work/defense.md; learning is on December29. Never label supplied study material as independent answers.
+- docs/AI_USAGE.md and work/defense.md are local, ignored and untracked. Keep existing history unchanged.
+- Commit and push working branches autonomously after full tests and secret checks. Merge main only after Petar checks.
+- Stage2 merge via pull request is explicitly approved based on student evidence55/56. Stages3/4 each need a branch and tests first; stop after stage4 for Petar's verification, without merging them.

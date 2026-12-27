@@ -1,37 +1,35 @@
-# Specifikacija — posle prihvaćenog Claude pregleda, 26.12.2026.
+# Specifikacija — važeća faza 2
 
-**Provereno iz Petrovih poruka:** plan i noreply adresa su potvrđeni; priključci su konačno potvrđeni kao zbir potpunih Quantity, inače N/A, uz odvojeni NumberOfPoints kao broj mesta. Petar je u Claude chat poslao spec/plan/tasks i OCM merenje, prihvatio nalaze i preneo pet izmena. Claude nije pregledao ceo repozitorijum. Ovo su kriterijumi buduće aplikacije; nema commita ni početka faze 2.
+**Provereno:** Petar je odobrio početni plan, priključke, noreply, ručni oporavak i prvi commit50f9bfa. Odgovore za prvi commit pripremio je uz Claude pomoć. Faza2 je odobrena na posebnoj grani; nova pitanja odgovara sam. Claude chat pregled ranije je obuhvatio dokumente/OCM merenje, ne ovaj kod.
 
-Problem: na mapi Srbije prikazati sačuvane punjače i pronaći ih po gradu. Obim: svi minimumi PDF-a, zatim proširenja redom **Bolji grad (faze 2/3, pre API-ja), Cela Srbija, Detalji punjača**. Nema pravog AWS-a, rezervacija, naplate ili obećanja trenutne raspoloživosti.
+Problem: mapa Srbije pretražuje sačuvane punjače po gradu, bez OCM poziva pri svakom otvaranju. Obim: minimum PDF-a, Bolji grad u fazama2/3 pre API-ja, Cela Srbija, Detalji. Bez pravog AWS-a i tvrdnje o trenutnoj raspoloživosti.
 
-| Zahtev | Prihvatljivo ponašanje | Dokaz koji treba napraviti |
+## Faza 2 — kriterijumi i dokaz
+| Ponašanje | Kriterijum | Status |
 |---|---|---|
-| Periodični uvoz | Jedan OCM zahtev za RS po osvežavanju, maxresults=10000; period 60 minuta, jednim SYNC_INTERVAL_MINUTES podešavanjem 5; početni invoke | Dva uzastopna automatska pokretanja pored početnog, vremena i brojevi u logu |
-| Zaštite celog uvoza | HTTP/JSON/top-level schema greška, prazna lista, raw count>=10000, pad očekivanog konačnog broja >20% ili >20% neispravnih redova: nijedna promena tabele, log razloga | Handler test svake grane, granice 20/21 od100 i pad100→80/79 |
-| Jedan loš red | Preskoči neispravan obavezan ID/koordinate i loguj indeks/poznat ID i razlog. Ako je ID poznat i već postoji, stari zapis ostaje | Jedan loš + dobri prolaze; stari poznati loš ID nije obrisan; nepoznat ID ne možemo povezati sa starim |
-| Duplikati | Za svaki poznati ID biraj validan red pre nevalidnog; među validnima najnoviji validan UTC DateLastStatusUpdate, pa leksikografski najmanji kanonski JSON. Nepoznat datum je stariji od poznatog. Loguj sve duplikate | Isti rezultat za svaku permutaciju, poznat/nepoznat datum, isti datum/različit sadržaj |
-| Broj i brisanje | Paginated Scan pre upisa daje stare ID-jeve i broj. Provera→svi upisi→brisanje starih ID-jeva odsutnih iz celog odgovora. Nema __sync_state__ stavke ni zasebnog broja poslednjeg uspeha | Neuspešan upis ne briše; prekid brisanja je vidljiva greška, bez lažne tvrdnje atomskosti |
-| Lokalno čuvanje | Pretraga čita bazu i kada OCM posle prvog uvoza ne radi | Integraciona provera |
-| Normalizacija i Beograd | Pismo/slova/razmaci/Unicode normalizovani jednom funkcijom za upis i pretragu; Inđija/Indjija/Indija/Инђија→indjija; svih17 beogradskih opština→beograd | Unit matrica, sve opštine oba pisma, pa API |
-| Bolji grad: prednost teksta | Upotrebljiv tekst ima prednost čak i kada se ne slaže sa najbližim centrom ili nije na referentnoj listi | Test neslaganja i malog naselja van liste; bez prefiksa11 |
-| Bolji grad: fallback | Kad tekst nedostaje/neupotrebljiv je, čista funkcija Haversine bira najbližu od51 zamrznute GeoNames RS tačke; predloženi maksimum20km, uključivo. Iznad maksimuma town ne postoji | Test blizu/tačno na granici/izvan, loše koordinate i determinističan tie-break po geonameId; prag još predlog, nije implementiran |
-| Poreklo grada | Čuvati townRaw, kanonski town/townLabel, townSource=text/coordinates/unknown; za coordinates townDistanceKm. Nepoznat town se izostavlja iz GSI ključa | Converter i JSON testovi, bez praznog indeksnog ključa |
-| UI grada | Na vrhu Grad + Pretraži; jasno „Rezultati za: Beograd“ posle unosa Zemun. Popup uvek ima izvorni grad ili N/A; za fallback dodaje „Grad za pretragu: X (određen po koordinatama)“ | Browser: tekstualni i koordinatni primer, daleki nepoznati primer |
-| Mapa i popup | Markeri, naziv, adresa, izvorni grad i poštanski broj, broj priključaka, verifikacija i ID; textContent za tuđi tekst | Svih šest stavki, XSS tekst, N/A/false/0 |
-| Priključci i mesta | Connections neprazan i svi Quantity celi nenegativni→zbir, inače N/A; NumberOfPoints odvojeno kao broj mesta; nema tihog fallback-a | Potpun/delimičan/prazan niz, null/0/false i različite vrednosti |
-| Broj i poreklo podataka | Count isti kao broj markera; 0/1/više; OCM link u dnu, OSM atribucija i GeoNames atribucija/CC BY4.0 za koordinate | Browser i HTTP |
-| Cela Srbija | all=true, sve Scan stranice, uključeni i poznati i nepoznati gradovi | Handler, lokalni API, mapa; all+town400 |
-| Detalji | GetItem po ID-ju, konektori/snaga/cena iz lokalno sačuvanog izvora | Postojeći200/nepostojeći404/nevažeći400 i N/A |
-| Isporuka | Jedna komanda, novi klon + sopstveni .env, start dvaput, README dovoljan, ključ van Git-a/koda/logova | Proba i secret-check; aplikativni suite tek u fazi2 |
-| Predaja i odbrana | Mejl do30.12.2026.12h, link i samostalan rad; uživo istog dana na svom računaru, start od početka | KapijaC i proba29.12; vreme/učionica još nepoznati |
+| Normalizacija | Veličina slova, latinica/ćirilica, Unicode dijakritici, razmaci i dogovorene reči; ista funkcija za upis/pretragu | Provereno unit testovima |
+| Kanonski grad | Inđija/Indjija/Indija/Инђија isti ključ; gradske opštine i pregledana pridružena naselja nisu odvojeni gradovi | Provereno unit testovima i izvorima |
+| Novi Sad/Beograd | Futog i16 novosadskih naselja→NoviSad; Sremčica/Borča/Vrčin i beogradske opštine→Beograd | Provereno unit testovima i izvorima |
+| Niš/Palilula | CrveniKrst/Medijana/Pantelej/NiškaBanja→Niš; kvalifikovane Palilule imaju tekstualni alias. Bare Palilula bira samo Beograd/Niš po koordinatama unutar15km | Provereno unit testovima; bez koordinata/vanpraga unknown |
+| Bolji grad | Upotrebljiv tekst ima prednost; kada nedostaje, najbliži od167 referentnih centara do15km uključivo; dalje unknown | Provereno unit i real-snapshot testom |
+| Poreklo | townRaw original, town/townLabel kanonski, townSource=text/coordinates/unknown, townDistanceKm za koordinate | Provereno čistim converter-om |
+| ID i koordinate | Pozitivan integer ili string ASCII cifara→kanonski ID; bool/loši ID ili nefinite/nevažeće koordinate→ValueError | Provereno unit testovima; handler obrada tek faza3 |
+| Brojevi | Koordinate/snaga/udaljenost Decimal, bez float-a u item-u; nula i false sačuvani | Provereno unit testovima |
+| Priključci/mesta | Samo potpun neprazan Quantity zbir, inačeN/A; NumberOfPoints odvojeno | Potvrđeno od Petra, provereno unit testovima |
+| Detalji/optional | Konektori/snaga/cena/provajder sačuvani; nedostajući optional None, bez izmišljanja | Provereno unit testovima |
 
-Upotrebljiv Town: string sa bar jednim slovom, trimovan dužine1–100, posle normalizacije nije prazan ili placeholder N/A/NA/unknown/nepoznato/none/null/-/?. Tekst van referentne liste i dalje je upotrebljiv. Nepoznato ne znači Beograd iz poštanskog prefiksa.
+**Dokazi:** RED36:123 pada,8 prolazi; GREEN37:131 prolazi; hash36/38 neizmenjen; realni svedeni snimak40:128 konverzija,57text/69coordinates/2unknown. Ovo nije dokaz DynamoDB-a/API-ja/browsera.
+Referenca: GeoNames RS sa poređenjem zvaničnog RZS SIFOPS,167 tačaka/145 kanonskih sedišta. Od204 zvanična teritorijalna reda,175 je povezano u RS obuhvatu (uključujući zbirne gradove/alias centre),29 je van RS izvoza i eksplicitno navedeno. Ne tvrditi potpunost svih zvaničnih prostornih jedinica. Audit cele stare liste i novog spiska: municipal-reference-review.md,evidence/32c.15km ostaje odobren projektni prag posle merenja:68/70 ranije bez grada sada dobija grad; dva Kopaonik primera15,81km odRaške unknown. Slaganje teksta56/58; Šašinci zadržavaju SremskuMitrovicu i OMVBeška izvorni NoviSad uprkos bližoj Rumi/Inđiji. To nije dokaz administrativnih granica.
+Bare normalize_town('Palilula') ostaje rezervisani ključ palilula; resolve_town ga ne upisuje bez razrešenja. Budući API za samu Palilulu bez koordinata daje400 i traži naziv grada. Izvorni tekst van statičke liste ostaje upotrebljiv ako nije placeholder, ima slovo i trimovanu dužinu1–100. Nema Beograda iz prefiksa11.
 
-Poznat ID znači da se bez nagađanja kanonizuje u string pozitivnog celog ID-ja: pozitivan integer osim bool ili string ASCII cifara. Druge oblike odbiti/logovati; ne povezivati nepoznat ID sa proizvoljnim starim zapisom. Rastojanje koordinatnog Beograda meri se do izabrane referentne tačke opštine, koja se kanonizuje u Beograd, ne nužno do centra Beograda.
+## Sledeće faze — još nije implementirano
+- Jedan OCM zahtev RS/maxresults10000, period60/5 jednim podešavanjem i početni invoke; dva uzastopna automatska poziva u logu.
+- HTTP/JSON/top-level greška,prazno,limit,višeod20% loših sirovih redova ili pad ciljnog broja>20% prema kompletnom Scan-u odbija sve promene. Jedan loš se preskače/loguje, njegov poznati stariID je zaštićen.
+- Duplikati: validan red, najnoviji validanUTC DateLastStatusUpdate, lex-min kanonskiJSON; isti rezultat za permutacije. Provera→sviupisi→brisanjeodsutnih, bez statezapisa. R/B/O/S/V/P/N definicije ostaju u plan.md. Tačno20% prolazi.
+- API GET/chargers?town= sa Query/paginacijom, validacija400, prazno200/count0, greška500; CelaSrbija all=true Scan, Detalji GetItem200/404/400. Bez OCM poziva iz browsera.
+- Na vrhu Grad/Pretraži, kanonski grad rezultata; markeri na Srbiji i popup sa nazivom,adresom,izvornimgradom/poštanskim,priključcima,verifikacijom,ID; koordinatni grad posebno označen; mesta odvojeno; N/A/false/0, count, stanja, textContent, tastatura/telefon i atribucijeOCM/OSM/GeoNames/RZS.
+- Jedna startkomanda,README,noviklon/startdvaput,ključsamo.env i ignorisani artefakti. Mejl do30.12.2026.12h,link/samostalanrad,odbranaistogdana na svomračunaru,startodpočetka. Vreme/učionica nepoznati.
 
-Definicije za zaštite: R=broj sirovih redova; B=broj nevalidnih redova pre deduplikacije; O=ID-jevi iz kompletnog Scan-a; S=svi poznati validni ID-jevi iz izvora, uključujući redove sa lošim drugim poljima; V=ID-jevi izabranih validnih redova. P=(S−V)∩O su zaštićeni stari zapisi. Očekivani konačni broj N=|V∪P|; odbiti ako B*5>R ili, za |O|>0, N*5<|O|*4. Ne brojati novi neispravan zapis kao postojeći punjač. Ako V nema nijednu stavku, odbiti. Brisanje je O−S, tek posle svih uspešnih upisa V.
 
-API pretrage: `{chargers,count,town,townLabel}`; validan grad bez rezultata200/count0, nevažeći/prazan/>100 znakova400, greška baze500 bez detalja. HTTP timeout15s, sync60s/256MB, API10s/128MB kao početne vrednosti; dokazati merenjem. Stari spor odgovor ne prepisuje noviji; UI ima loading/empty/error/success, label i tastaturu.
-
-**Provereno istraživanjem:** svih70 kandidata i svih58 poređenja su u [geography-measurement.md](geography-measurement.md), sa CSV/JSON dokazima. Predlog20km:57/70 dobija grad,13 ostaje nepoznato. Tekst i najbliži centar se slažu30/58; među35 tekstova na listi30/35. To nije mera stvarne geografske tačnosti niti administrativna granica. Izvor51 tačke: GeoNames cities15000, CC BY4.0, arhivski SHA256 u evidence/23-city-reference.json. Prag čeka Petrovu ocenu merenja.
-Zvanične beogradske opštine: Barajevo, Voždovac, Vračar, Grocka, Zvezdara, Zemun, Lazarevac, Mladenovac, Novi Beograd, Obrenovac, Palilula, Rakovica, Savski venac, Sopot, Stari grad, Surčin, Čukarica; https://www.beograd.rs/lat/gradska-vlast/a88363/O-Gradskoj-vlasti.html (otvoreno26.12.2026).
+## Dokumentovano ograničenje — Brestovac
+Najbliže referentno sedište nije nužno prava opština. Za Ledi MS Brestovac264470, izvor nema Town; postojeći algoritam daje Doljevac7,11km, Leskovac je17,46km. Zvanični UAP spisak i Putevi Srbije potvrđuju naselje Brestovac pod Leskovcem; tačna pripadnost samog tačke punjača nije dokazana bez granica. Izvori i razdvojeni statusi u geography-limitations.md/evidence53. Prag ostaje15km; nema promene algoritma/liste ili izuzetka po punjaču. Koordinatni grad u UI-ju ostaje označena procena, ne administrativna potvrda.
