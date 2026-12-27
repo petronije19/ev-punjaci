@@ -1,76 +1,67 @@
-# Zahtevi projekta: kontrolna lista
+# Doslovna provera zadatka — PDF ima prednost
 
-Izvor: `projekat.pdf` i mejl predavača. Ako se nešto razlikuje, važi PDF. Stavka se štikira tek kada postoji dokaz.
+Autoritet je `projekat.pdf`, odeljci 2 i 3. Ponovo pročitan ceo PDF; tačan izvod je
+[108](../work/evidence/2026-12-27-108-pdf-sections-two-three.txt).
+Prvi pokušaj izvoda 97 zahvatio je sadržaj/TOC, ne ova odeljka; ostaje istorijski dokaz, a ne važeći izvod.
 
-## Obavezno (uslov za položen predmet)
+„Provereno“ znači da postoje izvršeni testovi, uz navedeno ograničenje dokaza.
+„Nije završeno“ ne znači da nema preliminarnog koda: konačno prihvatanje skripte i README-a je u fazi 7.
+Predaja, pristup predavača i samostalna odbrana ostaju posebne otvorene stavke.
 
-| | Zahtev | Kako se proverava | Dokaz |
-|---|---|---|---|
-| [x] | Aplikacija sama, u redovnim razmacima, preuzima punjače sa Open Charge Map | dva uzastopna automatska pokretanja u logu, bez ručnog poziva | evidence/2026-12-27-19,25: dva5min, zatim60 |
-| [x] | Podaci se čuvaju kod nas; otvaranje stranice ne čeka preuzimanje | stranica radi i kad je izvor nedostupan, posle prvog preuzimanja | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [ ] | Na vrhu su polje za grad i dugme za pretragu | pregled stranice | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Prikazuju se samo punjači iz traženog grada | poređenje sa podacima u tabeli | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Pretraga ne zavisi od velikih i malih slova | `beograd`, `BEOGRAD` | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Pretraga ne zavisi od viška razmaka | `  Novi   Sad ` | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Pretraga ne zavisi od pisma | `Beograd`, `Београд` daju isti broj | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Neuredni podaci izvora ne kvare rezultat | testovi sa neurednim primerima | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Punjači su markeri na mapi Srbije | pregled stranice | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Prozorčić: naziv, adresa, grad i poštanski broj, broj priključaka, verifikovan, ID | klik na marker, svih šest stavki | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Podatak koji nedostaje prikazan je jasno, npr. „N/A“ | punjač bez poštanskog broja i bez grada | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Piše koliko je punjača prikazano, npr. „Prikazano 28 punjača“ | broj jednak broju iz odgovora servera; provera i za 0 i 1 | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | U dnu piše da su podaci sa Open Charge Map, uz link | klik na link | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+## Odeljak 2: svaka rečenica i svaka stavka prozorčića
 
-## Realizacija
+| ID | Rečenica ili pojedinačna stavka iz PDF-a | Gde je ispunjeno u kodu i na stranici | Izvršeni test / dokaz | Status |
+|---|---|---|---|---|
+| 2.0 | „Zahtevi u ovom odeljku su minimum koji projekat mora da ispuni da bi predmet bio položen.“ | Pravilo prihvatanja svih sledećih redova; plan ga ne može ublažiti. | Ova tabela i završna provera faze 8. | Važeće pravilo, ne funkcionalnost. |
+| 2.1 | „Aplikacija sama, u redovnim vremenskim razmacima, preuzima najnovije podatke o punjačima sa Open Charge Map servisa i čuva ih kod sebe.“ | `serverless.yml` EventBridge raspored → `syncChargers`; `functions/sync_chargers.py:handler/synchronize`; DynamoDB `chargers-local`. | Dva automatska poziva u dokazu 19, bez ručnog poziva, razmak 300,02 s; sadašnje pravilo 60 min proverava `check-sync-runtime.py`; unit i stvarni uvoz 13/53/105. | Provereno na MiniStack-u; nije test pravog AWS-a. |
+| 2.2 | „Korisnik ne čeka da se podaci preuzmu svaki put kada otvori stranicu, jer se prikazuju podaci koji su već sačuvani.“ | `web/app.js:loadChargers` čita naš API; `get_chargers.py` čita DynamoDB bez OCM HTTP-a. | `test_reader_never_requests_ocm`; `e2e/helpers.js` zabranjuje OCM API i proverava nula poziva; svi stvarni browser tokovi 105/111. | Provereno; kontrolisan je browser i reader, nije globalno obarana OCM mreža. |
+| 2.3 | „Na vrhu stranice nalaze se polje u koje korisnik upisuje naziv grada (npr. „Beograd“) i dugme za pretragu.“ | `web/index.html`: forma je u `header.site-header`, pored naziva; `style.css` prilagođava telefon. | `layout.spec.js` „PDF search is in the top banner…“: desktop i telefon, `toBeInViewport`, geometrija pre rezultata; RED107 → GREEN111. | Provereno. Stara bočna pretraga nije doslovno ispunjavala zahtev i uklonjena je. |
+| 2.4 | „Nakon pretrage prikazuju se samo punjači iz izabranog grada.“ | `get_chargers.py:query_chargers` koristi tačan TownIndex ključ; `app.js:showChargers` crta odgovor. | `real-flow.spec.js` poredi ID-jeve markera sa pravim API odgovorom; nezavisan Scan/API dokaz 34/105; unit uslovi Query-ja. | Provereno za kanonski grad. Zemun je Beograd; koordinatno određen grad je označena procena. |
+| 2.5 | „Pretraga ne treba da zavisi od toga kako je korisnik napisao naziv grada: velika ili mala slova, višak razmaka, latinica ili ćirilica.“ | Zajednički `towns.py:normalize_town` na upisu/pretrazi; forma šalje originalni unos API-ju. | `test_towns.py`; stvarni `real-flow.spec.js`; dodatni `pdf-contract.spec.js` poredi varijante sa nezavisnim kanonskim API odgovorom, bez fiksnih brojeva. | Provereno osnovnim testovima; dodatni kanonski invariant ima završni dokaz u 114. |
+| 2.6 | „Imajte u vidu da podatke na Open Charge Map unose korisnici, pa ni sami podaci nisu uvek uređeni.“ | `charger_data.py:to_item`, `towns.py:resolve_town`; preskakanje/log i zaštita poznatog ID-ja u sync-u; bezbedan DOM na stranici. | Unit tests za null/loše koordinate/ID/duplikate/normalizaciju; pravi DDB 13; `controlled.spec.js` proverava N/A, 0/Ne, HTML i URL. | Provereno za navedene slučajeve; najbliže sedište ne garantuje opštinu. |
+| 2.7 | „Punjači se prikazuju kao markeri na mapi Srbije.“ | Leaflet mapa i markeri u `app.js:showChargers`, početni centar Srbije i fitBounds rezultata. | `real-flow.spec.js` i kontrolisani markeri; slike pre 104 i posle 111. | Provereno. |
+| 2.8 | „Klikom na marker otvara se prozorčić sa osnovnim informacijama o punjaču:“ | `bindPopup(popupFor(...))`; `charger-view.js:popupFor`. | `real-flow.spec.js` „a real marker click shows every required popup field“ i kontrolisani click. | Provereno. |
+| 2.8a | naziv | Naslov h3 prozorčića, `title`, bezbedan textContent. | Poređenje sa stvarnim API poljem + hostile HTML test. | Provereno. |
+| 2.8b | adresa | „Adresa“ iz `addressLine1`. | Stvarni popup i kontrolisana nedostajuća adresa. | Provereno. |
+| 2.8c | grad i poštanski broj | „Grad iz izvora“ / „Poštanski broj“; procenjeni grad posebno označen. | Stvarni popup; kontrolisani `townRaw/postcode=null` i coordinate provenance. | Provereno. |
+| 2.8d | broj priključaka | `numberOfConnectors` = samo potpun zbir Quantity; `numberOfPoints` je zaseban „Broj mesta“. | Converter unit tests; popup API poređenje i partial/zero controlled test. | Provereno. PDF ne propisuje način računanja; ova semantika je izričito potvrđena od Petra. |
+| 2.8e | da li je punjač verifikovan | `verificationLabel`: true→Da, false→Ne, nedostaje→N/A. | Node unit i kontrolisani/realni popup; mutacija100 hvata gubitak poznatog False. | Provereno. |
+| 2.8f | ID punjača | „ID“, pozitivan kanonizovan OCM ID. | Stvarni popup poređenje i `parse_charger_id` unit tests. | Provereno. |
+| 2.9 | „Ako neki podatak nedostaje, prikažite to jasno (npr. „N/A“), umesto da polje ostane prazno.“ | `valueLabel/verificationLabel`, svi obavezni popup redovi ostaju vidljivi. | Node cases za null/undefined/prazno; Playwright controlled missing/partial, 0 nije N/A. | Provereno. |
+| 2.10 | „Na stranici treba da piše koliko je punjača trenutno prikazano, npr. „Prikazano 28 punjača“.“ | `countMessage` i `#result-count`; broj je dužina prikazanog skupa, ne fiksnih 28 niti broj klastera. | Node oblici 0/1/2/5/21; Playwright poređenje sa API count i praznim skupom. | Provereno za gradove. Cela Srbija i klasteri proveravaju se dodatno u fazi 6. |
+| 2.11 | „U dnu stranice navedite da podaci dolaze sa Open Charge Map servisa, uz link ka njihovom sajtu.“ | `footer.site-footer`, OCM link; dodatne atribucije OSM/GeoNames/RZS. | `real-flow.spec.js` footer linkovi; `layout.spec.js` footer u viewport-u bez praznog prostora. | Provereno. |
 
-| | Zahtev | Kako se proverava | Dokaz |
-|---|---|---|---|
-| [x] | Radi lokalno, u okruženju sa vežbi | pokretanje na MiniStack-u | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [ ] | Jedna skripta postavlja i pokreće sve, uključujući stranicu, bez ručnog kopiranja | novi klon u praznom folderu, dva puta zaredom | 87/88/89: svež klon a91de72, pokreni.sh dvaput, čist Git |
-| [ ] | README opisuje pokretanje korak po korak | neko prati samo README | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [x] | Svako koristi svoj API ključ, a ključ nije u kodu ni u repozitorijumu | `bash scripts/check-no-secrets.sh` | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
+## Odeljak 3: svaka rečenica
 
-## Proširenja (preporuka: bar dva)
+| ID | Rečenica iz PDF-a | Kod / korisničko mesto | Dokaz | Status |
+|---|---|---|---|---|
+| 3.1 | „Aplikacija se pokreće lokalno, u okruženju koje smo koristili na vežbama.“ | MiniStack1.5.41/StackDeck, Python Lambda, DynamoDB/API/S3 u `docker-compose.yml/serverless.yml`; stvarni lokalni URL stranice. | Pravi deploy/API/S3/browser u 105/111; localhost Docker probe93. | Provereno na emulatoru, bez realnog AWS-a. |
+| 3.2 | „Uz kod priložite skriptu (ili neki drugi automatizovan način) kojom se cela aplikacija, uključujući i stranicu, postavlja i pokreće bez ručnog kopiranja fajlova.“ | Preliminarni `pokreni.sh`, `upload-web.js`, concurrency hook; završna konsolidacija u fazi7. | Postoje preliminarni fresh-clone87/88/89 i početni korak pune provere105; to nije konačno prihvatanje završnog projekta. | **NIJE ZAVRŠENO — faza7**, po Petrovom nalogu. |
+| 3.3 | „U README fajlu opišite, korak po korak, kako se projekat pokreće.“ | Postoji nacrt README-a; mora se ponovo proveriti posle svih proširenja. | Preliminarni postupci postoje, završni čitalac/proba još nisu izvršeni. | **NIJE ZAVRŠENO — faza7**. |
+| 3.4 | „Za pristup Open Charge Map servisu potreban je besplatan API ključ, koji dobijate registracijom na njihovom sajtu.“ | Vlasnik računara pravi nalog/ključ; sync zahteva OCM_API_KEY u .env i šalje X-API-Key. | Petar je prijavio svoj ključ i200; stvarni sync13/53/105, 401/403/500 unit tests. | Pristup ključem provereno; postupak lične registracije je Petrova prijava, nije agent izvršio. |
+| 3.5 | „Svako koristi svoj ključ, i on ne sme da se nalazi u kodu niti u repozitorijumu.“ | Samo lokalni .env i sync environment; reader/browser bez ključa, .serverless ignorisan. | `check-no-secrets.sh` proverava tracked/untracked/staged/history; role/env probe; E2E browser ne poziva OCM. | Proverene zaštite i odsustvo ključa u Git-u; vlasništvo ključa po Petrovoj prijavi. |
 
-Izbor se upisuje posle odobrenog plana. Svako proširenje dobija svoje redove za proveru.
+## Dodatni zahtevi ove revizije
 
-| | Proširenje | Šta tačno radi | Dokaz |
-|---|---|---|---|
-| [x] | Bolji grad (odobreno, faze 2/3 pre API-ja) | Tekst ima prednost; geofallback sa pragom i townSource; jasno poreklo u popup-u | 27.12: browser71/78, S3 62, puni74; samo agentova provera |
-| [ ] | Cela Srbija (odobreno 26.12.2026) | Scan sa svim stranicama, i punjači bez određenog grada uključeni | |
-| [ ] | Detalji punjača (odobreno 26.12.2026) | GetItem po ID-ju, konektori, snaga, cena i N/A | |
+| Zahtev | Test / dokaz | Status |
+|---|---|---|
+| Gornja forma, neposredni rezultati, puna mapa, vidljiv footer | layout testovi,107→111 | Provereno |
+| SVG logo/markeri, bez dodatnog natpisa i usamljene tačke | layout SVG test,111 | Provereno |
+| Osnovni/popup/status≥14px, sporedni≥12px, kontrast≥4.5:1 | computed style i WCAG račun u layout.spec.js | Provereno za sopstveni DOM; ne meri tekst u spoljnim rasterskim pločicama |
+| Poruka o punoj adresi i start skripti za loš/nedostajući API | missing/network testovi | Provereno |
+| Fetch najviše15s, bez večnog učitavanja | virtualni browserclock fastForward16s | Provereno |
+| Wheel zum i native form Enter bez posebnog keydown-a | wheel test; stvarni Enter tokovi sa čekanjem API odgovora | Provereno |
+| Leaflet SRI/crossorigin iz izračunatih bajtova | hash109 i browserload | Provereno; markercluster SRI sledi kad se doda u fazi6 |
+| Dosledno „vi“ | nova gornja traka/poruke/Pretražite; legacy podaci nisu prepravljani | Provereno sopstveni tekst |
+| Slike pre/posle oba viewport-a i popup | lokalni ignorisani test-results run-ovi, putanje u104/111 | Provereno, ne ulaze uGit |
 
-Ideje iz zadatka: bolji grad, grupisanje markera, boja markera sa legendom, cela Srbija, punjači u blizini, ručno
-osvežavanje, filteri, lista gradova, detalji punjača. Dozvoljene su i sopstvene ideje.
+## Proširenja i preostali posao
 
-## Predaja: mejl predavačima do 30. 12. 2026. u 12 časova
+Bolji grad je realizovan kroz2/3/5. Odobreni naredni redosled je: Cela Srbija, Grupisanje markera, Detalji.
+Svako dobija unit/API/Playwright dokaz i poseban PR u radnu granu faze6, bez spajanja faze6 u main.
+Faza7 završava start/README/trajnu proveru i učenje29.12; faza8 pristup predavačima/predaju/odbranu.
+Petrova ručna provera nove gornje trake još nije prijavljena; ranija laptop provera važi za prethodni raspored.
 
-- [ ] link ka repozitorijumu, proveren iz privatnog prozora browsera
-- [ ] piše da li je rad samostalan ili u paru; ako je u paru, imena oba studenta
-- [ ] kod se posle mejla može menjati najkasnije do početka odbrane
+Završna UI revizija: 114 puna188Python/46Node/62browser provera exit0; 119 RED za preklop zuma i naslova, 120 puni64browser/slike/tajne. Slike su u ignorisanom test-results, konkretan run naveden u dokazu120.
 
-## Odbrana: 30. 12. 2026, uživo na fakultetu
-
-- [ ] vreme i učionica (biće objavljeni naknadno)
-- [ ] projekat se pokreće od početka na sopstvenom računaru; proba je uspela
-- [ ] ako je rad u paru, prisutna su oba studenta
-- [ ] svaki deo koda student ume da objasni bez pomoći
-
-## Dodatni prihvaćeni kriterijumi — Petrova dopuna 26.12.2026.
-
-- [ ] Brisanje nestalih tek posle potvrđenog potpunog uvoza; jedno preuzimanje10000; zaštite za neuspeh, prazno, limit, pad >20% prema Scan-u i >20% loših redova; logovi i testovi.
-- [ ] Svih 17 beogradskih opština pretražuje Beograd; stranica navodi kanonski grad, popup izvorni.
-- [ ] Inđija/Indjija/Indija/Инђија isti rezultat; nema Beograda iz samog prefiksa 11.
-- [ ] Jedno podešavanje menja 60 na 5 minuta; dva uzastopna automatska poziva sa dokazom.
-- [ ] Potvrđena semantika implementirana: potpun Quantity zbir iliN/A, NumberOfPoints zaseban broj mesta.
-
-Redosled odobrenih proširenja: Bolji grad (faze2/3), Cela Srbija, Detalji. Najveća koordinatna udaljenost15km je odobrena i proverena za čistu funkciju; primena kroz sync/UI tek sledi.
-
-Faza5: svi funkcionalni minimumi provereni u Chrome-u i na MiniStack-u. Jedna start skripta pokrenuta je dva puta (70/72); svež klon je potom prošao oba pokretanja (87/88) sa čistim Git stanjem (89). Petrova provera nove stranice još nije dostavljena. Dokazi browser71 i slike73; primer stvarnog popup-a78. Faze6–8/predaja nisu urađene.
-
-Konačna agentova provera90 prolazi:188Python/46Node, praviS3/API/CORS, stvarni Chrome pokrenut iz same provere, oba keyboard puta i stabilne slike. MiniStack ostaje na60min; student fazu5 još nije proverio. Prvi klon u sandbox/tmp82 nije prošao jer Docker nije video njegove fajlove (85/86); taj neuspeh ostaje, uspešni87/88 su iz svežeg klona u Docker-vidljivom, ignorisanom folderu.
-
-## Važeća dopuna: doslovni PDF audit pre faze6
-PDF odeljci2/3 ponovo pročitani, izvod evidence97. Prethodni bočni raspored nije doslovno ispunio
-„na vrhu stranice“; ova stavka je otvorena do nove topbar grane i Playwright dokaza.
-Start/README su preliminarno provereni, ali status je nije završeno do7 poPetrovomnalogu.
-Sledi tabela po svakoj rečenici, sa konkretnim code/page/test/evidence/status, bez zaključivanja iz plana.
+Konačna UI potvrda:122 exit0,64browser;121 slike bez preklopa.120 je neuspeo pokušaj, ne dokaz prolaza.

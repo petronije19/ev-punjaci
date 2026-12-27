@@ -14,10 +14,10 @@ Potrebni su Git i Docker sa Compose. Node i Python nisu potrebni na računaru za
 Potrebna je internet veza za prvo preuzimanje paketa, OCM i spoljne Leaflet/OSM resurse.
 Za stranicu koristite Chrome ili Firefox.
 
-Faza 5 je trenutno na grani za pregled, odvojeno od main-a:
+Osnovna aplikacija i Playwright provere su u main-u:
 
 ```sh
-git clone --branch feature/charger-map https://github.com/petronije19/ev-punjaci.git
+git clone --branch main https://github.com/petronije19/ev-punjaci.git
 cd ev-punjaci
 test -f .env || cp .env.example .env
 ```
@@ -50,7 +50,7 @@ Terminalski DNS za *.localhost može izostati; skripte koriste localhost sa Host
 ## Provera stranice
 
 - Otvaranje učitava Beograd. Broj se poredi sa tekućim API odgovorom.
-- U polje Grad upišite Zemun ili Београд, pritisnite Enter ili Pretraži: isti rezultat, naslov Beograd.
+- U polje Grad upišite Zemun ili Београд, pritisnite Enter ili Pretražite: isti rezultat, naslov Beograd.
 - Kliknite marker: naziv, adresa, izvorni grad, poštanski broj, priključci, mesta, verifikacija i ID.
 - Grad iz izvora ostaje u prozorčiću; koordinatno određen grad je posebno označen.
 - Palilula traži Beograd ili Niš. Nepostojeći grad daje 0 i poruku da nema rezultata.
@@ -88,7 +88,7 @@ Failuretrace/screenshot i HTMLizveštaj ostaju u ignorisanim test-results/<runID
 Svaki poziv čuva svoj direktorijum, pa kasniji uspeh ne briše trag prethodnog pada.
 Privremene CDP browser skripte su zamenjene Playwright-om i uklonjene.
 Tri privremene mutacije99/100/101 su detektovane; kod je vraćen bajt-po-bajt (hash98),
-puni prolaz102 je sačuvan. PredloženeizmeneGUIpremaPDF-u slede na zasebnojgrani.
+puni prolaz102 je sačuvan. Pretraga je sada u gornjoj traci, sa rezultatima odmah ispod i mapom pune širine.
 
 Start skripta i ovaj README su preliminarno provereni, ali završni acceptance ostaje
 **nije završeno do faze7**, prema Petrovom nalogu.

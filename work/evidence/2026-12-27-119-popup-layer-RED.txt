@@ -1,0 +1,49 @@
+UTC=2026-12-27T22:15:01.177892+00:00
+command=['bash', 'scripts/e2e.sh', 'popup-layer']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-47ad440f06a8 Creating 
+ Container hello-lambda-e2e-run-47ad440f06a8 Created 
+
+Running 2 tests using 2 workers
+
+  ✓  2 [racunar] › e2e/popup-layer.spec.js:3:1 › popup title is not covered by map zoom controls (1.4s)
+  ✘  1 [telefon] › e2e/popup-layer.spec.js:3:1 › popup title is not covered by map zoom controls (1.6s)
+
+
+  1) [telefon] › e2e/popup-layer.spec.js:3:1 › popup title is not covered by map zoom controls ─────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      13 |     const at = document.elementFromPoint(box.x + 2, box.y + box.height / 2);
+      14 |     return node === at || node.contains(at);
+    > 15 |   })).toBe(true);
+         |       ^
+      16 | });
+      17 |
+        at /app/e2e/popup-layer.spec.js:15:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-231504-958836338/popup-layer-popup-title-is-not-covered-by-map-zoom-controls-telefon/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-231504-958836338/popup-layer-popup-title-is-not-covered-by-map-zoom-controls-telefon/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-231504-958836338/popup-layer-popup-title-is-not-covered-by-map-zoom-controls-telefon/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-231504-958836338/popup-layer-popup-title-is-not-covered-by-map-zoom-controls-telefon/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [telefon] › e2e/popup-layer.spec.js:3:1 › popup title is not covered by map zoom controls ──────
+  1 passed (2.3s)
+
+
+exit=1

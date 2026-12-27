@@ -1,0 +1,78 @@
+UTC=2026-12-27T22:14:38.775979+00:00
+command=['bash', 'scripts/e2e.sh']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-2d932acda643 Creating 
+ Container hello-lambda-e2e-run-2d932acda643 Created 
+
+Running 62 tests using 2 workers
+
+  ✓   2 [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (857ms)
+  ✓   1 [racunar] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (1.1s)
+  ✓   3 [racunar] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (255ms)
+  ✓   5 [racunar] › e2e/layout.spec.js:6:1 › PDF search is in the top banner before results on both viewports (447ms)
+  ✓   4 [racunar] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (510ms)
+  ✓   7 [racunar] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (319ms)
+  ✓   6 [racunar] › e2e/layout.spec.js:18:1 › the map uses full width and footer ends at the viewport without blank space (404ms)
+  ✓   9 [racunar] › e2e/layout.spec.js:48:3 › unusable API missing explains the full start-script address (275ms)
+  ✓  10 [racunar] › e2e/layout.spec.js:48:3 › unusable API network explains the full start-script address (276ms)
+  ✓   8 [racunar] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (790ms)
+  ✓  11 [racunar] › e2e/layout.spec.js:60:1 › fetch timeout bounds loading using the browser clock (295ms)
+  ✓  13 [racunar] › e2e/layout.spec.js:94:1 › Leaflet has SRI/crossorigin and loads successfully (376ms)
+  ✓  12 [racunar] › e2e/layout.spec.js:79:1 › wheel input actually changes map zoom (817ms)
+  ✓  14 [racunar] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (815ms)
+  ✓  15 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "beograd" equals canonical Beograd (558ms)
+  ✓  16 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization " BEOGRAD " equals canonical Beograd (776ms)
+  ✓  17 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Београд" equals canonical Beograd (1.1s)
+  ✓  18 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Zemun" equals canonical Beograd (532ms)
+  ✓  20 [racunar] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (436ms)
+  ✓  19 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "  Novi   Sad " equals canonical Novi Sad (561ms)
+  ✓  22 [racunar] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (549ms)
+  ✓  21 [racunar] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (654ms)
+  ✓  23 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (508ms)
+  ✓  24 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (521ms)
+  ✓  25 [racunar] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (461ms)
+  ✓  27 [racunar] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (444ms)
+  ✓  26 [racunar] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (1.1s)
+  ✓  28 [racunar] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (440ms)
+  ✓  29 [racunar] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (353ms)
+  ✓  30 [racunar] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (228ms)
+review images racunar /app/test-results/20261227-231442-323588887/visual-save-page-and-popup-review-images-racunar/page.png /app/test-results/20261227-231442-323588887/visual-save-page-and-popup-review-images-racunar/popup.png
+  ✓  31 [racunar] › e2e/visual.spec.js:3:1 › save page and popup review images (1.2s)
+  ✓  32 [telefon] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (914ms)
+  ✓  33 [telefon] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (320ms)
+  ✓  35 [telefon] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (514ms)
+  ✓  34 [telefon] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (743ms)
+  ✓  36 [telefon] › e2e/layout.spec.js:6:1 › PDF search is in the top banner before results on both viewports (501ms)
+  ✓  37 [telefon] › e2e/layout.spec.js:18:1 › the map uses full width and footer ends at the viewport without blank space (458ms)
+  ✓  38 [telefon] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (366ms)
+  ✓  40 [telefon] › e2e/layout.spec.js:48:3 › unusable API missing explains the full start-script address (325ms)
+  ✓  39 [telefon] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (766ms)
+  ✓  41 [telefon] › e2e/layout.spec.js:48:3 › unusable API network explains the full start-script address (316ms)
+  ✓  42 [telefon] › e2e/layout.spec.js:60:1 › fetch timeout bounds loading using the browser clock (345ms)
+  ✓  44 [telefon] › e2e/layout.spec.js:94:1 › Leaflet has SRI/crossorigin and loads successfully (324ms)
+  ✓  43 [telefon] › e2e/layout.spec.js:79:1 › wheel input actually changes map zoom (492ms)
+  ✓  46 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "beograd" equals canonical Beograd (624ms)
+  ✓  45 [telefon] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (804ms)
+  ✓  47 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization " BEOGRAD " equals canonical Beograd (612ms)
+  ✓  48 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Београд" equals canonical Beograd (624ms)
+  ✓  49 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Zemun" equals canonical Beograd (614ms)
+  ✓  50 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "  Novi   Sad " equals canonical Novi Sad (580ms)
+  ✓  51 [telefon] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (435ms)
+  ✓  52 [telefon] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (600ms)
+  ✓  53 [telefon] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (591ms)
+  ✓  54 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (543ms)
+  ✓  55 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (618ms)
+  ✓  56 [telefon] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (554ms)
+  ✓  58 [telefon] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (533ms)
+  ✓  57 [telefon] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (1.2s)
+  ✓  59 [telefon] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (558ms)
+  ✓  61 [telefon] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (290ms)
+  ✓  60 [telefon] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (514ms)
+review images telefon /app/test-results/20261227-231442-323588887/visual-save-page-and-popup-review-images-telefon/page.png /app/test-results/20261227-231442-323588887/visual-save-page-and-popup-review-images-telefon/popup.png
+  ✓  62 [telefon] › e2e/visual.spec.js:3:1 › save page and popup review images (1.2s)
+
+  62 passed (19.7s)
+
+exit=0

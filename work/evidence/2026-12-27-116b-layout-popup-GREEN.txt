@@ -1,0 +1,26 @@
+UTC=2026-12-27T22:14:21.884213+00:00
+command=['bash', 'scripts/e2e.sh', '--grep', 'save page|popup|prozor|font']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-7e328bccdf1d Creating 
+ Container hello-lambda-e2e-run-7e328bccdf1d Created 
+
+Running 10 tests using 2 workers
+
+  ✓   1 [racunar] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (543ms)
+  ✓   2 [racunar] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (831ms)
+  ✓   3 [racunar] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (1.0s)
+  ✓   4 [racunar] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (1.0s)
+review images racunar /app/test-results/20261227-231425-785977778/visual-save-page-and-popup-review-images-racunar/page.png /app/test-results/20261227-231425-785977778/visual-save-page-and-popup-review-images-racunar/popup.png
+  ✓   5 [racunar] › e2e/visual.spec.js:3:1 › save page and popup review images (977ms)
+  ✓   6 [telefon] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (415ms)
+  ✓   7 [telefon] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (708ms)
+  ✓   8 [telefon] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (849ms)
+  ✓   9 [telefon] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (1.0s)
+review images telefon /app/test-results/20261227-231425-785977778/visual-save-page-and-popup-review-images-telefon/page.png /app/test-results/20261227-231425-785977778/visual-save-page-and-popup-review-images-telefon/popup.png
+  ✓  10 [telefon] › e2e/visual.spec.js:3:1 › save page and popup review images (988ms)
+
+  10 passed (5.6s)
+
+exit=0

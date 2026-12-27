@@ -1,0 +1,46 @@
+2. Minimalni zahtevi
+  Zahtevi u ovom odeljku su minimum koji projekat mora da ispuni da bi predmet bio položen.
+
+
+
+Ažurni podaci
+Aplikacija sama, u redovnim vremenskim razmacima, preuzima najnovije podatke o punjačima sa
+Open Charge Map servisa i čuva ih kod sebe. Korisnik ne čeka da se podaci preuzmu svaki put kada
+otvori stranicu, jer se prikazuju podaci koji su već sačuvani.
+
+Pretraga po gradu
+Na vrhu stranice nalaze se polje u koje korisnik upisuje naziv grada (npr. „Beograd“) i dugme za
+pretragu. Nakon pretrage prikazuju se samo punjači iz izabranog grada.
+
+Pretraga ne treba da zavisi od toga kako je korisnik napisao naziv grada: velika ili mala slova, višak
+razmaka, latinica ili ćirilica. Imajte u vidu da podatke na Open Charge Map unose korisnici, pa ni sami
+podaci nisu uvek uređeni.
+
+Prikaz na mapi
+Punjači se prikazuju kao markeri na mapi Srbije. Klikom na marker otvara se prozorčić sa osnovnim
+informacijama o punjaču:
+
+• naziv
+• adresa
+• grad i poštanski broj
+• broj priključaka
+• da li je punjač verifikovan
+• ID punjača
+Ako neki podatak nedostaje, prikažite to jasno (npr. „N/A“), umesto da polje ostane prazno.
+
+Broj rezultata
+Na stranici treba da piše koliko je punjača trenutno prikazano, npr. „Prikazano 28 punjača“.
+
+Izvor podataka
+U dnu stranice navedite da podaci dolaze sa Open Charge Map servisa, uz link ka njihovom sajtu.
+
+
+3. Realizacija
+• Aplikacija se pokreće lokalno, u okruženju koje smo koristili na vežbama.
+• Uz kod priložite skriptu (ili neki drugi automatizovan način) kojom se cela aplikacija, uključujući i
+  stranicu, postavlja i pokreće bez ručnog kopiranja fajlova.
+• U README fajlu opišite, korak po korak, kako se projekat pokreće.
+• Za pristup Open Charge Map servisu potreban je besplatan API ključ, koji dobijate registracijom na
+  njihovom sajtu. Svako koristi svoj ključ, i on ne sme da se nalazi u kodu niti u repozitorijumu.
+
+

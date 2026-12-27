@@ -75,6 +75,14 @@ export async function openPopup(page, id) {
   await candidate.click();
   const article = page.getByRole("article");
   await expect(article).toBeVisible();
+  const container = page.locator(".leaflet-popup").filter({ has: article });
+  await expect(container).toHaveCSS("opacity", "1");
+  await expect.poll(async () => {
+    const popup = await container.boundingBox();
+    const map = await page.getByRole("region", { name: "Mapa punjača u Srbiji" }).boundingBox();
+    return Boolean(popup && map && popup.x >= map.x && popup.y >= map.y &&
+      popup.x + popup.width <= map.x + map.width && popup.y + popup.height <= map.y + map.height);
+  }).toBe(true);
   return article;
 }
 

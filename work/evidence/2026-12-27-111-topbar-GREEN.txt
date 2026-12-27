@@ -1,0 +1,68 @@
+UTC=2026-12-27T17:35:25.306930+00:00
+command=['bash', 'scripts/e2e.sh']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-6d104224818b Creating 
+ Container hello-lambda-e2e-run-6d104224818b Created 
+
+Running 52 tests using 2 workers
+
+  ✓   2 [racunar] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (909ms)
+  ✓   1 [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (981ms)
+  ✓   3 [racunar] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (257ms)
+  ✓   4 [racunar] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (467ms)
+  ✓   5 [racunar] › e2e/layout.spec.js:6:1 › PDF search is in the top banner before results on both viewports (444ms)
+  ✓   6 [racunar] › e2e/layout.spec.js:18:1 › the map uses full width and footer ends at the viewport without blank space (401ms)
+  ✓   7 [racunar] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (325ms)
+  ✓   9 [racunar] › e2e/layout.spec.js:48:3 › unusable API missing explains the full start-script address (287ms)
+  ✓   8 [racunar] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (425ms)
+  ✓  10 [racunar] › e2e/layout.spec.js:48:3 › unusable API network explains the full start-script address (260ms)
+  ✓  11 [racunar] › e2e/layout.spec.js:60:1 › fetch timeout bounds loading using the browser clock (305ms)
+  ✓  13 [racunar] › e2e/layout.spec.js:94:1 › Leaflet has SRI/crossorigin and loads successfully (303ms)
+  ✓  12 [racunar] › e2e/layout.spec.js:79:1 › wheel input actually changes map zoom (710ms)
+  ✓  14 [racunar] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (515ms)
+  ✓  15 [racunar] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (401ms)
+  ✓  16 [racunar] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (510ms)
+  ✓  17 [racunar] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (709ms)
+  ✓  18 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (485ms)
+  ✓  20 [racunar] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (472ms)
+  ✓  19 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (570ms)
+  ✓  22 [racunar] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (450ms)
+  ✓  21 [racunar] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (817ms)
+  ✓  23 [racunar] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (443ms)
+  ✓  25 [racunar] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (220ms)
+  ✓  24 [racunar] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (347ms)
+review images racunar /app/test-results/20261227-183528-554857125/visual-save-page-and-popup-review-images-racunar/page.png /app/test-results/20261227-183528-554857125/visual-save-page-and-popup-review-images-racunar/popup.png
+  ✓  26 [racunar] › e2e/visual.spec.js:3:1 › save page and popup review images (807ms)
+  ✓  27 [telefon] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (597ms)
+  ✓  28 [telefon] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (324ms)
+  ✓  29 [telefon] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (532ms)
+  ✓  30 [telefon] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (511ms)
+  ✓  31 [telefon] › e2e/layout.spec.js:6:1 › PDF search is in the top banner before results on both viewports (512ms)
+  ✓  32 [telefon] › e2e/layout.spec.js:18:1 › the map uses full width and footer ends at the viewport without blank space (478ms)
+  ✓  33 [telefon] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (374ms)
+  ✓  34 [telefon] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (451ms)
+  ✓  35 [telefon] › e2e/layout.spec.js:48:3 › unusable API missing explains the full start-script address (297ms)
+  ✓  36 [telefon] › e2e/layout.spec.js:48:3 › unusable API network explains the full start-script address (287ms)
+  ✓  37 [telefon] › e2e/layout.spec.js:60:1 › fetch timeout bounds loading using the browser clock (325ms)
+  ✓  38 [telefon] › e2e/layout.spec.js:79:1 › wheel input actually changes map zoom (495ms)
+  ✓  39 [telefon] › e2e/layout.spec.js:94:1 › Leaflet has SRI/crossorigin and loads successfully (507ms)
+  ✓  40 [telefon] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (523ms)
+  ✓  41 [telefon] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (465ms)
+  ✓  42 [telefon] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (582ms)
+  ✓  43 [telefon] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (550ms)
+  ✓  44 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (544ms)
+  ✓  45 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (584ms)
+  ✓  46 [telefon] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (532ms)
+  ✓  48 [telefon] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (500ms)
+  ✓  47 [telefon] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (957ms)
+  ✓  49 [telefon] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (488ms)
+  ✓  50 [telefon] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (426ms)
+  ✓  51 [telefon] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (291ms)
+review images telefon /app/test-results/20261227-183528-554857125/visual-save-page-and-popup-review-images-telefon/page.png /app/test-results/20261227-183528-554857125/visual-save-page-and-popup-review-images-telefon/popup.png
+  ✓  52 [telefon] › e2e/visual.spec.js:3:1 › save page and popup review images (832ms)
+
+  52 passed (14.4s)
+
+exit=0

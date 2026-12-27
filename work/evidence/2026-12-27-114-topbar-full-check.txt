@@ -1,0 +1,542 @@
+UTC=2026-12-27T17:37:58.385640+00:00
+command=['bash', 'scripts/proveri.sh', '--run']
+OK: the key is not in the repository
+ Container hello-lambda-stackdeck-1 Running 
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-stackdeck-1 Waiting 
+ Container hello-lambda-stackdeck-1 Healthy 
+ Container hello-lambda-ministack-1 Healthy 
+npm warn deprecated querystring@0.2.1: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.
+npm warn deprecated lodash.get@4.4.2: This package is deprecated. Use the optional chaining (?.) operator instead.
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated superagent@7.1.6: Please upgrade to superagent v10.2.2+, see release notes at https://github.com/forwardemail/superagent/releases/tag/v10.2.2 - maintenance is supported by Forward Email @ https://forwardemail.net
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated querystring@0.2.0: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.
+npm warn deprecated querystring@0.2.0: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.
+npm warn deprecated uuid@8.0.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated aws-sdk@2.1693.0: The AWS SDK for JavaScript (v2) has reached end-of-support, and no longer receives updates. Please migrate your code to use AWS SDK for JavaScript (v3). More info https://a.co/cUPnyil
+
+added 550 packages, and audited 551 packages in 7s
+
+135 packages are looking for funding
+  run `npm fund` for details
+
+14 vulnerabilities (6 moderate, 3 high, 5 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+> ev-chargers@1.0.0 deploy
+> serverless deploy --stage local
+
+
+Deploying ev-chargers to stage local (us-east-1)
+Using serverless-localstack
+serverless-localstack: Reconfigured endpoints
+
+No changes to deploy. Deployment skipped. (1s)
+MiniStack sync reserved concurrency=1
+
+> ev-chargers@1.0.0 invoke
+> serverless invoke --stage local --function syncChargers
+
+Using serverless-localstack
+serverless-localstack: Reconfigured endpoints
+{
+    "received": 128,
+    "invalid": 0,
+    "previous": 128,
+    "written": 128,
+    "preserved": 0,
+    "deleted": 0,
+    "count": 128
+}
+
+> ev-chargers@1.0.0 upload
+> node scripts/upload-web.js
+
+Postavljeno 4 fajlova: app.js, charger-view.js, index.html, style.css
+http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566
+ Image ev-chargers-tests:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 526B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 355B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 99B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 42B done
+#6 DONE 0.0s
+
+#7 [2/4] COPY requirements-test.txt /tmp/requirements-test.txt
+#7 CACHED
+
+#8 [3/4] RUN pip install --no-cache-dir -r /tmp/requirements-test.txt
+#8 CACHED
+
+#9 [4/4] WORKDIR /app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:a4b389f9fb70a7d89455d16e351d3acb28258cbc73b0b5be2352f8511c338c72 done
+#10 naming to docker.io/library/ev-chargers-tests:local done
+#10 DONE 0.0s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image ev-chargers-tests:local Built 
+ Container hello-lambda-test-run-72aa27ea578f Creating 
+ Container hello-lambda-test-run-72aa27ea578f Created 
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.5, pluggy-1.5.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 188 items
+
+tests/test_charger_data.py ..................................            [ 18%]
+tests/test_get_chargers.py .........................                     [ 31%]
+tests/test_review_fixes.py ..........                                    [ 36%]
+tests/test_sync_chargers.py ......................                       [ 48%]
+tests/test_towns.py .................................................... [ 76%]
+.............................................                            [100%]
+
+============================= 188 passed in 0.31s ==============================
+
+> ev-chargers@1.0.0 test
+> node --test tests/test*.cjs tests/test*.mjs
+
+TAP version 13
+# Subtest: schedule 1 becomes rate(1 minute)
+ok 1 - schedule 1 becomes rate(1 minute)
+  ---
+  duration_ms: 1.575623
+  type: 'test'
+  ...
+# Subtest: schedule 5 becomes rate(5 minutes)
+ok 2 - schedule 5 becomes rate(5 minutes)
+  ---
+  duration_ms: 0.23391
+  type: 'test'
+  ...
+# Subtest: schedule 60 becomes rate(60 minutes)
+ok 3 - schedule 60 becomes rate(60 minutes)
+  ---
+  duration_ms: 0.087972
+  type: 'test'
+  ...
+# Subtest: schedule 01 becomes rate(1 minute)
+ok 4 - schedule 01 becomes rate(1 minute)
+  ---
+  duration_ms: 0.07836
+  type: 'test'
+  ...
+# Subtest: invalid interval "" stops configuration
+ok 5 - invalid interval "" stops configuration
+  ---
+  duration_ms: 0.737773
+  type: 'test'
+  ...
+# Subtest: invalid interval "0" stops configuration
+ok 6 - invalid interval "0" stops configuration
+  ---
+  duration_ms: 0.936118
+  type: 'test'
+  ...
+# Subtest: invalid interval "-1" stops configuration
+ok 7 - invalid interval "-1" stops configuration
+  ---
+  duration_ms: 0.208621
+  type: 'test'
+  ...
+# Subtest: invalid interval "1.5" stops configuration
+ok 8 - invalid interval "1.5" stops configuration
+  ---
+  duration_ms: 0.088093
+  type: 'test'
+  ...
+# Subtest: invalid interval "abc" stops configuration
+ok 9 - invalid interval "abc" stops configuration
+  ---
+  duration_ms: 0.267853
+  type: 'test'
+  ...
+# Subtest: invalid interval " 5" stops configuration
+ok 10 - invalid interval " 5" stops configuration
+  ---
+  duration_ms: 0.37827
+  type: 'test'
+  ...
+# Subtest: invalid interval "5 minutes" stops configuration
+ok 11 - invalid interval "5 minutes" stops configuration
+  ---
+  duration_ms: 0.13669
+  type: 'test'
+  ...
+# Subtest: invalid interval "1e2" stops configuration
+ok 12 - invalid interval "1e2" stops configuration
+  ---
+  duration_ms: 0.070309
+  type: 'test'
+  ...
+# Subtest: Serverless resolves the validated expression before deployment
+ok 13 - Serverless resolves the validated expression before deployment
+  ---
+  duration_ms: 0.296221
+  type: 'test'
+  ...
+# Subtest: correct ContentType for index.html
+ok 14 - correct ContentType for index.html
+  ---
+  duration_ms: 1.14148
+  type: 'test'
+  ...
+# Subtest: correct ContentType for style.css
+ok 15 - correct ContentType for style.css
+  ---
+  duration_ms: 0.114502
+  type: 'test'
+  ...
+# Subtest: correct ContentType for app.js
+ok 16 - correct ContentType for app.js
+  ---
+  duration_ms: 0.101208
+  type: 'test'
+  ...
+# Subtest: correct ContentType for data.json
+ok 17 - correct ContentType for data.json
+  ---
+  duration_ms: 0.092101
+  type: 'test'
+  ...
+# Subtest: correct ContentType for icon.svg
+ok 18 - correct ContentType for icon.svg
+  ---
+  duration_ms: 0.077559
+  type: 'test'
+  ...
+# Subtest: correct ContentType for tile.png
+ok 19 - correct ContentType for tile.png
+  ---
+  duration_ms: 0.100531
+  type: 'test'
+  ...
+# Subtest: upload recurses into web assets and excludes hidden local files
+ok 20 - upload recurses into web assets and excludes hidden local files
+  ---
+  duration_ms: 18.47302
+  type: 'test'
+  ...
+# Subtest: upload failure stays visible
+ok 21 - upload failure stays visible
+  ---
+  duration_ms: 3.163783
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 0
+ok 22 - Serbian count agreement for 0
+  ---
+  duration_ms: 1.236619
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 1
+ok 23 - Serbian count agreement for 1
+  ---
+  duration_ms: 0.195572
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 2
+ok 24 - Serbian count agreement for 2
+  ---
+  duration_ms: 0.088064
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 5
+ok 25 - Serbian count agreement for 5
+  ---
+  duration_ms: 0.113945
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 21
+ok 26 - Serbian count agreement for 21
+  ---
+  duration_ms: 0.125918
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 11
+ok 27 - Serbian count agreement for 11
+  ---
+  duration_ms: 0.13319
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 12
+ok 28 - Serbian count agreement for 12
+  ---
+  duration_ms: 0.107288
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 22
+ok 29 - Serbian count agreement for 22
+  ---
+  duration_ms: 0.113693
+  type: 'test'
+  ...
+# Subtest: Serbian count agreement for 111
+ok 30 - Serbian count agreement for 111
+  ---
+  duration_ms: 0.44894
+  type: 'test'
+  ...
+# Subtest: missing value null is N/A
+ok 31 - missing value null is N/A
+  ---
+  duration_ms: 0.645683
+  type: 'test'
+  ...
+# Subtest: missing value undefined is N/A
+ok 32 - missing value undefined is N/A
+  ---
+  duration_ms: 0.214591
+  type: 'test'
+  ...
+# Subtest: missing value "" is N/A
+ok 33 - missing value "" is N/A
+  ---
+  duration_ms: 0.098417
+  type: 'test'
+  ...
+# Subtest: missing value "   " is N/A
+ok 34 - missing value "   " is N/A
+  ---
+  duration_ms: 0.050387
+  type: 'test'
+  ...
+# Subtest: zero is known and false verification is Ne
+ok 35 - zero is known and false verification is Ne
+  ---
+  duration_ms: 0.137674
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "javascript:alert(1)" is not a link
+ok 36 - unsafe provider value "javascript:alert(1)" is not a link
+  ---
+  duration_ms: 0.256635
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "data:text/html,hello" is not a link
+ok 37 - unsafe provider value "data:text/html,hello" is not a link
+  ---
+  duration_ms: 0.090114
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "ftp://example.org" is not a link
+ok 38 - unsafe provider value "ftp://example.org" is not a link
+  ---
+  duration_ms: 0.051516
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "//example.org" is not a link
+ok 39 - unsafe provider value "//example.org" is not a link
+  ---
+  duration_ms: 0.933074
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "not a url" is not a link
+ok 40 - unsafe provider value "not a url" is not a link
+  ---
+  duration_ms: 0.085462
+  type: 'test'
+  ...
+# Subtest: unsafe provider value "https://" is not a link
+ok 41 - unsafe provider value "https://" is not a link
+  ---
+  duration_ms: 0.098198
+  type: 'test'
+  ...
+# Subtest: unsafe provider value null is not a link
+ok 42 - unsafe provider value null is not a link
+  ---
+  duration_ms: 0.04055
+  type: 'test'
+  ...
+# Subtest: safe provider link http://example.org/ is preserved
+ok 43 - safe provider link http://example.org/ is preserved
+  ---
+  duration_ms: 0.115738
+  type: 'test'
+  ...
+# Subtest: safe provider link https://example.org/path is preserved
+ok 44 - safe provider link https://example.org/path is preserved
+  ---
+  duration_ms: 0.044429
+  type: 'test'
+  ...
+# Subtest: search has a visible label and live feedback without a build step
+ok 45 - search has a visible label and live feedback without a build step
+  ---
+  duration_ms: 0.37452
+  type: 'test'
+  ...
+# Subtest: local website address names index.html instead of MiniStack's bucket listing
+ok 46 - local website address names index.html instead of MiniStack's bucket listing
+  ---
+  duration_ms: 0.891278
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.093947
+UTC 2026-12-27T17:38:21.579840+00:00
+count 128
+townSource {'text': 57, 'coordinates': 69, 'unknown': 2}
+rules [('ev-chargers-local-sync', 'rate(60 minutes)', 'ENABLED')]
+syncChargers runtime python3.11 timeout 60 memory 256 hasKey True
+syncChargers reservedConcurrency 1
+getChargers runtime python3.11 timeout 10 memory 128 hasKey False
+getChargers reservedConcurrency None
+LOG 2026-12-27T15:44:29.202000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T15:45:50.079000+00:00 sync_complete trigger=scheduled summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T15:50:50.099000+00:00 sync_complete trigger=scheduled summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:12:17.160000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:25:58.803000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:27:12.082000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:41:40.836000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T16:42:01.733000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T17:11:20.154000+00:00 sync_complete trigger=scheduled summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T17:28:50.210000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+LOG 2026-12-27T17:38:15.659000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+table chargers-local [{'AttributeName': 'chargerId', 'KeyType': 'HASH'}]
+indexes [('TownIndex', [{'AttributeName': 'town', 'KeyType': 'HASH'}], {'ProjectionType': 'ALL'})]
+syncChargers DynamoDB actions ['dynamodb:BatchWriteItem', 'dynamodb:Scan'] resources ['arn:aws:dynamodb:us-east-1:000000000000:table/chargers-local']
+syncChargers hasOCMKey True
+getChargers DynamoDB actions ['dynamodb:Query'] resources ['arn:aws:dynamodb:us-east-1:000000000000:table/chargers-local/index/TownIndex']
+getChargers hasOCMKey False
+policy configuration verified; not a real-AWS IAM enforcement test
+api_id c2705555
+api_url http://c2705555.execute-api.localhost:4566/chargers
+cors_config {"AllowHeaders": ["Content-Type"], "AllowMethods": ["GET"], "AllowOrigins": ["http://ev-chargers-web-local.s3-website.localhost:4566"]}
+GET Beograd status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+GET Београд status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+GET Zemun status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+independent complete table Scan 128 Beograd IDs 29
+Palilula 400 {'code': 'AMBIGUOUS_TOWN', 'message': 'Palilula postoji u Beogradu i Nišu. Upišite Beograd ili Niš.'}
+missing town 400 {'message': 'Unesite samo parametar town.'}
+unknown town 200 count 0
+disallowed origin: no Access-Control-Allow-Origin
+preflight 204 origin http://ev-chargers-web-local.s3-website.localhost:4566 methods GET
+CORS verified as HTTP headers; browser/UI verification belongs to stage5
+website index and public GetObject-only policy verified
+index.html 200 text/html; charset=utf-8 3121
+style.css 200 text/css; charset=utf-8 6329
+app.js 200 text/javascript; charset=utf-8 4725
+charger-view.js 200 text/javascript; charset=utf-8 3185
+S3 website verified on MiniStack; no real-AWS deployment
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-05ac8101c704 Creating 
+ Container hello-lambda-e2e-run-05ac8101c704 Created 
+
+Running 62 tests using 2 workers
+
+  ✓   2 [racunar] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (684ms)
+  ✓   1 [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (763ms)
+  ✓   3 [racunar] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (262ms)
+  ✓   4 [racunar] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (482ms)
+  ✓   5 [racunar] › e2e/layout.spec.js:6:1 › PDF search is in the top banner before results on both viewports (445ms)
+  ✓   6 [racunar] › e2e/layout.spec.js:18:1 › the map uses full width and footer ends at the viewport without blank space (403ms)
+  ✓   7 [racunar] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (365ms)
+  ✓   9 [racunar] › e2e/layout.spec.js:48:3 › unusable API missing explains the full start-script address (268ms)
+  ✓   8 [racunar] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (435ms)
+  ✓  10 [racunar] › e2e/layout.spec.js:48:3 › unusable API network explains the full start-script address (261ms)
+  ✓  11 [racunar] › e2e/layout.spec.js:60:1 › fetch timeout bounds loading using the browser clock (280ms)
+  ✓  13 [racunar] › e2e/layout.spec.js:94:1 › Leaflet has SRI/crossorigin and loads successfully (310ms)
+  ✓  12 [racunar] › e2e/layout.spec.js:79:1 › wheel input actually changes map zoom (738ms)
+  ✓  14 [racunar] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (433ms)
+  ✓  15 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "beograd" equals canonical Beograd (599ms)
+  ✓  16 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization " BEOGRAD " equals canonical Beograd (568ms)
+  ✓  17 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Београд" equals canonical Beograd (513ms)
+  ✓  18 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Zemun" equals canonical Beograd (553ms)
+  ✓  20 [racunar] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (394ms)
+  ✓  19 [racunar] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "  Novi   Sad " equals canonical Novi Sad (503ms)
+  ✓  22 [racunar] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (525ms)
+  ✓  21 [racunar] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (587ms)
+  ✓  23 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (504ms)
+  ✓  24 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (555ms)
+  ✓  25 [racunar] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (476ms)
+  ✓  26 [racunar] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (822ms)
+  ✓  27 [racunar] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (479ms)
+  ✓  29 [racunar] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (420ms)
+  ✓  28 [racunar] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (537ms)
+  ✓  30 [racunar] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (209ms)
+review images racunar /app/test-results/20261227-183826-757532560/visual-save-page-and-popup-review-images-racunar/page.png /app/test-results/20261227-183826-757532560/visual-save-page-and-popup-review-images-racunar/popup.png
+  ✓  31 [racunar] › e2e/visual.spec.js:3:1 › save page and popup review images (831ms)
+  ✓  32 [telefon] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (613ms)
+  ✓  33 [telefon] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (350ms)
+  ✓  34 [telefon] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (603ms)
+  ✓  35 [telefon] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (525ms)
+  ✓  36 [telefon] › e2e/layout.spec.js:6:1 › PDF search is in the top banner before results on both viewports (553ms)
+  ✓  37 [telefon] › e2e/layout.spec.js:18:1 › the map uses full width and footer ends at the viewport without blank space (484ms)
+  ✓  38 [telefon] › e2e/layout.spec.js:30:1 › SVG replaces font lightning and removed decorations do not cover the map (338ms)
+  ✓  39 [telefon] › e2e/layout.spec.js:39:1 › verification availability note belongs in the popup only (461ms)
+  ✓  40 [telefon] › e2e/layout.spec.js:48:3 › unusable API missing explains the full start-script address (308ms)
+  ✓  41 [telefon] › e2e/layout.spec.js:48:3 › unusable API network explains the full start-script address (280ms)
+  ✓  42 [telefon] › e2e/layout.spec.js:60:1 › fetch timeout bounds loading using the browser clock (318ms)
+  ✓  44 [telefon] › e2e/layout.spec.js:94:1 › Leaflet has SRI/crossorigin and loads successfully (343ms)
+  ✓  43 [telefon] › e2e/layout.spec.js:79:1 › wheel input actually changes map zoom (487ms)
+  ✓  45 [telefon] › e2e/layout.spec.js:121:1 › application text and popup meet font-size and contrast requirements (496ms)
+  ✓  46 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "beograd" equals canonical Beograd (599ms)
+  ✓  47 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization " BEOGRAD " equals canonical Beograd (598ms)
+  ✓  48 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Београд" equals canonical Beograd (595ms)
+  ✓  49 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "Zemun" equals canonical Beograd (595ms)
+  ✓  50 [telefon] › e2e/pdf-contract.spec.js:8:3 › PDF normalization "  Novi   Sad " equals canonical Novi Sad (527ms)
+  ✓  51 [telefon] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (441ms)
+  ✓  52 [telefon] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (579ms)
+  ✓  53 [telefon] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (565ms)
+  ✓  54 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (566ms)
+  ✓  55 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (579ms)
+  ✓  56 [telefon] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (520ms)
+  ✓  58 [telefon] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (515ms)
+  ✓  57 [telefon] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (820ms)
+  ✓  59 [telefon] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (516ms)
+  ✓  60 [telefon] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (439ms)
+  ✓  61 [telefon] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (272ms)
+review images telefon /app/test-results/20261227-183826-757532560/visual-save-page-and-popup-review-images-telefon/page.png /app/test-results/20261227-183826-757532560/visual-save-page-and-popup-review-images-telefon/popup.png
+  ✓  62 [telefon] › e2e/visual.spec.js:3:1 › save page and popup review images (831ms)
+
+  62 passed (17.1s)
+OK: the key is not in the repository
+Sve provere su prošle.
+
+exit=0

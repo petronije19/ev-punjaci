@@ -71,5 +71,22 @@ export function popupFor(charger) {
   }
   source.append(document.createTextNode("Izvor: "), provider);
   popup.append(source);
+  const note = document.createElement("p");
+  note.className = "verification-note";
+  note.textContent = "Verifikacija ne znači da je punjač trenutno slobodan.";
+  popup.append(note);
+  popup.tabIndex = 0;
   return popup;
+}
+
+export function lightningIcon() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M13 2 4 14h7l-1 8 10-12h-7z");
+  path.setAttribute("fill", "currentColor");
+  svg.append(path);
+  return svg;
 }
