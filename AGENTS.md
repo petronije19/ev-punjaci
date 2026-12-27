@@ -129,7 +129,7 @@ under a Compose profile). Put the exact, verified command in this file once it e
 `TEST COMMAND: docker compose --profile test run --rm test`
 
 Build the test image first: `docker compose --profile test build test`. Tested on Python 3.11.18 / pytest 8.3.5;
-131 tests pass. Original RED/GREEN hashes36–38 are preserved; Petar subsequently approved formatting only.
+153 tests pass at stage3 (GREEN18). Original phase2 RED/GREEN hashes36–38 are preserved; Petar subsequently approved formatting only.
 Current test hashes: work/evidence/2026-12-26-51-formatted-test-hashes.sha256; identical AST proof50b and GREEN52b.
 
 ## Commit messages
@@ -173,3 +173,12 @@ the student has explained every part without help.
 - docs/AI_USAGE.md and work/defense.md are local, ignored and untracked. Keep existing history unchanged.
 - Commit and push working branches autonomously after full tests and secret checks. Merge main only after Petar checks.
 - Stage2 merge via pull request is explicitly approved based on student evidence55/56. Stages3/4 each need a branch and tests first; stop after stage4 for Petar's verification, without merging them.
+
+## Stage3 implementation notes
+- Runtime downloads compact=false once (measurement04b/21); connector/provider names are included without a reference cache.
+- MiniStack CloudFormation did not apply reserved concurrency. bin/npm run deploy also runs scripts/set-local-concurrency.sh and checks1 via local Lambda API.
+- An explicit stdout logger preserves sync validation/completion messages in this emulator.
+- Textual Zlatibor can differ from coordinate-derived Čajetina; no per-charger exceptions.
+- Stage5 must ask for Beograd/Niš on bare Palilula and link dataProviderUrl only for http:// or https://.
+
+Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.099UTC, razmak300.02s, oba128bezgreške. Deploy24 i runtime25 potvrđuju povratak na rate60minutes i reservedConcurrency1. Role/schema26 potvrđuje Sync samoScan+BatchWriteItem na chargers-local; to nije AWS enforcement test. Faza3 spremna za nezavisnu Petrovuproveru; radna grana se commituje/pushuje bez merge-a u main po novom pravilu. Faza4 dalje zasebno, API pre UI-ja.

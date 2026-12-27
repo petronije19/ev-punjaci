@@ -1,0 +1,11 @@
+UTC=2026-12-27T15:44:29.377334+00:00
+command=['bash', '-c', 'docker compose exec -T ministack python - < work/probes/check-sync-runtime.py']
+UTC 2026-12-27T15:44:29.724302+00:00
+count 128
+townSource {'text': 57, 'coordinates': 69, 'unknown': 2}
+rules [('ev-chargers-local-sync', 'rate(5 minutes)', 'ENABLED')]
+syncChargers runtime python3.11 timeout 60 memory 256 hasKey True
+syncChargers reservedConcurrency 1
+LOG 2026-12-27T15:44:29.202000+00:00 sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+
+exit=0

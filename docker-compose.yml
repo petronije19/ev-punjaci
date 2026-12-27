@@ -12,6 +12,7 @@ x-env: &env
   AWS_ACCESS_KEY_ID: test
   AWS_SECRET_ACCESS_KEY: test
   AWS_REGION: us-east-1
+  SYNC_INTERVAL_MINUTES: ${SYNC_INTERVAL_MINUTES:-60}
   # Inside the compose network MiniStack is reachable by its service name.
   AWS_ENDPOINT_URL: http://ministack:4566
   # Keep Serverless Framework v3 quiet and offline.

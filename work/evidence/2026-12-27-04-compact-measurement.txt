@@ -1,0 +1,8 @@
+UTC=2026-12-27T15:39:45.935020+00:00
+command=['python3', '-B', 'work/probes/profile-compact.py']
+  File "/home/petar/Desktop/ev_punjaci/work/probes/profile-compact.py", line 50
+    })))
+       ^
+SyntaxError: unmatched ')'
+
+exit=1

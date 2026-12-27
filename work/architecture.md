@@ -1,6 +1,6 @@
 # Arhitektura — posle prihvaćenog Claude chat pregleda
 
-**Provereno:** plan je odobren uz Petrove izmene. **Provereno unit testovima:** čista normalizacija/geofunkcija/konverzija faze2 (131 test). **Neprovereno:** infrastruktura, sync/API/UI. Starter još ima TODO resurse (`serverless.yml:52`,`:57`), nedovršene handlere (`functions/sync_chargers.py:18`,`:28`,`:35`, `functions/get_chargers.py:13`) i TODO pretragu (`web/app.js:22`). Početni deploy nije dokaz aplikacije (evidence/05).
+**Provereno:** faza2 spojena krozPR1; sync/schema na stvarnom MiniStack-u (deploy12, initial14, runtime15, izolovanaDDB provera13). API/UI tek slede. Kod sync: functions/sync_chargers.py:22, schema/role serverless.yml:39. Dva automatska poziva još se pasivno posmatraju19.
 
 ## Planirani tok
 1. EventBridge na60 minuta ili jednim podešavanjem5 poziva syncChargers; start ga jednom poziva odmah.
@@ -27,14 +27,24 @@ Koordinate su Decimal; null, false i0 su odvojeni. Priključci su zbir potpunih 
 Odgovor `{chargers,count,town,townLabel}` uključuje poreklo po zapisu. Popup ima „Grad iz izvora“ i, za fallback, „Grad za pretragu: X (određen po koordinatama)“. Koordinatni grad je procena iz najbližeg centra, ne potvrđena administrativna pripadnost.
 
 ## Rizici i granice dokaza
-Scan ni uz strong read nije snapshot pri konkurentnim piscima; plan zahteva jedan sync i bez drugih pisaca. ReservedConcurrency podršku tek proveriti. Parcijalni upis/brisanje nije atomski rollback; broj u tabeli posle greške nije nužno poslednji uspešni skup. Primer100 starih+100 novih→200, pa retry100 blokiran, pokazan je Petru pre izmene (evidence/22). README opisuje backup, proveru i odobren ručni oporavak; nema tihog spuštanja praga.
-**Provereno:** glavni proces emulatora Python3.13.18/boto1.43.124, health MiniStack1.5.41 (evidence/08). **Neprovereno:** stvarna Lambda, raspored, IAM, CORS, GSI, paginacija i mapa. Probe paketa ponoviti u projektu. Zajedničko Compose ime hello-lambda (`docker-compose.yml:8`) znači da se pri oporavku ne resetuje slepo celo okruženje.
+Scan ni uz strong read nije snapshot pri konkurentnim piscima; plan zahteva jedan sync i bez drugih pisaca. MiniStack CF nije primenio reserved concurrency; wrapper bin/npm:2 postavlja/proverava direktnim lokalnim API-jem, runtime15 vraća1. Parcijalni upis/brisanje nije atomski rollback; broj u tabeli posle greške nije nužno poslednji uspešni skup. Primer100 starih+100 novih→200, pa retry100 blokiran, pokazan je Petru pre izmene (evidence/22). README opisuje backup, proveru i odobren ručni oporavak; nema tihog spuštanja praga.
+**Provereno:** glavni proces emulatora Python3.13.18/boto1.43.124, health MiniStack1.5.41 (evidence/08). **Provereno:** deklarisani Lambda runtimepython3.11, timeout60/memory256, tabela128 i pravilo5min. **Neprovereno:** dva automatska poziva još čekaju; CORS/API/UI tek slede; IAM konfiguracija nije dokaz pune AWS bezbednosne izolacije. Probe paketa ponoviti u projektu. Zajedničko Compose ime hello-lambda (`docker-compose.yml:8`) znači da se pri oporavku ne resetuje slepo celo okruženje.
 
 
 ## Stvarno završeno u fazi 2
-functions/towns.py sada sadrži normalizaciju,nearest_town,resolve_town i poreklo; functions/charger_data.py čist to_item; JSON referenca ima167 tačaka/145 kanonskih sedišta, izvor/obuhvat po RZS i GeoNames. Stara sync_chargers.to_item placeholder funkcija još nije povezana sa čistim converter-om; to je faza3 uz handler testove. Niš/Palilula i pridružena naselja razrešena su prema odobrenom planu.
-Test profil ima samo readonly functions/tests/pytest.ini mountove, bez .env; Docker build context samo requirements i Dockerfile. RED36→GREEN37,hash38 i128record smoke40 dokazuju ovaj čisti sloj, ne cloud servise. Main50f9bfa je pushovan na privatanrepo, faza2 čeka kapijuB nafeature/town-normalization.
+functions/towns.py sada sadrži normalizaciju,nearest_town,resolve_town i poreklo; functions/charger_data.py čist to_item; JSON referenca ima167 tačaka/145 kanonskih sedišta, izvor/obuhvat po RZS i GeoNames. sync_chargers sada uvozi čist to_item;153 testova18 uključujehandler/sync. Niš/Palilula i pridružena naselja razrešena su prema odobrenom planu.
+Test profil ima samo readonly functions/tests/pytest.ini mountove, bez .env; Docker build context samo requirements i Dockerfile. RED36→GREEN37,hash38 i128record smoke40 dokazuju ovaj čisti sloj, ne cloud servise. Main50f9bfa je pushovan na privatanrepo, faza2 spojena PR1; faza3 je feature/sync-chargers.
 
 
 ## Dokumentovano ograničenje — Brestovac
 Najbliže referentno sedište nije nužno prava opština. Za Ledi MS Brestovac264470, izvor nema Town; postojeći algoritam daje Doljevac7,11km, Leskovac je17,46km. Zvanični UAP spisak i Putevi Srbije potvrđuju naselje Brestovac pod Leskovcem; tačna pripadnost samog tačke punjača nije dokazana bez granica. Izvori i razdvojeni statusi u geography-limitations.md/evidence53. Prag ostaje15km; nema promene algoritma/liste ili izuzetka po punjaču. Koordinatni grad u UI-ju ostaje označena procena, ne administrativna potvrda.
+
+
+## Dopuna 2026-12-27 — pregled detalja i radni tok
+Provereno merenjem04b:128 istihID-jeva u compact=true/false, bez promena gradova/koordinata/Quantity/brojamesta. Compact=false daje sve nazive konektora128/128 i naziv izvora128/128; snaga barjednog123/128, svih122/128. Izabrano compact=false umesto zasebnog referentnog zahteva/cache-a: jedan HTTP poziv po osvežavanju, bez nove zavisnosti. Reference/ConnectionType i DataProvider se vraćaju uz lokacije; merenje je dokaz za ovaj snimak, ne obećanje buduće potpunosti.
+Petar je prijavio Claude čitalački pregled towns.py i charger_data.py i dobru strukturu; to nije izvršavanje testova ili nezavisan pregled budućih handlera.
+Palilula API:400 sa objašnjenjem da naziv postoji u Beogradu i Nišu i zahtevom da se upiše grad; faza5 prikazuje tu poruku. dataProviderUrl se u fazi5 pretvara u link samo za http:// ili https://; ostali stringovi nisu linkovi.
+Ograničenje: tekst ima prednost. Punjač sa tekstom Zlatibor traži se pod Zlatiborom, dok obližnji bez teksta može biti pod Čajetinom. Nema izuzetaka po punjaču,15km ostaje.
+Novo pravilo Petar: učenje29.12 bez blokiranja rada; lokalni dnevnici ignorisani. Faza2 provere55/56 exit0, odobren PR1 i merge. Faze3/4 zasebne grane, testovi pre koda, autonomni commit/push posle testova/tajni; merge čeka Petra.
+
+Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.099UTC, razmak300.02s, oba128bezgreške. Deploy24 i runtime25 potvrđuju povratak na rate60minutes i reservedConcurrency1. Role/schema26 potvrđuje Sync samoScan+BatchWriteItem na chargers-local; to nije AWS enforcement test. Faza3 spremna za nezavisnu Petrovuproveru; radna grana se commituje/pushuje bez merge-a u main po novom pravilu. Faza4 dalje zasebno, API pre UI-ja.
