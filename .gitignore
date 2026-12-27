@@ -13,3 +13,6 @@ POCNI-OVDE.md
 # Local learning and tool-use journals; retain existing history.
 docs/AI_USAGE.md
 work/defense.md
+
+# Disposable development clones and browser artifacts.
+work/.local/

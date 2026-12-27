@@ -1,0 +1,5 @@
+UTC=2026-12-27T16:42:05.226941+00:00
+command=['bash', '-c', 'git -C "$1" rev-parse HEAD; git -C "$1" status --porcelain; test -z "$(git -C "$1" status --porcelain)"', '_', '/home/petar/Desktop/ev_punjaci/work/.local/clone.46B0ya']
+a91de724112ceccf1f533f080a5a8430d2e4679b
+
+exit=0

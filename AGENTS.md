@@ -190,9 +190,12 @@ Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.09
 - Public ID parser: charger_data.parse_charger_id. Logger uses an existing ancestor handler or one stdout handler, avoiding duplicate root output.
 - scripts/sync-schedule.cjs validates positive whole minutes before deployment and generates singular1/plural5/60. Actual MiniStack values verified, restored60.
 - Temporary checks live in work/: check-stages-three-four.sh and check-stage-five.sh. Stage7 must consolidate a permanent checker and include set-local-concurrency.sh in the start flow.
-- Minimal pokreni.sh now covers the required single-command startup; it includes the concurrency workaround through bin/npm deploy. Starts70/72 pass; final fresh-clone verification and defense rehearsal still belong in the verification plan.
+- Minimal pokreni.sh now covers the required single-command startup; it includes the concurrency workaround through bin/npm deploy. Starts70/72 pass; fresh clone87/88 passed twice and89 stayed clean. Stage7 still repeats the final rehearsal after extensions.
 - Page: defaultBeograd, safe DOM popups, full/partialQuantity distinction, source town and coordinates label, explicit keyboard Enter/Space, request counter checked after JSON.
 - S3 address must include /index.html?api=... because bare MiniStack bucket root gives a REST listing. ./bin/npm run url prints the complete address.
 - Tests: docker compose --profile test run --rm test (188 Python); ./bin/npm test (46 Node). Browser uses existing Chrome159/Node22 CDP only, with no new dependency. Full check: bash work/check-stage-five.sh (automatically saves caller evidence).
-- Hash manifests51/17/27/41/55/64/69 remain unchanged. Browser71 passed, stable desktop/mobile screenshots73 inspected; combined74 exit0.
+- Hash manifests51/17/27/41/55/64/69 remain unchanged. Browser71 passed, stable desktop/mobile screenshots73 inspected; combined90 exit0.
 - Existing evidence is immutable. Local docs/AI_USAGE.md and work/defense.md stay ignored and untracked. Record new review as a claim from Petar, never invent student checks or independent execution.
+
+- Stage5 PR5 is open; core app commit a91de72 passed fresh-clone startup twice (87/88) and integrity89. Temporary clone/env/package output was removed. Docker cannot see this sandbox/tmp bind (85/86), so disposable clones use ignored work/.local.
+- Stronger Enter regression75 first failed; explicit input keydown/requestSubmit with !isComposing fixed it. Identical test76hash passes78. The final checker includes both real browser cases and stable screenshots;90exit0.

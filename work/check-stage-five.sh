@@ -56,6 +56,7 @@ test -n "$site_url"
 shots=$(mktemp -d /tmp/ev-stage-five-screenshots.XXXXXX)
 node work/browser/check-page.mjs "$site_url" "$shots"
 node work/browser/check-indjija.mjs "$site_url" "$shots/indjija-popup.png"
+node work/browser/screenshots.mjs "$site_url" "$shots/stable"
 bash scripts/check-no-secrets.sh
 git status -sb
 echo "$site_url"

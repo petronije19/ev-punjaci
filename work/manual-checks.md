@@ -28,11 +28,11 @@ Ne resetuje emulator ili tabelu. Browser test koristi postojeće razvojneChrome/
 
 | Provera | Agent | Petar |
 |---|---|---|
-| Unit/hash/MiniStack/browser |74exit0 | čeka novu proveru |
+| Unit/hash/MiniStack/browser |90exit0 | čeka novu proveru |
 | Stvarni podaci/Enter/Space/N/A |71/78,29Beograd i1Inđija | čeka klikove |
 | Računar/telefon |73stabilne slike pregledane | čeka |
 | Startup dva puta |70/72exit0, isti postojeći emulator | čeka |
-| Svež klon | još nije dokazan u ovoj reviziji | čeka |
+| Svež klon |87/88 oba exit0,89 čist Git | čeka |
 
 Simulirani500 i sporiJSON provereni su browser71; to nisu tvrdnje o kvaru pravogservera.
 Samostalni odgovori ne traže se sada; učenje29.12, lokalni defense.md.

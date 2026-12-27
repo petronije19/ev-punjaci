@@ -34,6 +34,7 @@ Skripta proverava Docker i tajne, podiže MiniStack/StackDeck, instalira zaklju�
 deployuje resurse, postavlja konkurentnost jednog sync pisca, jednom odmah popunjava tabelu
 i postavlja sve web fajlove sa odgovarajućim ContentType. Na kraju ispisuje punu adresu za browser.
 Može se ponoviti bez ručnog kopiranja ili resetovanja podataka.
+Provereno iz svežeg GitHub klona a91de72, dva puta zaredom (dokazi87/88), sa čistim Git stanjem89.
 
 MiniStack: localhost:4566. StackDeck konzola: http://localhost:4577.
 Stanje emulatora je u memoriji: docker compose down ga briše; posle restarta ponovite pokreni.sh.
@@ -171,3 +172,7 @@ commit `507f17f85d5eb806966299da4a2c1cf2ed29a3dd`, preuzet 26.12.2026. Kursni pr
 `07/07-shop` koristi se kao referenca za stil. U korenu preuzetog repozitorijuma nije pronađen LICENSE;
 ovde se ne tvrdi da materijal ima neku određenu otvorenu licencu. Naknadno preuzet kod beleži se posebno.
 Petar Popović radi samostalno; stvarna AI pomoć i njegove provere beleže se u lokalnom, nepraćenom docs/AI_USAGE.md.
+
+Razvojna napomena: Docker u ovom sandbox-u ne vidi sadržaj njegovog /tmp kroz bindmount.
+Sveže klonove za ovu proveru pravili smo u ignorisanom work/.local, koji Docker vidi, i uklonili ih
+posle provere. To nije promena zavisnosti ili prelazak na npm install; npm ci ostaje zaključan.
