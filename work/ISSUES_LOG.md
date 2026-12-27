@@ -46,3 +46,15 @@ Petar je izričito zatražio formatiranje, zbog čega bajtovskiSHA više nije st
 
 ## AST izveštaj50 imao literalni završni backslash-n (ispravljeno bez gubitka sirovog zapisa)
 Prvi JSON zapis nije bio validan zbog sufiksa, pa je sačuvan kao50-formatting-comparison-invalid-json.txt. Finalno stvarno ponovno poređenje svihfajlova dalo validan50b-final-formatting-comparison.json i exit0. Nema menjanja AST-a, aplikacije ili testova radi ovog ispravljenog dokaznog formata.
+
+
+## 2026-12-27 — stvarna dopuna i promena toka
+Petarovi odgovori za Palilulu i nepotpunQuantity su materijal za učenje, nisu samostalni odgovori. Kod ih potvrđuje; False/None su vrednosti konvertera, Ne/N/A buduće stranice. Dokazi55/56 imaju exit0; commit5dc11ed i PR1 su napravljeni i spojeni uz izričitu dozvolu. Učenje je29.12, pitanja ne blokiraju rad. Dnevnici su ignorisani i uklonjeni iz praćenja bez prepravljanja istorije.
+Greška tokom checkout stare main grane: Git je privremeno uklonio lokalne dnevnike. Vraćeni su prethodni staged sadržaji iz lokalnih Git blobova (AI_USAGE f6037d2, defense586c39d), uz ovu dopunu o stvarnim novim događajima. Pre narednog prelaska grana čuva se lokalna rezervna kopija.
+Petar je prijavio da je Claude čitanjem pregledao towns.py i charger_data.py: struktura dobra, detalji compact formata zahtevaju proveru. Nije pregledao budući sync/API kod niti je prijavljeno izvršavanje testova. Codex je napisao testove sync-a pre implementacije (RED02, GREEN03), skriptom izmerio compact format (prvo syntaxerror04, ispravljeno04b). Compact=false128/128 nazivi konektora i izvora,123 ima neku snagu/122 sve snage, istiID/grad/Quantity kao compact=true. Izabran jedan zahtevfalse, bez novog paketa. MiniStack je bio ugašen, pokrenut i deploy05 uspeo; početni sync06 upisao128 bezgreške. Ovo nisu Petrove provere.
+
+## MiniStack CF konkurentnost i logovanje — zatvoreno
+07: deklarisanoreservedConcurrency1, get_function_concurrency prazno; direktniput/get vraća1. Wrapper posle svakog deploy-a primenjuje/proverava samo taj lokalni parametar, dokaz12/15. Nije menjana biblioteka niti praviAWS. INFO bez stdout handlera nije bio u CloudWatch-u; stdoutRED09 potvrđuje, ispravljeno explicitStreamHandler, GREEN18 i runtime15 potvrđuju. Novi testovi dodati za ovu regresiju, očekivanja nisu menjana.
+
+## Dopunsko poređenje kompaktnih adresa — zatvoreno
+Merni23 je pogrešno pretpostavio identičnu strukturu kompletnog AddressInfo objekta izmeđucompact formata; assert je pao. To nije bio aplikativni test, niti nalaz promene grada/Quantity. Dopunjen merni23b posebno poredi Town/Latitude/Longitude/Postcode/Title/AddressLine1, Quantity po svakom priključku, NumberOfPoints i verifikaciju: sve isto. Celokupna proširena struktura se ne smatra jednakom. Izvorni23 ostaje sa exit1; unit testovi/očekivanja nisu menjani.

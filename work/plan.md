@@ -3,7 +3,7 @@
 Rešenje: periodični sync jednim OCM zahtevom čuva podatke i bezbedno briše odsutne ID-jeve posle provera/upisa. Čista normalizacija/koordinatno razrešenje daje kanonski grad, a S3 stranica preko HTTP API-ja prikazuje mapu, nacionalni skup i detalje.
 
 ## Potvrđeno i izabrano
-- Prvi commit50f9bfa je napravljen posle stvarnog student baseline30, ponovljenih tajni i dva tačna odgovora uz deklarisanu Claude pomoć. Faza2 radi na feature/town-normalization; nema njenog commita pre nove kapijeB.
+- Prvi commit50f9bfa je napravljen posle stvarnog student baseline30, ponovljenih tajni i dva tačna odgovora uz deklarisanu Claude pomoć. Faza2 radi na feature/town-normalization; faza2 je spojena krozPR1 nakon provera55/56.
 - Lista167 tačaka/145 kanonskih naziva: GeoNames RS, potvrda šifara/naziva RZS SIFOPS. Audit175 povezanih/29 van izvoza od204 teritorijalna reda, uključujući6 zbirnih gradova; pregled svih51 starih centara. Izvori/licence/hash/data u town_reference.json i research.md, bez pretpostavke potpune državne pokrivenosti.
 - Referentni mali gradovi Paraćin/Šid/VrnjačkaBanja i druga sedišta ne zavise od praga populacije. Sremčica/Futog/NovaPazova i gradske opštine su kanonizovani prema roditelju, ne predstavljeni kao zasebni gradovi. Dodatni konkretni Town nazivi provereni po GeoNames/RZS šiframa; izvorni tekst ostaje u townRaw.
 - Niš aliasi i Palilula: kvalifikovan naziv je tekst; bare naziv zahteva koordinate i izbor samo između Beograda/Niša do15km. Bez razrešenja unknown; budući API traži naziv grada.
@@ -21,8 +21,16 @@ Sync IAMsamoScan/BatchWriteItem nadtabelom; getQuerynatačnomTownIndexARN; CelaS
 ## Fajlovi, redosled i provera
 Faza2 sada: functions/towns.py,charger_data.py,town_reference.json;tests/test_towns.py,test_charger_data.py,Dockerfile,requirements-test,Compose testprofil,pytest.ini,.dockerignore. Normalizacija,grad i konverzija su čistefunkcije beztabele/mreže. RED36=123fail/8pass,GREEN37=131pass,hash38OK,realnisvedenisnimak40=128,57text/69coordinates/2unknown.
 Faza3 sync+schema/duplikati/zaštite/brisanje/geografijauDynamoDB-u/raspored/IAM. Faza4 API. Faza5 web/S3 i svi minimumi. Faza6 CelaSrbija pa Detalji. Faza7 automatizovanstart/README/noviklon/proba. Faza8 kapijaC/predaja. Ako vremecuri,nepreskakativerifikaciju. Testovi ovefaze nisu dokaz deploy-a,IAM-a,CORS-a ili browsera; ne menjamo te aplikativne delove sada.
-GitHub: prvipushmain na privatan petronije19/ev-punjaci posle lične ghprijave; nepushovati neodobren commitfaze2. Ne menjati globalni identitet. Korisnik mora odgovoritina nova pitanja sam predrugogcommita.
+GitHub: prvipushmain na privatan petronije19/ev-punjaci posle lične ghprijave; faza2 push/merge je odobren i izvršen krozPR1. Ne menjati globalni identitet. Pitanja su lokalni materijal za učenje29.12; radnegrane se commituju/pushuju nakon testova/tajni, main čeka proveru.
 
 
 ## Dokumentovano ograničenje — Brestovac
 Najbliže referentno sedište nije nužno prava opština. Za Ledi MS Brestovac264470, izvor nema Town; postojeći algoritam daje Doljevac7,11km, Leskovac je17,46km. Zvanični UAP spisak i Putevi Srbije potvrđuju naselje Brestovac pod Leskovcem; tačna pripadnost samog tačke punjača nije dokazana bez granica. Izvori i razdvojeni statusi u geography-limitations.md/evidence53. Prag ostaje15km; nema promene algoritma/liste ili izuzetka po punjaču. Koordinatni grad u UI-ju ostaje označena procena, ne administrativna potvrda.
+
+
+## Dopuna 2026-12-27 — pregled detalja i radni tok
+Provereno merenjem04b:128 istihID-jeva u compact=true/false, bez promena gradova/koordinata/Quantity/brojamesta. Compact=false daje sve nazive konektora128/128 i naziv izvora128/128; snaga barjednog123/128, svih122/128. Izabrano compact=false umesto zasebnog referentnog zahteva/cache-a: jedan HTTP poziv po osvežavanju, bez nove zavisnosti. Reference/ConnectionType i DataProvider se vraćaju uz lokacije; merenje je dokaz za ovaj snimak, ne obećanje buduće potpunosti.
+Petar je prijavio Claude čitalački pregled towns.py i charger_data.py i dobru strukturu; to nije izvršavanje testova ili nezavisan pregled budućih handlera.
+Palilula API:400 sa objašnjenjem da naziv postoji u Beogradu i Nišu i zahtevom da se upiše grad; faza5 prikazuje tu poruku. dataProviderUrl se u fazi5 pretvara u link samo za http:// ili https://; ostali stringovi nisu linkovi.
+Ograničenje: tekst ima prednost. Punjač sa tekstom Zlatibor traži se pod Zlatiborom, dok obližnji bez teksta može biti pod Čajetinom. Nema izuzetaka po punjaču,15km ostaje.
+Novo pravilo Petar: učenje29.12 bez blokiranja rada; lokalni dnevnici ignorisani. Faza2 provere55/56 exit0, odobren PR1 i merge. Faze3/4 zasebne grane, testovi pre koda, autonomni commit/push posle testova/tajni; merge čeka Petra.

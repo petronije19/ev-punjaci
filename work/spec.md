@@ -1,6 +1,6 @@
 # Specifikacija — važeća faza 2
 
-**Provereno:** Petar je odobrio početni plan, priključke, noreply, ručni oporavak i prvi commit50f9bfa. Odgovore za prvi commit pripremio je uz Claude pomoć. Faza2 je odobrena na posebnoj grani; nova pitanja odgovara sam. Claude chat pregled ranije je obuhvatio dokumente/OCM merenje, ne ovaj kod.
+**Provereno:** Petar je odobrio početni plan, priključke, noreply, ručni oporavak i prvi commit50f9bfa. Odgovore za prvi commit pripremio je uz Claude pomoć. Faza2 je odobrena na posebnoj grani; učenje je29.12 i ne blokira rad. Claude chat pregled ranije je obuhvatio dokumente/OCM merenje, ne ovaj kod.
 
 Problem: mapa Srbije pretražuje sačuvane punjače po gradu, bez OCM poziva pri svakom otvaranju. Obim: minimum PDF-a, Bolji grad u fazama2/3 pre API-ja, Cela Srbija, Detalji. Bez pravog AWS-a i tvrdnje o trenutnoj raspoloživosti.
 
@@ -33,3 +33,11 @@ Bare normalize_town('Palilula') ostaje rezervisani ključ palilula; resolve_town
 
 ## Dokumentovano ograničenje — Brestovac
 Najbliže referentno sedište nije nužno prava opština. Za Ledi MS Brestovac264470, izvor nema Town; postojeći algoritam daje Doljevac7,11km, Leskovac je17,46km. Zvanični UAP spisak i Putevi Srbije potvrđuju naselje Brestovac pod Leskovcem; tačna pripadnost samog tačke punjača nije dokazana bez granica. Izvori i razdvojeni statusi u geography-limitations.md/evidence53. Prag ostaje15km; nema promene algoritma/liste ili izuzetka po punjaču. Koordinatni grad u UI-ju ostaje označena procena, ne administrativna potvrda.
+
+
+## Dopuna 2026-12-27 — pregled detalja i radni tok
+Provereno merenjem04b:128 istihID-jeva u compact=true/false, bez promena gradova/koordinata/Quantity/brojamesta. Compact=false daje sve nazive konektora128/128 i naziv izvora128/128; snaga barjednog123/128, svih122/128. Izabrano compact=false umesto zasebnog referentnog zahteva/cache-a: jedan HTTP poziv po osvežavanju, bez nove zavisnosti. Reference/ConnectionType i DataProvider se vraćaju uz lokacije; merenje je dokaz za ovaj snimak, ne obećanje buduće potpunosti.
+Petar je prijavio Claude čitalački pregled towns.py i charger_data.py i dobru strukturu; to nije izvršavanje testova ili nezavisan pregled budućih handlera.
+Palilula API:400 sa objašnjenjem da naziv postoji u Beogradu i Nišu i zahtevom da se upiše grad; faza5 prikazuje tu poruku. dataProviderUrl se u fazi5 pretvara u link samo za http:// ili https://; ostali stringovi nisu linkovi.
+Ograničenje: tekst ima prednost. Punjač sa tekstom Zlatibor traži se pod Zlatiborom, dok obližnji bez teksta može biti pod Čajetinom. Nema izuzetaka po punjaču,15km ostaje.
+Novo pravilo Petar: učenje29.12 bez blokiranja rada; lokalni dnevnici ignorisani. Faza2 provere55/56 exit0, odobren PR1 i merge. Faze3/4 zasebne grane, testovi pre koda, autonomni commit/push posle testova/tajni; merge čeka Petra.

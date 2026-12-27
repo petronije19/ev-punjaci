@@ -2,7 +2,7 @@
 
 - [x] Prvi student baseline30 pročitan,exit0; dva odgovora tačna uz deklarisanuClaude pomoć | defense/AI_USAGE.
 - [x] Tajne ponovljene i prvi commit50f9bfa napravljen,gitlog prikazan |31,34.
-- [x] gh instalacija i lična prijava petronije19,privatanrepo i prvi push main | evidence/41, početni commit50f9bfa; rad faze2 nije pushovan.
+- [x] gh instalacija i lična prijava petronije19,privatanrepo i prvi push main | evidence/41, početni commit50f9bfa; faza2 je kasnije spojena kroz PR1.
 - [x] GeoNames RS sedišta upoređena sa RZS šiframa |167tačaka/145kanonskih,175/204povezano,29vanRSizvoza;32/32b/32c i municipal-reference-review.md.
 - [x] Pregled cele stare liste,povezana naselja i Niš/Palilula |sourceaudit,statičkialiasi; istraživački propust nazivaBelgrade i nerazrešenePalilule ispravljen pretestova,stariizlazi ostaju.
 - [x] Ponovljeno merenje,samo promene/unknown/neslaganja |33b:68/70,2unknown,56/58;15kmopravdan,nastavak bezčekanja.
@@ -10,10 +10,10 @@
 - [x] Testovi prvo napisani,prazniinterfejsi bezimplementacije,dobijenRED |36:131prikupljen,123fail/8pass,bezimportgreške;hash36.
 - [x] Normalizacija,geofunkcija,statičkipodaci i čistconverter |37:131pass;38isti testhash.
 - [x] Produkcioniconverter na ranijem realnomsnimku128beznovogOCMpoziva |40:57text/69coordinates/2unknown;jednaPalilulaprešlautekategorijukoordinate.
-- [ ] Petar pokreće fullsuite/hash/proveru/diff i daje svoja opažanja | komande u manual-checks.md,novi studentdokaz.
-- [ ] NezavisanClaude pregled koda ovefaze | promptpripremljen,nijeobavljen; ranijichatpreglednijepregledovogkoda.
-- [ ] Dva nova odgovora bez AI pomoći,kapijaB i tekonda commitfaze2 | defense.md;neupisivatiodgovoreumestoPetra.
-- [ ] Faza3: handler validacija/skip/duplikati/obe20%zaštite,Scan/upis/brisanje,IAM,dvaautomatskapoziva | prvoRED,paimplementacija,logovi iMiniStack.
+- [x] Petrove provere55/56 exit0, hash51 potvrđen; PR1 odobren i spojen.
+- [ ] NezavisanClaude pregled koda ovefaze | Petar je prijavio čitalački pregled towns.py/charger_data.py; budući sync/API nisu pregledani.
+- [x] Novo pravilo: učenje29.12; pitanja i objašnjenja ostaju lokalno, nisu blokada.
+- [x] Faza3: handler validacija/skip/duplikati/obe20%zaštite,Scan/upis/brisanje,IAM,dvaautomatskapoziva | prvoRED,paimplementacija,logovi iMiniStack.
 - [ ] Faza4 API/paginacija/CORS/400zaambiguity | RED/GREEN/lokalniHTTP.
 - [ ] Faza5 S3/UI/popup/poreklo/count/N/A/false/0/tastatura/atribucije | browser iPetrovaprovera,svi minimumi.
 - [ ] Faza6 CelaSrbija paDetalji | Scan/GetItem,testovi idokazi.
@@ -25,4 +25,14 @@
 - [x] Puni suite posle finalnog formata |52b131pass;novi hash51,stari36ostajeistorija; razlog promeneSHA uAI_USAGE.
 - [x] Pravilo commitporuka i cela prva poruka provereni |48bbezpomena/trailera,istorijaisti50f9bfa.
 - [x] Brestovac zvaničnoistražen i ograničenje dokumentovano |53 i geography-limitations.md;15km/reference/IDizuzeci nepromenjeni.
-- [ ] Petar sada koristi konačne komande55/56 i novi hash51; još ne praviti commit.
+- [x] Konačne55/56 exit0 i Petar odobrio commit/push/merge faze2.
+
+
+## Dopuna 2026-12-27 — pregled detalja i radni tok
+Provereno merenjem04b:128 istihID-jeva u compact=true/false, bez promena gradova/koordinata/Quantity/brojamesta. Compact=false daje sve nazive konektora128/128 i naziv izvora128/128; snaga barjednog123/128, svih122/128. Izabrano compact=false umesto zasebnog referentnog zahteva/cache-a: jedan HTTP poziv po osvežavanju, bez nove zavisnosti. Reference/ConnectionType i DataProvider se vraćaju uz lokacije; merenje je dokaz za ovaj snimak, ne obećanje buduće potpunosti.
+Petar je prijavio Claude čitalački pregled towns.py i charger_data.py i dobru strukturu; to nije izvršavanje testova ili nezavisan pregled budućih handlera.
+Palilula API:400 sa objašnjenjem da naziv postoji u Beogradu i Nišu i zahtevom da se upiše grad; faza5 prikazuje tu poruku. dataProviderUrl se u fazi5 pretvara u link samo za http:// ili https://; ostali stringovi nisu linkovi.
+Ograničenje: tekst ima prednost. Punjač sa tekstom Zlatibor traži se pod Zlatiborom, dok obližnji bez teksta može biti pod Čajetinom. Nema izuzetaka po punjaču,15km ostaje.
+Novo pravilo Petar: učenje29.12 bez blokiranja rada; lokalni dnevnici ignorisani. Faza2 provere55/56 exit0, odobren PR1 i merge. Faze3/4 zasebne grane, testovi pre koda, autonomni commit/push posle testova/tajni; merge čeka Petra.
+
+Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.099UTC, razmak300.02s, oba128bezgreške. Deploy24 i runtime25 potvrđuju povratak na rate60minutes i reservedConcurrency1. Role/schema26 potvrđuje Sync samoScan+BatchWriteItem na chargers-local; to nije AWS enforcement test. Faza3 spremna za nezavisnu Petrovuproveru; radna grana se commituje/pushuje bez merge-a u main po novom pravilu. Faza4 dalje zasebno, API pre UI-ja.

@@ -1,0 +1,19 @@
+UTC=2026-12-27T15:44:25.387828+00:00
+command=['./bin/npm', 'run', 'invoke', '--', 'syncChargers']
+
+> ev-chargers@1.0.0 invoke
+> serverless invoke --stage local --function syncChargers
+
+Using serverless-localstack
+serverless-localstack: Reconfigured endpoints
+{
+    "received": 128,
+    "invalid": 0,
+    "previous": 128,
+    "written": 128,
+    "preserved": 0,
+    "deleted": 0,
+    "count": 128
+}
+
+exit=0

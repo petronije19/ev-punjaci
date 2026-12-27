@@ -1,0 +1,19 @@
+UTC=2026-12-27T15:51:05.733144+00:00
+command=['./bin/npm', 'run', 'deploy']
+
+> ev-chargers@1.0.0 deploy
+> serverless deploy --stage local
+
+
+Deploying ev-chargers to stage local (us-east-1)
+Using serverless-localstack
+serverless-localstack: Reconfigured endpoints
+Skipping template validation: Unsupported in Localstack
+
+✔ Service deployed to stack ev-chargers-local (6s)
+
+functions:
+  syncChargers: ev-chargers-local-syncChargers (15 kB)
+MiniStack sync reserved concurrency=1
+
+exit=0
