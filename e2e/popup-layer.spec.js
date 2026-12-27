@@ -1,10 +1,8 @@
 import { test, expect, openRealPage, markers, openPopup } from "./helpers.js";
 
 test("popup title is not covered by map zoom controls", async ({ page }) => {
-  await openRealPage(page);
-  const id = await markers(page).evaluateAll((nodes) => nodes.map((node) => ({
-    id: node.dataset.chargerId, z: Number(getComputedStyle(node).zIndex),
-  })).sort((a, b) => b.z - a.z)[0].id);
+  const data = await openRealPage(page);
+  const id = data.chargers[0].chargerId;
   const article = await openPopup(page, id);
   const title = article.getByRole("heading");
   await expect(title).toBeVisible();

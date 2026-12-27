@@ -368,3 +368,16 @@ h2 {
 }
 
 input::placeholder { color: var(--muted); opacity: 1; }
+
+/* Cluster counts describe chargers, not just the number of map symbols. */
+.charger-cluster {
+  border: 3px solid #def2a8;
+  border-radius: 50%;
+  background: #125c45;
+  color: white;
+  display: grid;
+  place-items: center;
+  font: 650 14px/1 system-ui, sans-serif;
+  box-shadow: 0 2px 8px #19382e55;
+}
+.charger-cluster:focus-visible { outline: 3px solid #19382e; outline-offset: 3px; }

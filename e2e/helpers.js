@@ -69,11 +69,27 @@ export async function controlled(page, chargers, label = "Beograd") {
   await expect(state(page)).toHaveAttribute("data-state", chargers.length ? "success" : "empty");
 }
 
+export async function mapIds(page) {
+  return page.locator(".leaflet-marker-icon").evaluateAll((nodes) => nodes.flatMap((node) => {
+    if (node.dataset.chargerId) return [node.dataset.chargerId];
+    const members = node.querySelector("[data-charger-ids]");
+    return members ? members.dataset.chargerIds.split(" ") : [];
+  }).sort());
+}
+
 export async function openPopup(page, id) {
   const candidate = markers(page).and(page.locator(`[data-charger-id="${id}"]`));
+  // Expand the visible group containing this charger through the same UI as a user.
+  for (let level = 0; level < 20 && await candidate.count() === 0; level++) {
+    const group = page.getByRole("button", { name: /^Grupa od/ }).filter({
+      has: page.locator(`[data-charger-ids~="${id}"]`),
+    });
+    await group.click();
+  }
   await candidate.scrollIntoViewIfNeeded();
   await candidate.click();
   const article = page.getByRole("article");
+  await expect(article).toHaveCount(1);
   await expect(article).toBeVisible();
   const container = page.locator(".leaflet-popup").filter({ has: article });
   await expect(container).toHaveCSS("opacity", "1");

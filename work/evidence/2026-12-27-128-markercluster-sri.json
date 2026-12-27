@@ -1,0 +1,14 @@
+{
+  "leaflet.markercluster.js": {
+    "url": "https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js",
+    "integrity": "sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"
+  },
+  "MarkerCluster.css": {
+    "url": "https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css",
+    "integrity": "sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV"
+  },
+  "MarkerCluster.Default.css": {
+    "url": "https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css",
+    "integrity": "sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+"
+  }
+}

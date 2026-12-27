@@ -110,3 +110,9 @@ Nastavak: 114 exit0, 62 browser testa. openPopup sada čeka opacity1 i završeta
 UI commit/PR7 spojen main b1d61e5 bez prepisivanja istorije; feature/stage-six kreirana i pushovana, feature/all-serbia sledeća. Novi all=true je eksplicitno odobrena promena ugovora; stari invalid-all-true slučaj zamenjuje se all=false, mixed town+all ostaje400. Ostala očekivanja se ne menjaju.
 
 126 exit0: puni194Python/46Node/68browser, Scan/APIIDskupovi jednaki i uključuju nepoznate gradove, tačne IAM dozvole, rate60. Cela Srbija spremna za odobren autonomni merge samo u integracionu granu.
+
+Cela Srbija commit243ef11 / PR8 spojena samo feature/stage-six d5c07a5. Merenje127:128zapisa,0grupa istih koordinata. Klaster RED130 koristi kontrolisana3različitaID istihkoordinata. Pri uvođenju klastera stari DOM-marker-count testovi prilagođavaju samo raspored: porede sve predstavljene ID-jeve pojedinačnih markera i članova klastera sa istim API skupom; nijedan očekivani ID/count se ne menja.
+
+Klasteri130 RED;131 prvi GREEN pokušaj zapravoexit1, očuvan.132 ciljani prolaz proveriti. Adaptacije starih testova isključivo za grupisani raspored: mapIds uključuje članove vidljivih grupa i čuva isto poređenje sa svimAPIID; popup otvara prviAPIID prekoUIgrupe umesto pretpostavke da uvek ima samostalni marker. Nema skip/retries, niti izmene očekivanih podataka.
+
+134 exit0:195Python/46Node/72Playwright + stvarniAPI/IAM i sva nova hash poređenja/tajne. Grupisanje završeno, commit/push/merge samo feature/stage-six.
