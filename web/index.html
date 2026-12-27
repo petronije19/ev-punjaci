@@ -1,29 +1,66 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr-Latn">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#125c45" />
+    <meta name="description" content="Pronađite punjače za električna vozila u Srbiji. Pretražite grad i pogledajte lokacije na mapi." />
     <title>EV punjači u Srbiji</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <h1>EV punjači u Srbiji</h1>
-      <form id="search">
-        <input id="town" type="text" placeholder="Grad, npr. Beograd" value="Beograd" />
-        <button>Pretraži</button>
-      </form>
-      <p id="status"></p>
+    <a class="skip-link" href="#map">Pređi na mapu</a>
+    <header class="site-header">
+      <a class="brand" href="" aria-label="EV Srbija — početna stranica">
+        <span class="brand-icon" aria-hidden="true">ϟ</span>
+        <span>EV<span class="brand-divider">/</span>Srbija</span>
+      </a>
+      <span class="header-caption">Mapa električnih punjača</span>
+      <span class="header-badge"><span aria-hidden="true"></span> Podaci: Open Charge Map</span>
     </header>
 
-    <main id="map"></main>
+    <main class="workspace">
+      <aside class="sidebar" aria-label="Pretraga punjača">
+        <p class="eyebrow">PUNJAČI U SRBIJI</p>
+        <h1>Pronađi punjenje.<br /><span>Nastavi put.</span></h1>
+        <p class="intro">Sve počinje jednom pretragom. Izaberi grad i pronađi lokacije punjača na mapi.</p>
+        <section class="search-card" aria-label="Pretraga po gradu">
+          <form id="search">
+            <label for="town">Grad</label>
+            <div class="search-row">
+              <input id="town" name="town" type="text" value="Beograd" placeholder="npr. Novi Sad" maxlength="100" required autocomplete="off" aria-describedby="town-help" />
+              <button type="submit">Pretraži <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="town-help">Možeš koristiti latinicu ili ćirilicu.</p>
+          </form>
+        </section>
+        <section class="result-card" aria-labelledby="result-title">
+          <p class="section-kicker">TVOJA PRETRAGA</p>
+          <h2 id="result-title">Rezultati za: Beograd</h2>
+          <p id="result-count" class="result-count">Učitavanje…</p>
+          <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+        <div class="map-note">
+          <span class="legend-dot" aria-hidden="true"></span>
+          <p>Izaberi marker za podatke o punjaču.<br /><span>Verifikacija ne znači da je punjač trenutno slobodan.</span></p>
+        </div>
+      </aside>
 
-    <footer>
-      Podaci: <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a>
+      <section class="map-panel" aria-label="Lokacije na mapi">
+        <div id="map" role="region" aria-label="Mapa punjača u Srbiji" tabindex="0"></div>
+        <div class="map-badge"><span aria-hidden="true">↗</span> SRBIJA · MAPA PUNJAČA</div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Podaci: <a href="https://openchargemap.org" target="_blank" rel="noopener noreferrer">Open Charge Map</a>
+        <span aria-hidden="true"> · </span> Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
+      <p>Gradovi po koordinatama: <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0)
+        i <a href="https://data.gov.rs/sr/datasets/opshtine-i-gradovi/" target="_blank" rel="noopener noreferrer">RZS</a>.
+        Najbliži grad je procena, ne potvrda opštine.</p>
     </footer>
-
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

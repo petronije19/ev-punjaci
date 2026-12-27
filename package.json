@@ -6,12 +6,13 @@
   "description": "EV chargers in Serbia: a scheduled Lambda syncs Open Charge Map into DynamoDB, an API returns chargers by town, a map page in S3 shows them. Serverless Framework v3 on a local MiniStack emulator",
   "scripts": {
     "deploy": "serverless deploy --stage local",
-    "url": "serverless info --stage local | sed -n 's#^ *\\(endpoint: \\)*\\([A-Z]*\\) - https://\\([a-f0-9]*\\)\\.execute-api\\.localhost\\.localstack\\.cloud:4566\\(.*\\)#\\2 http://\\3.execute-api.localhost:4566\\4#p'",
+    "url": "node scripts/upload-web.js --url",
     "invoke": "serverless invoke --stage local --function",
     "logs": "serverless logs --stage local --function",
     "info": "serverless info --stage local",
     "remove": "serverless remove --stage local",
-    "upload": "node scripts/upload-web.js"
+    "upload": "node scripts/upload-web.js",
+    "test": "node --test tests/test*.cjs tests/test*.mjs"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1183.0",

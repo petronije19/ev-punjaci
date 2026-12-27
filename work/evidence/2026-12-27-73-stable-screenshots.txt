@@ -1,0 +1,6 @@
+UTC=2026-12-27T16:27:43.217027+00:00
+command=['node', 'work/browser/screenshots.mjs', 'http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566', 'work/evidence/2026-12-27-73-screenshots']
+desktop 1440 1000 stable map screenshot saved
+mobile 390 844 stable map screenshot saved
+
+exit=0

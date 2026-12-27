@@ -58,3 +58,19 @@ Petar je prijavio da je Claude čitanjem pregledao towns.py i charger_data.py: s
 
 ## Dopunsko poređenje kompaktnih adresa — zatvoreno
 Merni23 je pogrešno pretpostavio identičnu strukturu kompletnog AddressInfo objekta izmeđucompact formata; assert je pao. To nije bio aplikativni test, niti nalaz promene grada/Quantity. Dopunjen merni23b posebno poredi Town/Latitude/Longitude/Postcode/Title/AddressLine1, Quantity po svakom priključku, NumberOfPoints i verifikaciju: sve isto. Celokupna proširena struktura se ne smatra jednakom. Izvorni23 ostaje sa exit1; unit testovi/očekivanja nisu menjani.
+
+## Greška ciljne grane pri spajanju — zatvoreno
+Stariji gh pr edit 3 --base main nije uspeo zbog uklonjenog GraphQL Projects classic polja.
+Naredna komanda ipak je izvršena i PR3 spojila u prethodni feature/sync-chargers cilj.
+To je greška u redosledu komandi agenta: mutacije nisu bile zaustavljene na prvom neuspehu.
+PR2 je ispravno prethodno spojen u main. Ispravka: dodatni PR4 prenosi isti već odobren kod
+iz feature/sync-chargers u main, bez menjanja istorije. Main bd5386f sadrži i PR2 i PR3/ispravke A.
+Faza5 feature/charger-map je fast-forwardovana na taj main pre bilo kakvog svog koda.
+Buduće povezane Git mutacije moraju stati na prvom neuspehu; retarget koristiti REST PATCH.
+
+## S3 root i tastaturni marker — zatvoreno
+63 Chrome na bucketroot saapi parametrom je dobioXMLListBucketResult, neHTML.62je proverioobjekte, neindexroot; nije bio dokaz pune početneadrese.65URLregresija prvo pada,66prolazi uzindex.html;71stvarniBrowserpotvrđuje. Ne tvrdimo daMiniStackprovodi punu AWS autorizaciju zato štoGetObjectpolicy postoji.
+67proveraInputkeydown/upEnter nafokusiranomLeafletmarkeru nije otvorilapopup. Izričitkeydown zaEnter/Space uzpreventDefault/marker.openPopup popravlja browserputanju bez menjanjatesta. Browserhash69 isti,71prolazi.
+Prvi screenshotovi71 uhvatili zoom animaciju: sačuvani su, a posebanvizuelnicapture73čeka stabilnu mapu. Unit/browsertestovi nisu menjani radi prolaza; dodatno slikanje nije povećavalo njihovtimeout.
+
+Dodatna provera75 nije prošla: polje je sadržalo Inđija, ali poslati Enterkeydown/up nije izazvao submit i ostao je Beograd. Time je pronađena slabost ranije provere aliasa: isti rezultat nije dokaz da se zahtev stvarno poslao. App sada izričito radi requestSubmit naEnter uzpreventDefault i !isComposing; ne menja se očekivani grad niti test76hash. Ista75provera u78 prolazi: stvarni Inđija rezultat1, N/A izvor, označene koordinate,2priključka/2mesta/Ne, SpaceotvaraPopup. Puni79 ponovo prolazi188/46. Kompletni privremeni checker sada obavezno uključuje i ovu proveru različitog grada. Ranije reference na75kaoprošao popup ispravljene su na78.
