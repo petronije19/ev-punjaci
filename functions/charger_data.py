@@ -27,7 +27,7 @@ def _decimal(value):
     return Decimal(str(value)) if math.isfinite(value) and value >= 0 else None
 
 
-def _identifier(value):
+def parse_charger_id(value):
     if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
         value = int(value.strip())
     if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
@@ -50,7 +50,7 @@ def _connection(connection):
 def to_item(charger):
     if not isinstance(charger, dict):
         raise ValueError("Charger must be an object")
-    identifier = _identifier(charger.get("ID"))
+    identifier = parse_charger_id(charger.get("ID"))
     address = charger.get("AddressInfo")
     if not isinstance(address, dict) or not valid_coordinates(
         address.get("Latitude"), address.get("Longitude")

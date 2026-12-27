@@ -4,7 +4,7 @@ Petar Popović, samostalan projekat iz predmeta Razvoj aplikacija u oblaku.
 Zahtevi: [projekat.pdf](projekat.pdf), rok30.12.2026 u12h.
 
 **Provereno27.12:** normalizacija/konverzija, tabela i sync na MiniStack-u.
-API se radi u fazi4; mapa/S3 i jedna start komanda tek u fazama5/7.
+API je proveren u fazi4; mapa/S3 i jedna start komanda tek u fazama5/7.
 Nema deploy-a na pravi AWS. Stanje i dokazi: [work/HANDOFF.md](work/HANDOFF.md).
 
 ## Pokretanje trenutne verzije
@@ -125,3 +125,16 @@ Petar Popović radi samostalno; stvarna AI pomoć i njegove provere beleže se u
 
 ## Ograničenje koordinatnog grada
 Najbliže sedište nije nužno prava opština. Ledi MS Brestovac dobija Doljevac7,11km, iako zvanični izvori naselje Brestovac svrstavaju u Leskovac, čiji je centar17,46km daleko. To je dokumentovan primer ograničenja, ne ispravljen izuzetak. Tačna pripadnost punjača bez granica nije potvrđena;15km i isti algoritam ostaju. [Izvori i dokaz](work/geography-limitations.md). Koordinatno određeni grad mora biti jasno označen kao procena.
+
+## Provera završenih faza3 i4
+
+```sh
+bash work/check-stages-three-four.sh
+```
+
+Očekivano178testova i tajneOK;128sačuvanih punjača,29istihID za Beograd/Београд/Zemun.
+Pretraga samePalilule daje400 i traži Beograd ili Niš; nepoznatgrad200 sa praznimskupom.
+API Get/chargers čita samoTownIndex, ne zoveOCM. CORS dopuštaGET samo sa budućeS3stranice
+http://ev-chargers-web-local.s3-website.localhost:4566; CORS nije autentikacija.
+URLAPI se menja poslerestarta; kontrolnascripta ga otkriva i koristiHost zaglavlje da zaobiđe terminalskiDNS.
+Pravi5min logovi19 su istorijski dokaz; sadašnjipravilo60min. Browser/mapa/S3 još nisu urađeni.

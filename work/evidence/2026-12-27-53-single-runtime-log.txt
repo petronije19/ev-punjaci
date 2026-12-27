@@ -1,0 +1,7 @@
+UTC=2026-12-27T16:12:16.141491+00:00
+command=['bash', '-c', 'docker compose exec -T ministack python - < work/probes/check-single-log.py']
+sync result {'received': 128, 'invalid': 0, 'previous': 128, 'written': 128, 'preserved': 0, 'deleted': 0, 'count': 128}
+completion events 1
+sync_complete trigger=manual summary={"received": 128, "invalid": 0, "previous": 128, "written": 128, "preserved": 0, "deleted": 0, "count": 128}
+
+exit=0

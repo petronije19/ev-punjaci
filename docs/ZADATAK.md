@@ -6,7 +6,7 @@ Izvor: `projekat.pdf` i mejl predavača. Ako se nešto razlikuje, važi PDF. Sta
 
 | | Zahtev | Kako se proverava | Dokaz |
 |---|---|---|---|
-| [ ] | Aplikacija sama, u redovnim razmacima, preuzima punjače sa Open Charge Map | dva uzastopna automatska pokretanja u logu, bez ručnog poziva | |
+| [x] | Aplikacija sama, u redovnim razmacima, preuzima punjače sa Open Charge Map | dva uzastopna automatska pokretanja u logu, bez ručnog poziva | evidence/2026-12-27-19,25: dva5min, zatim60 |
 | [ ] | Podaci se čuvaju kod nas; otvaranje stranice ne čeka preuzimanje | stranica radi i kad je izvor nedostupan, posle prvog preuzimanja | |
 | [ ] | Na vrhu su polje za grad i dugme za pretragu | pregled stranice | |
 | [ ] | Prikazuju se samo punjači iz traženog grada | poređenje sa podacima u tabeli | |

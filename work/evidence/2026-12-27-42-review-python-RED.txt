@@ -1,0 +1,329 @@
+UTC=2026-12-27T16:09:59.142714+00:00
+command=['docker', 'compose', '--profile', 'test', 'run', '--rm', 'test']
+ Container hello-lambda-test-run-c4a68c15c055 Creating 
+ Container hello-lambda-test-run-c4a68c15c055 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.5, pluggy-1.5.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 188 items
+
+tests/test_charger_data.py ..................................            [ 18%]
+tests/test_get_chargers.py .........................                     [ 31%]
+tests/test_review_fixes.py FFFFFFFFFF                                    [ 36%]
+tests/test_sync_chargers.py ......................                       [ 48%]
+tests/test_towns.py .................................................... [ 76%]
+.............................................                            [100%]
+
+=================================== FAILURES ===================================
+______ test_fetch_logs_only_safe_error_category[failure0-http status=401] ______
+
+failure = <HTTPError 401: 'private-message'>, expected = 'http status=401'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca34bc4a150>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc4a110>
+
+    @pytest.mark.parametrize("failure,expected", [
+        (HTTPError("private-url", 401, "private-message", {}, None), "http status=401"),
+        (HTTPError("private-url", 403, "private-message", {}, None), "http status=403"),
+        (HTTPError("private-url", 500, "private-message", {}, None), "http status=500"),
+        (TimeoutError("private-message"), "timeout"),
+        (URLError(TimeoutError("private-message")), "timeout"),
+        (URLError("private-message"), "network"),
+        (None, "invalid_json"),
+    ])
+    def test_fetch_logs_only_safe_error_category(
+        failure, expected, monkeypatch, caplog,
+    ):
+        secret = "unit-test-placeholder"
+        monkeypatch.setenv("OCM_API_KEY", secret)
+    
+        def download(*args, **kwargs):
+            if failure is not None:
+                raise failure
+            return io.BytesIO(b"not json; unit-test-placeholder")
+    
+        monkeypatch.setattr("urllib.request.urlopen", download)
+        with pytest.raises(RuntimeError, match="OCM download failed"):
+            sync_chargers.fetch_chargers()
+>       assert "ocm_download_failed cause=" + expected in caplog.text
+E       AssertionError: assert ('ocm_download_failed cause=' + 'http status=401') in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc4a110>.text
+
+tests/test_review_fixes.py:34: AssertionError
+______ test_fetch_logs_only_safe_error_category[failure1-http status=403] ______
+
+failure = <HTTPError 403: 'private-message'>, expected = 'http status=403'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca34bbf7150>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7ca34ba7f9d0>
+
+    @pytest.mark.parametrize("failure,expected", [
+        (HTTPError("private-url", 401, "private-message", {}, None), "http status=401"),
+        (HTTPError("private-url", 403, "private-message", {}, None), "http status=403"),
+        (HTTPError("private-url", 500, "private-message", {}, None), "http status=500"),
+        (TimeoutError("private-message"), "timeout"),
+        (URLError(TimeoutError("private-message")), "timeout"),
+        (URLError("private-message"), "network"),
+        (None, "invalid_json"),
+    ])
+    def test_fetch_logs_only_safe_error_category(
+        failure, expected, monkeypatch, caplog,
+    ):
+        secret = "unit-test-placeholder"
+        monkeypatch.setenv("OCM_API_KEY", secret)
+    
+        def download(*args, **kwargs):
+            if failure is not None:
+                raise failure
+            return io.BytesIO(b"not json; unit-test-placeholder")
+    
+        monkeypatch.setattr("urllib.request.urlopen", download)
+        with pytest.raises(RuntimeError, match="OCM download failed"):
+            sync_chargers.fetch_chargers()
+>       assert "ocm_download_failed cause=" + expected in caplog.text
+E       AssertionError: assert ('ocm_download_failed cause=' + 'http status=403') in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7ca34ba7f9d0>.text
+
+tests/test_review_fixes.py:34: AssertionError
+______ test_fetch_logs_only_safe_error_category[failure2-http status=500] ______
+
+failure = <HTTPError 500: 'private-message'>, expected = 'http status=500'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca34caa91d0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc49b10>
+
+    @pytest.mark.parametrize("failure,expected", [
+        (HTTPError("private-url", 401, "private-message", {}, None), "http status=401"),
+        (HTTPError("private-url", 403, "private-message", {}, None), "http status=403"),
+        (HTTPError("private-url", 500, "private-message", {}, None), "http status=500"),
+        (TimeoutError("private-message"), "timeout"),
+        (URLError(TimeoutError("private-message")), "timeout"),
+        (URLError("private-message"), "network"),
+        (None, "invalid_json"),
+    ])
+    def test_fetch_logs_only_safe_error_category(
+        failure, expected, monkeypatch, caplog,
+    ):
+        secret = "unit-test-placeholder"
+        monkeypatch.setenv("OCM_API_KEY", secret)
+    
+        def download(*args, **kwargs):
+            if failure is not None:
+                raise failure
+            return io.BytesIO(b"not json; unit-test-placeholder")
+    
+        monkeypatch.setattr("urllib.request.urlopen", download)
+        with pytest.raises(RuntimeError, match="OCM download failed"):
+            sync_chargers.fetch_chargers()
+>       assert "ocm_download_failed cause=" + expected in caplog.text
+E       AssertionError: assert ('ocm_download_failed cause=' + 'http status=500') in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc49b10>.text
+
+tests/test_review_fixes.py:34: AssertionError
+__________ test_fetch_logs_only_safe_error_category[failure3-timeout] __________
+
+failure = TimeoutError('private-message'), expected = 'timeout'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca34bc22550>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc207d0>
+
+    @pytest.mark.parametrize("failure,expected", [
+        (HTTPError("private-url", 401, "private-message", {}, None), "http status=401"),
+        (HTTPError("private-url", 403, "private-message", {}, None), "http status=403"),
+        (HTTPError("private-url", 500, "private-message", {}, None), "http status=500"),
+        (TimeoutError("private-message"), "timeout"),
+        (URLError(TimeoutError("private-message")), "timeout"),
+        (URLError("private-message"), "network"),
+        (None, "invalid_json"),
+    ])
+    def test_fetch_logs_only_safe_error_category(
+        failure, expected, monkeypatch, caplog,
+    ):
+        secret = "unit-test-placeholder"
+        monkeypatch.setenv("OCM_API_KEY", secret)
+    
+        def download(*args, **kwargs):
+            if failure is not None:
+                raise failure
+            return io.BytesIO(b"not json; unit-test-placeholder")
+    
+        monkeypatch.setattr("urllib.request.urlopen", download)
+        with pytest.raises(RuntimeError, match="OCM download failed"):
+            sync_chargers.fetch_chargers()
+>       assert "ocm_download_failed cause=" + expected in caplog.text
+E       AssertionError: assert ('ocm_download_failed cause=' + 'timeout') in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc207d0>.text
+
+tests/test_review_fixes.py:34: AssertionError
+__________ test_fetch_logs_only_safe_error_category[failure4-timeout] __________
+
+failure = URLError(TimeoutError('private-message')), expected = 'timeout'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca34bc239d0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc20a10>
+
+    @pytest.mark.parametrize("failure,expected", [
+        (HTTPError("private-url", 401, "private-message", {}, None), "http status=401"),
+        (HTTPError("private-url", 403, "private-message", {}, None), "http status=403"),
+        (HTTPError("private-url", 500, "private-message", {}, None), "http status=500"),
+        (TimeoutError("private-message"), "timeout"),
+        (URLError(TimeoutError("private-message")), "timeout"),
+        (URLError("private-message"), "network"),
+        (None, "invalid_json"),
+    ])
+    def test_fetch_logs_only_safe_error_category(
+        failure, expected, monkeypatch, caplog,
+    ):
+        secret = "unit-test-placeholder"
+        monkeypatch.setenv("OCM_API_KEY", secret)
+    
+        def download(*args, **kwargs):
+            if failure is not None:
+                raise failure
+            return io.BytesIO(b"not json; unit-test-placeholder")
+    
+        monkeypatch.setattr("urllib.request.urlopen", download)
+        with pytest.raises(RuntimeError, match="OCM download failed"):
+            sync_chargers.fetch_chargers()
+>       assert "ocm_download_failed cause=" + expected in caplog.text
+E       AssertionError: assert ('ocm_download_failed cause=' + 'timeout') in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7ca34bc20a10>.text
+
+tests/test_review_fixes.py:34: AssertionError
+__________ test_fetch_logs_only_safe_error_category[failure5-network] __________
+
+failure = URLError('private-message'), expected = 'network'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca34bbedf10>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7ca34bbee190>
+
+    @pytest.mark.parametrize("failure,expected", [
+        (HTTPError("private-url", 401, "private-message", {}, None), "http status=401"),
+        (HTTPError("private-url", 403, "private-message", {}, None), "http status=403"),
+        (HTTPError("private-url", 500, "private-message", {}, None), "http status=500"),
+        (TimeoutError("private-message"), "timeout"),
+        (URLError(TimeoutError("private-message")), "timeout"),
+        (URLError("private-message"), "network"),
+        (None, "invalid_json"),
+    ])
+    def test_fetch_logs_only_safe_error_category(
+        failure, expected, monkeypatch, caplog,
+    ):
+        secret = "unit-test-placeholder"
+        monkeypatch.setenv("OCM_API_KEY", secret)
+    
+        def download(*args, **kwargs):
+            if failure is not None:
+                raise failure
+            return io.BytesIO(b"not json; unit-test-placeholder")
+    
+        monkeypatch.setattr("urllib.request.urlopen", download)
+        with pytest.raises(RuntimeError, match="OCM download failed"):
+            sync_chargers.fetch_chargers()
+>       assert "ocm_download_failed cause=" + expected in caplog.text
+E       AssertionError: assert ('ocm_download_failed cause=' + 'network') in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7ca34bbee190>.text
+
+tests/test_review_fixes.py:34: AssertionError
+_________ test_fetch_logs_only_safe_error_category[None-invalid_json] __________
+
+failure = None, expected = 'invalid_json'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca34bbedbd0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7ca34bbee0d0>
+
+    @pytest.mark.parametrize("failure,expected", [
+        (HTTPError("private-url", 401, "private-message", {}, None), "http status=401"),
+        (HTTPError("private-url", 403, "private-message", {}, None), "http status=403"),
+        (HTTPError("private-url", 500, "private-message", {}, None), "http status=500"),
+        (TimeoutError("private-message"), "timeout"),
+        (URLError(TimeoutError("private-message")), "timeout"),
+        (URLError("private-message"), "network"),
+        (None, "invalid_json"),
+    ])
+    def test_fetch_logs_only_safe_error_category(
+        failure, expected, monkeypatch, caplog,
+    ):
+        secret = "unit-test-placeholder"
+        monkeypatch.setenv("OCM_API_KEY", secret)
+    
+        def download(*args, **kwargs):
+            if failure is not None:
+                raise failure
+            return io.BytesIO(b"not json; unit-test-placeholder")
+    
+        monkeypatch.setattr("urllib.request.urlopen", download)
+        with pytest.raises(RuntimeError, match="OCM download failed"):
+            sync_chargers.fetch_chargers()
+>       assert "ocm_download_failed cause=" + expected in caplog.text
+E       AssertionError: assert ('ocm_download_failed cause=' + 'invalid_json') in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7ca34bbee0d0>.text
+
+tests/test_review_fixes.py:34: AssertionError
+_____ test_existing_root_handler_receives_exactly_one_event[sync_chargers] _____
+
+module = 'sync_chargers'
+
+    @pytest.mark.parametrize("module", ["sync_chargers", "get_chargers"])
+    def test_existing_root_handler_receives_exactly_one_event(module):
+        program = f"""
+    import logging
+    import sys
+    logging.basicConfig(stream=sys.stdout, level=logging.INFO)
+    from functions import {module} as module
+    module.LOGGER.error('one-unique-event')
+    """
+        result = subprocess.run(
+            [sys.executable, "-c", program], capture_output=True, text=True,
+        )
+        assert result.returncode == 0
+>       assert result.stdout.count("one-unique-event") == 1
+E       assert 2 == 1
+E        +  where 2 = <built-in method count of str object at 0x7ca34bc19bb0>('one-unique-event')
+E        +    where <built-in method count of str object at 0x7ca34bc19bb0> = 'one-unique-event\nERROR:functions.sync_chargers:one-unique-event\n'.count
+E        +      where 'one-unique-event\nERROR:functions.sync_chargers:one-unique-event\n' = CompletedProcess(args=['/usr/local/bin/python', '-c', "\nimport logging\nimport sys\nlogging.basicConfig(stream=sys.st...ique-event')\n"], returncode=0, stdout='one-unique-event\nERROR:functions.sync_chargers:one-unique-event\n', stderr='').stdout
+
+tests/test_review_fixes.py:52: AssertionError
+_____ test_existing_root_handler_receives_exactly_one_event[get_chargers] ______
+
+module = 'get_chargers'
+
+    @pytest.mark.parametrize("module", ["sync_chargers", "get_chargers"])
+    def test_existing_root_handler_receives_exactly_one_event(module):
+        program = f"""
+    import logging
+    import sys
+    logging.basicConfig(stream=sys.stdout, level=logging.INFO)
+    from functions import {module} as module
+    module.LOGGER.error('one-unique-event')
+    """
+        result = subprocess.run(
+            [sys.executable, "-c", program], capture_output=True, text=True,
+        )
+        assert result.returncode == 0
+>       assert result.stdout.count("one-unique-event") == 1
+E       assert 2 == 1
+E        +  where 2 = <built-in method count of str object at 0x7ca34bc470c0>('one-unique-event')
+E        +    where <built-in method count of str object at 0x7ca34bc470c0> = 'one-unique-event\nERROR:functions.get_chargers:one-unique-event\n'.count
+E        +      where 'one-unique-event\nERROR:functions.get_chargers:one-unique-event\n' = CompletedProcess(args=['/usr/local/bin/python', '-c', "\nimport logging\nimport sys\nlogging.basicConfig(stream=sys.st...nique-event')\n"], returncode=0, stdout='one-unique-event\nERROR:functions.get_chargers:one-unique-event\n', stderr='').stdout
+
+tests/test_review_fixes.py:52: AssertionError
+_________________ test_charger_id_parser_is_public_and_shared __________________
+
+    def test_charger_id_parser_is_public_and_shared():
+        parse = getattr(charger_data, "parse_charger_id", None)
+>       assert callable(parse)
+E       assert False
+E        +  where False = callable(None)
+
+tests/test_review_fixes.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_review_fixes.py::test_fetch_logs_only_safe_error_category[failure0-http status=401]
+FAILED tests/test_review_fixes.py::test_fetch_logs_only_safe_error_category[failure1-http status=403]
+FAILED tests/test_review_fixes.py::test_fetch_logs_only_safe_error_category[failure2-http status=500]
+FAILED tests/test_review_fixes.py::test_fetch_logs_only_safe_error_category[failure3-timeout]
+FAILED tests/test_review_fixes.py::test_fetch_logs_only_safe_error_category[failure4-timeout]
+FAILED tests/test_review_fixes.py::test_fetch_logs_only_safe_error_category[failure5-network]
+FAILED tests/test_review_fixes.py::test_fetch_logs_only_safe_error_category[None-invalid_json]
+FAILED tests/test_review_fixes.py::test_existing_root_handler_receives_exactly_one_event[sync_chargers]
+FAILED tests/test_review_fixes.py::test_existing_root_handler_receives_exactly_one_event[get_chargers]
+FAILED tests/test_review_fixes.py::test_charger_id_parser_is_public_and_shared
+======================== 10 failed, 178 passed in 0.39s ========================
+
+
+exit=1

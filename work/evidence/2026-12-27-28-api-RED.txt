@@ -1,0 +1,677 @@
+UTC=2026-12-27T15:53:00.625796+00:00
+command=['docker', 'compose', '--profile', 'test', 'run', '--rm', 'test']
+ Container hello-lambda-test-run-a3a2289fcd45 Creating 
+ Container hello-lambda-test-run-a3a2289fcd45 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.5, pluggy-1.5.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 178 items
+
+tests/test_charger_data.py ..................................            [ 19%]
+tests/test_get_chargers.py FFFFFFFFFFFFFFFFFFFFFFFFF                     [ 33%]
+tests/test_sync_chargers.py ......................                       [ 45%]
+tests/test_towns.py .................................................... [ 74%]
+.............................................                            [100%]
+
+=================================== FAILURES ===================================
+____________ test_bare_palilula_explains_both_cities_without_query _____________
+
+table = <test_get_chargers.FakeTable object at 0x7f40da1613d0>
+
+    def test_bare_palilula_explains_both_cities_without_query(table):
+>       response = invoke({"town": "Палилула"})
+
+tests/test_get_chargers.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Палилула'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+____________ test_shared_normalization_and_all_query_pages[Beograd] ____________
+
+town = 'Beograd', table = <test_get_chargers.FakeTable object at 0x7f40d9f84c90>
+
+    @pytest.mark.parametrize("town", ["Beograd", "Београд", "Zemun", " BEOGRAD "])
+    def test_shared_normalization_and_all_query_pages(town, table):
+>       response = invoke({"town": town})
+
+tests/test_get_chargers.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Beograd'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+_ test_shared_normalization_and_all_query_pages[\u0411\u0435\u043e\u0433\u0440\u0430\u0434] _
+
+town = 'Београд', table = <test_get_chargers.FakeTable object at 0x7f40db0af5d0>
+
+    @pytest.mark.parametrize("town", ["Beograd", "Београд", "Zemun", " BEOGRAD "])
+    def test_shared_normalization_and_all_query_pages(town, table):
+>       response = invoke({"town": town})
+
+tests/test_get_chargers.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Београд'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+_____________ test_shared_normalization_and_all_query_pages[Zemun] _____________
+
+town = 'Zemun', table = <test_get_chargers.FakeTable object at 0x7f40d9f84c90>
+
+    @pytest.mark.parametrize("town", ["Beograd", "Београд", "Zemun", " BEOGRAD "])
+    def test_shared_normalization_and_all_query_pages(town, table):
+>       response = invoke({"town": town})
+
+tests/test_get_chargers.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Zemun'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+___________ test_shared_normalization_and_all_query_pages[ BEOGRAD ] ___________
+
+town = ' BEOGRAD '
+table = <test_get_chargers.FakeTable object at 0x7f40d9f947d0>
+
+    @pytest.mark.parametrize("town", ["Beograd", "Београд", "Zemun", " BEOGRAD "])
+    def test_shared_normalization_and_all_query_pages(town, table):
+>       response = invoke({"town": town})
+
+tests/test_get_chargers.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': ' BEOGRAD '}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+__________ test_invalid_input_returns_four_hundred_before_query[None] __________
+
+parameters = None
+table = <test_get_chargers.FakeTable object at 0x7f40da161c10>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': None}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters1] _______
+
+parameters = {}, table = <test_get_chargers.FakeTable object at 0x7f40da116d90>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters2] _______
+
+parameters = {'town': ''}
+table = <test_get_chargers.FakeTable object at 0x7f40da11a5d0>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': ''}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters3] _______
+
+parameters = {'town': '   '}
+table = <test_get_chargers.FakeTable object at 0x7f40da116510>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': '   '}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters4] _______
+
+parameters = {'town': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+table = <test_get_chargers.FakeTable object at 0x7f40d9fabfd0>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}}
+context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters5] _______
+
+parameters = {'town': None}
+table = <test_get_chargers.FakeTable object at 0x7f40da117710>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': None}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters6] _______
+
+parameters = {'town': 5}
+table = <test_get_chargers.FakeTable object at 0x7f40da161950>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 5}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters7] _______
+
+parameters = {'town': ['Beograd']}
+table = <test_get_chargers.FakeTable object at 0x7f40da0e71d0>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': ['Beograd']}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters8] _______
+
+parameters = {'town': 'N/A'}
+table = <test_get_chargers.FakeTable object at 0x7f40da11ab50>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'N/A'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters9] _______
+
+parameters = {'town': '123'}
+table = <test_get_chargers.FakeTable object at 0x7f40da0e7090>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': '123'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+________ test_invalid_input_returns_four_hundred_before_query[Beograd] _________
+
+parameters = 'Beograd'
+table = <test_get_chargers.FakeTable object at 0x7f40dacef250>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': 'Beograd'}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters11] ______
+
+parameters = {'all': 'true'}
+table = <test_get_chargers.FakeTable object at 0x7f40da161c50>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'all': 'true'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters12] ______
+
+parameters = {'all': 'true', 'town': 'Beograd'}
+table = <test_get_chargers.FakeTable object at 0x7f40da151990>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'all': 'true', 'town': 'Beograd'}}
+context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+______ test_invalid_input_returns_four_hundred_before_query[parameters13] ______
+
+parameters = {'town': 'Beograd', 'unexpected': 'yes'}
+table = <test_get_chargers.FakeTable object at 0x7f40da12c9d0>
+
+    @pytest.mark.parametrize("parameters", [
+        None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
+        {"town": None}, {"town": 5}, {"town": ["Beograd"]},
+        {"town": "N/A"}, {"town": "123"}, "Beograd",
+        {"all": "true"}, {"town": "Beograd", "all": "true"},
+        {"town": "Beograd", "unexpected": "yes"},
+    ])
+    def test_invalid_input_returns_four_hundred_before_query(parameters, table):
+>       response = invoke(parameters)
+
+tests/test_get_chargers.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Beograd', 'unexpected': 'yes'}}
+context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+_________________ test_unknown_town_is_success_with_empty_list _________________
+
+table = <test_get_chargers.FakeTable object at 0x7f40da122ad0>
+
+    def test_unknown_town_is_success_with_empty_list(table):
+>       response = invoke({"town": "Nepostojeći grad"})
+
+tests/test_get_chargers.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Nepostojeći grad'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+________________ test_decimal_false_zero_and_null_are_preserved ________________
+
+table = <test_get_chargers.FakeTable object at 0x7f40da139310>
+
+    def test_decimal_false_zero_and_null_are_preserved(table):
+>       response = invoke({"town": "Beograd"})
+
+tests/test_get_chargers.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Beograd'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+_______________ test_empty_page_with_continuation_is_not_the_end _______________
+
+table = <test_get_chargers.FakeTable object at 0x7f40da138a10>
+
+    def test_empty_page_with_continuation_is_not_the_end(table):
+        table.pages = [[], [{"chargerId": "2"}]]
+>       body = json.loads(invoke({"town": "Beograd"})["body"])
+
+tests/test_get_chargers.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Beograd'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+________ test_database_failure_returns_no_partial_data_or_internals[0] _________
+
+fail_at = 0, table = <test_get_chargers.FakeTable object at 0x7f40da14b810>
+
+    @pytest.mark.parametrize("fail_at", [0, 1])
+    def test_database_failure_returns_no_partial_data_or_internals(fail_at, table):
+        table.fail_at = fail_at
+>       response = invoke({"town": "Beograd"})
+
+tests/test_get_chargers.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Beograd'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+________ test_database_failure_returns_no_partial_data_or_internals[1] _________
+
+fail_at = 1, table = <test_get_chargers.FakeTable object at 0x7f40da161090>
+
+    @pytest.mark.parametrize("fail_at", [0, 1])
+    def test_database_failure_returns_no_partial_data_or_internals(fail_at, table):
+        table.fail_at = fail_at
+>       response = invoke({"town": "Beograd"})
+
+tests/test_get_chargers.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Beograd'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+________________________ test_reader_never_requests_ocm ________________________
+
+table = <test_get_chargers.FakeTable object at 0x7f40da153b10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f40da152050>
+
+    def test_reader_never_requests_ocm(table, monkeypatch):
+        def forbidden(*args, **kwargs):
+            raise AssertionError("Reader must not call external HTTP")
+    
+        monkeypatch.setattr("urllib.request.urlopen", forbidden)
+>       assert invoke({"town": "Beograd"})["statusCode"] == 200
+
+tests/test_get_chargers.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_get_chargers.py:49: in invoke
+    return get_chargers.handler({"queryStringParameters": parameters}, None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = {'queryStringParameters': {'town': 'Beograd'}}, context = None
+
+    def handler(event, context):
+>       raise NotImplementedError
+E       NotImplementedError
+
+functions/get_chargers.py:8: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_get_chargers.py::test_bare_palilula_explains_both_cities_without_query
+FAILED tests/test_get_chargers.py::test_shared_normalization_and_all_query_pages[Beograd]
+FAILED tests/test_get_chargers.py::test_shared_normalization_and_all_query_pages[\u0411\u0435\u043e\u0433\u0440\u0430\u0434]
+FAILED tests/test_get_chargers.py::test_shared_normalization_and_all_query_pages[Zemun]
+FAILED tests/test_get_chargers.py::test_shared_normalization_and_all_query_pages[ BEOGRAD ]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[None]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters1]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters2]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters3]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters4]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters5]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters6]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters7]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters8]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters9]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[Beograd]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters11]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters12]
+FAILED tests/test_get_chargers.py::test_invalid_input_returns_four_hundred_before_query[parameters13]
+FAILED tests/test_get_chargers.py::test_unknown_town_is_success_with_empty_list
+FAILED tests/test_get_chargers.py::test_decimal_false_zero_and_null_are_preserved
+FAILED tests/test_get_chargers.py::test_empty_page_with_continuation_is_not_the_end
+FAILED tests/test_get_chargers.py::test_database_failure_returns_no_partial_data_or_internals[0]
+FAILED tests/test_get_chargers.py::test_database_failure_returns_no_partial_data_or_internals[1]
+FAILED tests/test_get_chargers.py::test_reader_never_requests_ocm - NotImplem...
+======================== 25 failed, 153 passed in 0.32s ========================
+
+
+exit=1

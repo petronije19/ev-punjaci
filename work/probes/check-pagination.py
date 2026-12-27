@@ -8,6 +8,7 @@ package = types.ModuleType('functions')
 package.__path__ = ['/tmp/ev-chargers-functions']
 sys.modules['functions'] = package
 from functions.sync_chargers import _existing_ids
+from functions.get_chargers import query_chargers
 
 options = dict(endpoint_url='http://localhost:4566', region_name='us-east-1',
                aws_access_key_id='test', aws_secret_access_key='test')
@@ -50,6 +51,10 @@ try:
         arguments['ExclusiveStartKey'] = page['LastEvaluatedKey']
     assert len(ids) == 3000 and pages > 1
     print('paginated Query IDs', len(ids), 'pages', pages)
+    actual = query_chargers(table, 'beograd')
+    assert len(actual) == 3000
+    assert {i['chargerId'] for i in actual} == ids
+    print('production API query_chargers returned', len(actual))
 finally:
     table.delete()
     print('owned probe table removed; application cache untouched')
