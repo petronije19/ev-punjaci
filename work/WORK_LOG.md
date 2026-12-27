@@ -106,3 +106,22 @@ Nastavak: 114 exit0, 62 browser testa. openPopup sada čeka opacity1 i završeta
 119 RED: mobilni zoom prekriva naslov; CSS popup pane850 to popravlja. 120 puni browser+tajne. 114 prethodno188Python/46Node/62E2E; dodata dva viewport testa za sloj. Izvorni testovi podataka nisu oslabljeni; helper čeka završen raspored.
 
 120 exit1: pokušaj popup z-index850 nije pomogao jer Leaflet map-pane pravi roditeljski stacking context. Prethodna pretpostavka da je CSS sloj dovoljan nije potvrđena. Uklonjen taj pokušaj; rezervisan prostor za zoom pomoću autoPanPaddingTopLeft i odgovarajuće maksimalne širine/visine. Test119 ostao identičan. 121 ciljana provera/slike.
+
+UI commit/PR7 spojen main b1d61e5 bez prepisivanja istorije; feature/stage-six kreirana i pushovana, feature/all-serbia sledeća. Novi all=true je eksplicitno odobrena promena ugovora; stari invalid-all-true slučaj zamenjuje se all=false, mixed town+all ostaje400. Ostala očekivanja se ne menjaju.
+
+126 exit0: puni194Python/46Node/68browser, Scan/APIIDskupovi jednaki i uključuju nepoznate gradove, tačne IAM dozvole, rate60. Cela Srbija spremna za odobren autonomni merge samo u integracionu granu.
+
+Cela Srbija commit243ef11 / PR8 spojena samo feature/stage-six d5c07a5. Merenje127:128zapisa,0grupa istih koordinata. Klaster RED130 koristi kontrolisana3različitaID istihkoordinata. Pri uvođenju klastera stari DOM-marker-count testovi prilagođavaju samo raspored: porede sve predstavljene ID-jeve pojedinačnih markera i članova klastera sa istim API skupom; nijedan očekivani ID/count se ne menja.
+
+Klasteri130 RED;131 prvi GREEN pokušaj zapravoexit1, očuvan.132 ciljani prolaz proveriti. Adaptacije starih testova isključivo za grupisani raspored: mapIds uključuje članove vidljivih grupa i čuva isto poređenje sa svimAPIID; popup otvara prviAPIID prekoUIgrupe umesto pretpostavke da uvek ima samostalni marker. Nema skip/retries, niti izmene očekivanih podataka.
+
+134 exit0:195Python/46Node/72Playwright + stvarniAPI/IAM i sva nova hash poređenja/tajne. Grupisanje završeno, commit/push/merge samo feature/stage-six.
+
+## Ispravka runtime dokaza
+137 otkrio da MiniStack kontejner postavlja PYTHONOPTIMIZE=2: HTTP404 se ispisao ali assert nije izvršen i exit bio0. Agent ranije nije proverio Python režim; raniji runtime probe exit0 nije dokaz izvršenih assert-a. Unit testovi su u posebnom Python test kontejneru, browser/Node nisu pogođeni. Dodata rana if not __debug__ zaštita svim probe skriptama i PYTHONOPTIMIZE=0 u trajni proveri.sh.137b stvarni API RED,138 ponavlja prethodne runtime provere sa uključenim tvrdnjama. Stari logovi ostali nepromenjeni.
+
+142 nijeGREEN:exit1 zbog telefonskog spiderfy marker/attribution preklopa;207/49unit i79/80browser. Ispravlja se samo Leafletpopup padding/maxHeight. Sve runtimeprovere saassertenabled prošle; sada143ciljano,144konačno ponavljanje zbog konkretne greške, ne radi prikrivanja pada.
+
+144 exit0:80Playwright + svi runtimeassertenabled API/IAM/S3/rate60/concurrency1, hash129/133/135 i tajne.143slike pregledane desktop/telefon/popup;144novi završni set sačuvan.142Python207/Node49 validno prošli i tajkodnije menjan nakon142.145novi zbirni hashmanifest; razlike starihtesthash samo odobren novi APIugovor alltrue i rasporedgrupisanja; sačuvani prethodni manifesti. Faza6 spremna zaproveru, nema faze7.
+
+Detalji476b188/PR10 spojeni samo u feature/stage-six76de6c5. Pregledni PR11 ka main je otvoren, bez merge-a. Završni report/HANDOFF ažurirani; zaustavljanje posle6. Nema novog studentovog/Claude pregleda.

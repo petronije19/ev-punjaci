@@ -188,3 +188,14 @@ Petar Popović radi samostalno; stvarna AI pomoć i njegove provere beleže se u
 Razvojna napomena: Docker u ovom sandbox-u ne vidi sadržaj njegovog /tmp kroz bindmount.
 Sveže klonove za ovu proveru pravili smo u ignorisanom work/.local, koji Docker vidi, i uklonili ih
 posle provere. To nije promena zavisnosti ili prelazak na npm install; npm ci ostaje zaključan.
+
+### Cela Srbija
+Dugme „Cela Srbija“ šalje GET /chargers?all=true. Paginiran Scan uključuje i punjače bez town; za gradove ostaje Query TownIndex. Scan je ovde opravdan jer se traži ceo mali nacionalni keš, bez filtera; za veliku tabelu trebalo bi drugačije rešenje. Samo getChargers dobija dodatni Scan na tabeli, bez pristupa ključu ili upisu. Provere: test_all_chargers.py, all-serbia.spec.js i nezavisno poređenje API-ja sa svim Scan ID-jevima u check-api-runtime.py. Ciljani125 exit0; puni126 proveriti pre commita.
+
+### Grupisanje markera
+Leaflet.markercluster1.5.3 (MIT, https://github.com/Leaflet/Leaflet.markercluster) učitan je sa tačnim CDN URL-om, izračunatim SRI i crossorigin. Klik ili Enter na grupu približava mapu ili razdvaja poklopljene markere, pa je svaki ID dostupan. Brojač je broj punjača, ne simbola. Merenje127: u tadašnjih128zapisa nema istih koordinata; kontrolisani test proverava3ID na istom mestu. Unit test čuva njihove različite identitete kroz konverziju, API provera poredi sveID sa tabelom. Bez animacija: izbegava prelazni dupli prikaz i smanjuje pokret. Privremene slike/trace ostaju lokalni.
+
+### Detalji punjača
+„Više detalja“ u prozorčiću otvara pristupačan dijalog i šalje GET /chargers/{id} našem API-ju. getCharger čita samo GetItem sa primarnim ključem chargerId, vraća200/400/404 i bezbedan500. Posebna DetailRole ima samo GetItem na tabeli, bez Scan/Query/upisa i bez OCM ključa. Prikazuju se tip, snaga i količina svakog konektora, cena i izvor/licenca. N/A nije0; tekst je textContent, link samo http/https. Zatvaranje ili timeout prekida čekanje; Escape zatvara dijalog. Testovi: test_get_charger.py, test_details.mjs, details.spec.js, check-details-runtime.py.139/140 ciljanoGREEN; konačni puni dokaz144.
+
+MiniStack postavlja PYTHONOPTIMIZE=2; runtime provere zato izričito koriste -e PYTHONOPTIMIZE=0 i same prekidaju ako su assert tvrdnje isključene. Ispravljeni dokazi138/140/144 zamenjuju ranije runtime tvrdnje, uz očuvane stare logove.

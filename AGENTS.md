@@ -217,3 +217,11 @@ Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.09
 - Leaflet and later markercluster need computed SRI and crossorigin; prove browser loading. No new library beyond the two approvals. Preserve before/after desktop/mobile and popup screenshots.
 - Existing tests may change only for authorized layout/text differences, with recorded reasons. Do not alter expected data/safety behavior. Startup/README remain unfinished acceptance items until stage7 despite preliminary implementations.
 - Petar authorizes merge of successful Playwright and layout PRs into main, then stage6 child branches merge only into its integration branch. Final stop after6, app running at60minutes.
+
+## Current stage6 checkpoint (supersedes historical branch/status notes)
+- UI PR7 is merged into main b1d61e5. Stage6 integration feature/stage-six contains AllSerbia PR8 and marker clustering PR9; details are on feature/charger-details. Stage6 must NOT merge main without Petar's next approval.
+- Runtime probe correction: MiniStack sets PYTHONOPTIMIZE=2. Always use `docker compose exec -T -e PYTHONOPTIMIZE=0 ministack python -` for assertions; every probe now fails early when __debug__ is false. Old probe exit0 alone did not prove asserts. Repeated138/140 and guard141 are valid; preserve historical evidence unchanged. Unit/Node/Playwright unaffected.
+- Markercluster1.5.3 is an approved exact CDN pin with computedSRI128 and MIT attribution. Zero coincident coordinates in snapshot127, controlled3ID browser case proves spiderfy/access.
+- All-view scans only the explicit small national cache; town Query remains. DetailRole GetItem only, no OCM key. Startup/README final acceptance remains unfinished until stage7.
+
+- Final stage6 proof:142 passed207Python/49Node, one mobile browser failure preserved; popup-only fix143 then144passed80Playwright plus all assertion-enabled runtime probes/secrets/testhashes. Final current testmanifest145; older manifests remain historical (approved all API contract and cluster layout adaptations documented). Stop after6 for Petar; do not start7 or merge integration into main.

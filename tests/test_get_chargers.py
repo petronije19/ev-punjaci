@@ -78,7 +78,7 @@ def test_shared_normalization_and_all_query_pages(town, table):
     None, {}, {"town": ""}, {"town": "   "}, {"town": "a" * 101},
     {"town": None}, {"town": 5}, {"town": ["Beograd"]},
     {"town": "N/A"}, {"town": "123"}, "Beograd",
-    {"all": "true"}, {"town": "Beograd", "all": "true"},
+    {"all": "false"}, {"town": "Beograd", "all": "true"},
     {"town": "Beograd", "unexpected": "yes"},
 ])
 def test_invalid_input_returns_four_hundred_before_query(parameters, table):

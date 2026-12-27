@@ -1,4 +1,8 @@
 """Compare the proposed municipal reference with the previous measured version."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import json
 import math
 from pathlib import Path

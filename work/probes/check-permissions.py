@@ -1,4 +1,8 @@
 """Inspect effective deployed role documents without dumping environments."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import json
 
 import boto3
@@ -12,18 +16,17 @@ table = dynamo.describe_table(TableName='chargers-local')['Table']
 print('table', table['TableName'], table['KeySchema'])
 print('indexes', [(i['IndexName'], i['KeySchema'], i['Projection'])
                    for i in table['GlobalSecondaryIndexes']])
-for name, expected, resource in (
-    ('syncChargers', {'dynamodb:Scan', 'dynamodb:BatchWriteItem'}, table['TableArn']),
-    ('getChargers', {'dynamodb:Query'}, table['TableArn'] + '/index/TownIndex'),
+for name, expected in (
+    ('syncChargers', {'dynamodb:Scan': {table['TableArn']},
+                      'dynamodb:BatchWriteItem': {table['TableArn']}}),
+    ('getChargers', {'dynamodb:Query': {table['TableArn'] + '/index/TownIndex'},
+                     'dynamodb:Scan': {table['TableArn']}}),
+    ('getCharger', {'dynamodb:GetItem': {table['TableArn']}}),
 ):
-    try:
-        config = client.get_function_configuration(
-            FunctionName='ev-chargers-local-' + name)
-    except client.exceptions.ResourceNotFoundException:
-        continue
+    config = client.get_function_configuration(
+        FunctionName='ev-chargers-local-' + name)
     role = config['Role'].split('/')[-1]
-    actions = set()
-    resources = set()
+    grants = {}
     policies = iam.list_role_policies(RoleName=role)['PolicyNames']
     for policy in policies:
         doc = iam.get_role_policy(RoleName=role, PolicyName=policy)['PolicyDocument']
@@ -36,14 +39,12 @@ for name, expected, resource in (
             db = {a for a in values if a.startswith('dynamodb:')}
             if db:
                 assert statement['Effect'] == 'Allow'
-                actions.update(db)
                 targets = statement['Resource']
-                resources.update([targets] if isinstance(targets, str) else targets)
-    assert actions == expected, (name, actions)
-    assert resources == {resource}, (name, resources)
+                for action in db:
+                    grants.setdefault(action, set()).update([targets] if isinstance(targets, str) else targets)
+    assert grants == expected, (name, grants, expected)
     assert not iam.list_attached_role_policies(RoleName=role)['AttachedPolicies']
-    print(name, 'DynamoDB actions', sorted(actions), 'resources', sorted(resources))
+    print(name, 'DynamoDB grants', grants)
     print(name, 'hasOCMKey', 'OCM_API_KEY' in config['Environment']['Variables'])
-    if name == 'getChargers':
-        assert 'OCM_API_KEY' not in config['Environment']['Variables']
+    assert ('OCM_API_KEY' in config['Environment']['Variables']) == (name == 'syncChargers')
 print('policy configuration verified; not a real-AWS IAM enforcement test')

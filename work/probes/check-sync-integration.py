@@ -1,4 +1,8 @@
 """Exercise real MiniStack DynamoDB without changing the application table."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import sys
 import types
 

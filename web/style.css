@@ -368,3 +368,34 @@ h2 {
 }
 
 input::placeholder { color: var(--muted); opacity: 1; }
+
+/* Cluster counts describe chargers, not just the number of map symbols. */
+.charger-cluster {
+  border: 3px solid #def2a8;
+  border-radius: 50%;
+  background: #125c45;
+  color: white;
+  display: grid;
+  place-items: center;
+  font: 650 14px/1 system-ui, sans-serif;
+  box-shadow: 0 2px 8px #19382e55;
+}
+.charger-cluster:focus-visible { outline: 3px solid #19382e; outline-offset: 3px; }
+
+#charger-details {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid #a5b8a0;
+  border-radius: 12px;
+  padding: 20px;
+  color: #19382e;
+  background: white;
+  overflow-y: auto;
+  font-size: 14px;
+}
+#charger-details::backdrop { background: #19382e88; }
+.details-header { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.details-header button { white-space: normal; }
+#details-content section { margin-top: 18px; }
+#details-content h3, #details-content h4 { margin-top: 16px; }
+.charger-popup > button { margin-bottom: 12px; }

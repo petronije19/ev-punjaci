@@ -1,12 +1,11 @@
 import { test, expect, siteUrl, apiUrl, openRealPage, search, heading,
-  markers, state, countPattern, openPopup, expectField } from "./helpers.js";
+  mapIds, markers, state, countPattern, openPopup, expectField } from "./helpers.js";
 
 test("default Beograd comes from the real API and map IDs match", async ({ page }) => {
   const data = await openRealPage(page);
   await expect(page.getByLabel("Grad", { exact: true })).toHaveValue("Beograd");
   await expect(heading(page)).toHaveText("Rezultati za: " + data.townLabel);
-  await expect(markers(page)).toHaveCount(data.chargers.length);
-  const ids = await markers(page).evaluateAll((nodes) => nodes.map((n) => n.dataset.chargerId).sort());
+  const ids = await mapIds(page);
   expect(ids).toEqual(data.chargers.map((c) => c.chargerId).sort());
 });
 
@@ -21,8 +20,7 @@ for (const [town, keyboard] of [
     const data = await response.json();
     await expect(heading(page)).toHaveText("Rezultati za: " + data.townLabel);
     await expect(page.getByText(countPattern(data.count), { exact: true })).toBeVisible();
-    await expect(markers(page)).toHaveCount(data.chargers.length);
-    const ids = await markers(page).evaluateAll((nodes) => nodes.map((n) => n.dataset.chargerId).sort());
+    const ids = await mapIds(page);
     expect(ids).toEqual(data.chargers.map((c) => c.chargerId).sort());
   });
 }
@@ -30,10 +28,8 @@ for (const [town, keyboard] of [
 test("a real marker click shows every required popup field", async ({ page }) => {
   const data = await openRealPage(page);
   expect(data.chargers.length).toBeGreaterThan(0);
-  // The topmost marker avoids clicking through overlapping real locations.
-  const id = await markers(page).evaluateAll((nodes) => nodes.map((node, index) => ({
-    id: node.dataset.chargerId, z: Number(getComputedStyle(node).zIndex), index,
-  })).sort((a, b) => b.z - a.z || b.index - a.index)[0].id);
+  // A group may represent this ID until expanded through the UI.
+  const id = data.chargers[0].chargerId;
   const charger = data.chargers.find((c) => c.chargerId === id);
   const article = await openPopup(page, id);
   await expect(article.getByRole("heading")).toHaveText(charger.title || "N/A");

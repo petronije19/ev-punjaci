@@ -122,3 +122,14 @@ Odabrano1.66.0 dostupno u npm, image povučen i digest34fd38488e4367bb217f887951
 Mrežne opcije: host network zavisi odDockerDesktoppodešavanja; host-gateway/resolver zahteva dodatna imena;
 network_mode service:ministack deli loopback bez menjanja URL-a. Poslednja opcija stvarno proverena93,
 browser je dobio isti S3origin/status200. Nije potrebna host instalacija.
+
+## Faza6: Scan, klasteri, GetItem — zvanični izvori otvoreni 2026-12-27
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html
+Scan čita celu tabelu; jedna stranica najviše1MB; nastavlja se LastEvaluatedKey, ne dužinom Items.
+Opcije: Query GSI ne uključuje nepoznate gradove; dodatni all-index nepotrebna infrastruktura; Scan je jednostavan za mali nacionalni keš i samo eksplicitno dugme. Nije obrazac za velike tabele; sync i reader imaju svaki samo potrebne dozvole.
+https://github.com/Leaflet/Leaflet.markercluster
+Odobren Leaflet plugin, MIT, spiderfy za preklopljene markere; pin1.5.3 proveriti iz paketa pre implementacije.
+https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html
+GetItem koristi primarni ključ; odsustvo Item znači404, ne400. Posebna funkcija i uloga samo GetItem.
+
+Markercluster1.5.3: web alat nije otvorio raw/unpkg URL, zatim zvanični npm paket preuzet urllib-om. README/package.json/MIT-LICENCE pročitani iz ignorisanog vendor foldera;1.5.3 potvrđen, SRI128 iz stvarnih bajtova. Prilagođen iconCreateFunction znači da Default.css nije potreban (README). Bez animacije i bez removeOutsideVisibleBounds: mali keš, jednostavniji i stabilan pristupačan prikaz celog rezultata.

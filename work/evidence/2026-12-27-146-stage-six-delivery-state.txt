@@ -1,0 +1,48 @@
+UTC=2026-12-27T22:37:41.386822+00:00
+command=['bash', '-c', 'set -e; docker compose ps; ./bin/npm run url; git log -7 --oneline; git rev-parse main origin/main; gh api repos/petronije19/ev-punjaci/pulls/11 --jq "{number,state,merged,base:.base.ref,head:.head.ref,html_url}"; test -z "$(git ls-files docs/AI_USAGE.md work/defense.md test-results playwright-report)"; echo "Local journals and browser artifacts are untracked"; sha256sum -c work/evidence/2026-12-27-145-final-test-hashes.sha256; bash scripts/check-no-secrets.sh']
+NAME                       IMAGE                                  COMMAND                  SERVICE     CREATED        STATUS                 PORTS
+hello-lambda-ministack-1   ministackorg/ministack:1.5.41          "python -m ministack"    ministack   26 hours ago   Up 7 hours (healthy)   2222/tcp, 0.0.0.0:4566->4566/tcp, [::]:4566->4566/tcp
+hello-lambda-stackdeck-1   ghcr.io/liammizrahi/stackdeck:26.0.4   "docker-entrypoint.s…"   stackdeck   26 hours ago   Up 7 hours             0.0.0.0:4577->4577/tcp, [::]:4577->4577/tcp
+
+> ev-chargers@1.0.0 url
+> node scripts/upload-web.js --url
+
+http://ev-chargers-web-local.s3-website.localhost:4566/index.html?api=http%3A%2F%2Fc2705555.execute-api.localhost%3A4566
+76de6c5 Merge pull request #10 from petronije19/feature/charger-details
+476b188 Add cached charger details with a dedicated reader
+5dd7c90 Merge pull request #9 from petronije19/feature/marker-clusters
+40c2488 Group map markers while preserving access to each charger
+d5c07a5 Merge pull request #8 from petronije19/feature/all-serbia
+243ef11 Add the national charger view with paginated Scan
+b1d61e5 Merge pull request #7 from petronije19/feature/topbar-layout
+b1d61e5e441ee8bbe8e234b968d03167156fd954
+b1d61e5e441ee8bbe8e234b968d03167156fd954
+{"base":"main","head":"feature/stage-six","html_url":"https://github.com/petronije19/ev-punjaci/pull/11","merged":false,"number":11,"state":"open"}
+Local journals and browser artifacts are untracked
+e2e/all-serbia.spec.js: OK
+e2e/clusters.spec.js: OK
+e2e/controlled.spec.js: OK
+e2e/details.spec.js: OK
+e2e/helpers.js: OK
+e2e/layout.spec.js: OK
+e2e/origin-server.js: OK
+e2e/pdf-contract.spec.js: OK
+e2e/popup-layer.spec.js: OK
+e2e/real-flow.spec.js: OK
+e2e/visual.spec.js: OK
+tests/test_all_chargers.py: OK
+tests/test_charger_data.py: OK
+tests/test_coincident_chargers.py: OK
+tests/test_details.mjs: OK
+tests/test_get_charger.py: OK
+tests/test_get_chargers.py: OK
+tests/test_review_fixes.py: OK
+tests/test_schedule.cjs: OK
+tests/test_sync_chargers.py: OK
+tests/test_towns.py: OK
+tests/test_upload_web.mjs: OK
+tests/test_web.mjs: OK
+tests/test_website_url.mjs: OK
+OK: the key is not in the repository
+
+exit=0

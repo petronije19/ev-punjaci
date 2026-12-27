@@ -1,4 +1,8 @@
 """Check the deployed HTTP API through its real MiniStack host routing."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import hashlib
 import json
 import urllib.error
@@ -90,3 +94,11 @@ methods = header(headers, 'Access-Control-Allow-Methods')
 assert 'GET' in methods and 'POST' not in methods and '*' not in methods
 print('preflight', status, 'origin', origin, 'methods', methods)
 print('CORS verified as HTTP headers; browser/UI verification belongs to stage5')
+
+status, _, body = request({'all': 'true'})
+assert status == 200 and body['townLabel'] == 'Cela Srbija'
+assert body['count'] == len(items)
+assert sorted(i['chargerId'] for i in body['chargers']) == sorted(i['chargerId'] for i in items)
+unknown = {i['chargerId'] for i in items if not i.get('town')}
+assert unknown <= {i['chargerId'] for i in body['chargers']}
+print('national Scan vs API IDs identical, count', body['count'], 'unknown town', len(unknown))

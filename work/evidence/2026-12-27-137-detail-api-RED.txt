@@ -1,0 +1,10 @@
+UTC=2026-12-27T22:27:07.227667+00:00
+command=['bash', '-c', 'docker compose exec -T ministack python - < work/probes/check-details-runtime.py']
+existing ID 107451 HTTP 404
+API detail equals complete stored item; connection count 3
+ID invalid HTTP 404
+ID 0 HTTP 404
+ID 518135 HTTP 404
+detail API verified on MiniStack, not real AWS
+
+exit=0

@@ -28,12 +28,26 @@ def query_chargers(table, town):
         arguments["ExclusiveStartKey"] = key
 
 
+def scan_chargers(table):
+    # The explicit national view needs the small whole cache, including missing towns.
+    arguments = {}
+    items = []
+    while True:
+        page = table.scan(**arguments)
+        items.extend(page["Items"])
+        key = page.get("LastEvaluatedKey")
+        if not key:
+            return sorted(items, key=lambda item: item["chargerId"])
+        arguments["ExclusiveStartKey"] = key
+
+
 def handler(event, context):
     parameters = event.get("queryStringParameters") or {}
-    if not isinstance(parameters, dict) or set(parameters) != {"town"}:
+    national = parameters == {"all": "true"}
+    if not national and (not isinstance(parameters, dict) or set(parameters) != {"town"}):
         return json_response(400, {"message": "Unesite samo parametar town."})
-    town = normalize_town(parameters["town"])
-    if not town:
+    town = None if national else normalize_town(parameters["town"])
+    if not national and not town:
         return json_response(400, {
             "message": "Unesite naziv grada (najviše 100 znakova).",
         })
@@ -49,10 +63,10 @@ def handler(event, context):
         # db's module-level client is cached after this first import.
         from functions.db import table
 
-        items = query_chargers(table, town)
+        items = scan_chargers(table) if national else query_chargers(table, town)
         return json_response(200, {
             "chargers": items, "count": len(items), "town": town,
-            "townLabel": resolve_town(parameters["town"])["townLabel"],
+            "townLabel": "Cela Srbija" if national else resolve_town(parameters["town"])["townLabel"],
         })
     except Exception as error:
         LOGGER.error("query_failed error_type=%s", type(error).__name__)

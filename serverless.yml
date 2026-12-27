@@ -65,6 +65,16 @@ functions:
           path: /chargers
           method: GET
 
+  getCharger:
+    handler: functions/get_charger.handler
+    timeout: 10
+    memorySize: 128
+    role: DetailRole
+    events:
+      - httpApi:
+          path: /chargers/{id}
+          method: GET
+
 resources:
   Resources:
     ChargersTable:
@@ -125,7 +135,7 @@ resources:
                 Service: lambda.amazonaws.com
               Action: sts:AssumeRole
         Policies:
-          - PolicyName: query-town
+          - PolicyName: read-chargers
             PolicyDocument:
               Version: "2012-10-17"
               Statement:
@@ -133,11 +143,40 @@ resources:
                   Action:
                     - dynamodb:Query
                   Resource: !Join ["/", [!GetAtt ChargersTable.Arn, "index", "TownIndex"]]
+                # Only the explicit national view scans the full small cache.
+                - Effect: Allow
+                  Action: dynamodb:Scan
+                  Resource: !GetAtt ChargersTable.Arn
                 - Effect: Allow
                   Action:
                     - logs:CreateLogStream
                     - logs:PutLogEvents
                   Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/ev-chargers-local-getChargers:*
+
+    DetailRole:
+      Type: AWS::IAM::Role
+      Properties:
+        AssumeRolePolicyDocument:
+          Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service: lambda.amazonaws.com
+              Action: sts:AssumeRole
+        Policies:
+          - PolicyName: read-one-charger
+            PolicyDocument:
+              Version: "2012-10-17"
+              Statement:
+                # Details need one key lookup, never Query, Scan or writes.
+                - Effect: Allow
+                  Action: dynamodb:GetItem
+                  Resource: !GetAtt ChargersTable.Arn
+                - Effect: Allow
+                  Action:
+                    - logs:CreateLogStream
+                    - logs:PutLogEvents
+                  Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/ev-chargers-local-getCharger:*
 
     WebsiteBucket:
       Type: AWS::S3::Bucket

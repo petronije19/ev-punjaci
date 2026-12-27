@@ -8,6 +8,8 @@
     <title>EV punjači u Srbiji</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+      integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -28,7 +30,7 @@
         </div>
         <div class="search-actions">
           <button type="submit">Pretražite</button>
-          <!-- The approved All Serbia action will sit beside search here. -->
+          <button id="all-serbia" type="button">Cela Srbija</button>
         </div>
       </form>
     </header>
@@ -44,6 +46,14 @@
         <div id="map" role="region" aria-label="Mapa punjača u Srbiji" tabindex="0"></div>
       </section>
     </main>
+    <dialog id="charger-details" aria-labelledby="details-heading">
+      <header class="details-header">
+        <h2 id="details-heading">Detalji punjača</h2>
+        <form method="dialog"><button>Zatvorite detalje</button></form>
+      </header>
+      <p id="details-status" role="status" aria-live="polite"></p>
+      <div id="details-content"></div>
+    </dialog>
     <footer class="site-footer">
       <p>Podaci: <a href="https://openchargemap.org" target="_blank" rel="noopener noreferrer">Open Charge Map</a>
         · Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
@@ -53,6 +63,8 @@
     </footer>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+      integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
     <script type="module" src="app.js"></script>
   </body>
 </html>

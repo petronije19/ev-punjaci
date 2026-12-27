@@ -1,4 +1,8 @@
 """Read deployed settings and cache without exposing Lambda environment values."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import datetime
 import json
 import sys
