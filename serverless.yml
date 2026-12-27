@@ -52,7 +52,7 @@ functions:
     events:
       - schedule:
           name: ev-chargers-local-sync
-          # Default60, defense5; invoke once manually for the first population.
+          # Default: 60 minutes; defense: 5 minutes. Invoke once for initial data.
           rate: ${self:custom.syncSchedule}
 
   getChargers:
