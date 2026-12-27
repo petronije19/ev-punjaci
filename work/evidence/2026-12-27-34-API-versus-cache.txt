@@ -1,0 +1,17 @@
+UTC=2026-12-27T15:54:47.449772+00:00
+command=['bash', '-c', 'docker compose exec -T ministack python - < work/probes/check-api-runtime.py']
+api_id c2705555
+api_url http://c2705555.execute-api.localhost:4566/chargers
+cors_config {"AllowHeaders": ["Content-Type"], "AllowMethods": ["GET"], "AllowOrigins": ["http://ev-chargers-web-local.s3-website.localhost:4566"]}
+GET Beograd status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+GET Београд status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+GET Zemun status 200 count 29 id_hash a219e13a779f69497ea0052aae75420735aa4cc7aeddeb73acc093d92f4f015c
+independent complete table Scan 128 Beograd IDs 29
+Palilula 400 {'code': 'AMBIGUOUS_TOWN', 'message': 'Palilula postoji u Beogradu i Nišu. Upišite Beograd ili Niš.'}
+missing town 400 {'message': 'Unesite samo parametar town.'}
+unknown town 200 count 0
+disallowed origin: no Access-Control-Allow-Origin
+preflight 204 origin http://ev-chargers-web-local.s3-website.localhost:4566 methods GET
+CORS verified as HTTP headers; browser/UI verification belongs to stage5
+
+exit=0

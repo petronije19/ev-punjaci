@@ -1,27 +1,23 @@
-# Pregled faze 2 prema serverless checklist-u
+# Pregled faza3/4 prema serverless checklist-u
 
-Isti Codex je pregledao diff, što nije nezavisan Claude pregled. Faza2 je čisti sloj; infrastruktura/API/UI nisu u ovoj izmeni i ne dobijaju izmišljene prolaze.
+Ovo je samopregled istog autora, ne izmišljeni nezavisan pregled.
 
-| Stavka reference | Status / dokaz |
+| Stavka | Provereno / granica dokaza |
 |---|---|
-| Pristupi pre ključeva,Query/Scan opravdanje | da u architecture/plan; cloud izvršavanje još ne |
-| Paginacija,duplikati/retry i brisanje | ne implementirano u ovoj fazi; plan/tasks faza3/4 |
-| Decimal i nema praznog GSI ključa | da, test_charger_data iGREEN37; ne stvarna tabela |
-| Jedna normalizacija za upis/pretragu | da za čistefunkcije,towns.py; API tek dolazi |
-| Politika nestalih | definisana,ne implementirana;plan/README/primer22 |
-| Čista odgovornost i mala funkcija | da towns.py/charger_data.py;bez mreže/baze |
-| Client reuse,timeout,idempotentnost i vidljive handlergreške | nijeprimenljivočistomsloju;faza3 |
-| Validacijaobaveznihpodataka | da,ValueError/131unit;preskakanje/log u handleru tek3 |
-| API400/404/500/CORS | ne,faza4 |
-| IAMpreciznost | odobrenplan;ovdefaze2nemanovihcloudresursa |
-| Tajne | ignore/skripta;test/buildu neprosleđujemo.env;precommitcheck sledi |
-| HeaderzaOCM | planirano;ovdefunkcijenepozivajuOCM |
-| textContent/linkovi/javniS3 | ne,faza5 |
-| Nedostajuće0/false/None | da čistconverter,GREEN37;UIne |
-| Stanja,spori odgovori,telefon/tastatura,label | ne,faza5 |
-| Atribucija | source/licence udata/README;UIne |
-| Jednaktiestupci/15km/granicaprovenance | unitGREEN37 irealnisnapshot40 |
-| Verzije/testponovljivost | pinimage/dependencies,RED36/hash38/GREEN37 |
-| Jedanstart/noviklon/preuslovi | ne,faza7 |
+| Accesspatterns preključeva | architecture pristupnatabela, indeksTownIndex |
+| Scan/Query potpunestranice | unit i pravi3000,22/32; produkcionihelperi kompletni |
+| Decimal/nemaemptyGSI | unit131 i stvarni128DDB,15/25 |
+| Duplikati/skip/poznatID/obe20% | RED02/GREEN18, realDDB13; tačno20prolazi |
+| Upsertpredelete/partialfailure | fakefailuretests+13; nema atomicrollback, READMEoporavak |
+| Clientreuse/timeout/idempotency | dbmoduleclient, lazyimport;15/25 i unitponavljanje;Scan nijesnapshot |
+| Raspored/default |19dva5min/300.02s;25/35default60;1concurrencyAPIpostdeploy |
+| IAM |33tačneDDBakcije/resursi po roli; nije realAWSenforcementtest |
+| Input400/Palilula/unknown/500 | RED28/GREEN29/realHTTP34 |
+| CORS |34/35 GET/našorigin,tuđinemadozvolu,204preflight; nijebrowserproba |
+| OCMheader/secret |fetchtest15stimeout/header,35secretOK;33keyonlysync |
+| Novezavisnosti | nema; pinnedtestdependencies nepromenjeni |
+| UI/S3/popup/link/phone/attribution | tek5; ništaodovog nijeprikazanokaoprovereno |
+| CeoSrbija/detalji/start/freshclone | faze6/7, nisu urađene |
+| Student/independentreview | čekaPetrova40; Claudeznačitanitowns/converter, nehandleri |
 
-Ograničenja su vidljiva:29zvaničnihredovavanGeoNamesRS izvoza,koordinatnicentar nijeadministrativnagranica,nepotpunQuantitynijeNumberOfPoints,Palilulabezkoordinataunknown. Nema menjanja testova posle RED-a. Nova Petrova provera/nezavisni pregled i samostalni odgovori čekaju.
+Geografska ograničenja ostaju:29zvaničnihredovavanGeoNamesizvoza,15km nijeadministrativnagranica, Brestovac/Doljevac, tekstZlatibor/fallbackČajetina. NemaIDizuzetaka.

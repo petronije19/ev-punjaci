@@ -11,7 +11,7 @@ Rešenje: periodični sync jednim OCM zahtevom čuva podatke i bezbedno briše o
 - Runtime nema nove biblioteke: standardni Python, statički JSON i Decimal. Testovi su u Python3.11.18 kontejneru sa pinovanim image digest-om i pytest8.3.5/iniconfig2.0.0/packaging24.2/pluggy1.5.0. Buildcontext samo Dockerfile i testrequirements, bez.env. RED/GREEN i isti testhash sačuvani.
 - Priključci su potpun Quantity zbir iliN/A, NumberOfPoints broj mesta posebno. Converter čuva detalje/poreklo i odbija loše obavezne podatke ValueError-om; samo handler u fazi3 odlučuje preskakanje/logovanje.
 
-## Budući sync — ne menjati odobrenu bezbednost
+## Sync — realizovana odobrena bezbednost
 Jedan GET RS/maxresults10000,X-API-Key,User-Agent,timeout15s; rate60/5 preko SYNC_INTERVAL_MINUTES,početniinvoke. HTTP/JSON/top-levelgreška,prazno ili rawcount>=10000 loguju se i ne menjaju tabelu.
 R=broj sirovih redova,B=nevalidni redovi pre deduplikacije. Odbiti akoB*5>R; inače loguj/preskoči pojedinačno. S=svi poznati ID-jevi odgovora,V=deterministični validni izabrani redovi. Duplikati validan→najnoviji validanUTC DateLastStatusUpdate→lex-min kanonskiJSON,nezavisno od redosleda. PoznatID se kanonizuje pozitivnim int-om ili ASCII ciframa,ne bool.
 Kompletan paginirani Scan,ConsistentRead=true,daje O preupisa. P=(S−V)∩O čuva poznate stare loše redove,N=|V∪P|. BezV ili (|O|>0 iN*5<|O|*4) odbija sve. Zatim sviupisiV,brišiO−S tek kada sviupisi uspeju. Nema __sync_state__,GetItem/PutItem za sync ili automatskog rollback-a. Scan nije snapshot uz drugepisce; jedan sync i bezdrugihpisaca,proveriti rezervisanu konkurentnost naemulatoru.
@@ -34,3 +34,6 @@ Petar je prijavio Claude čitalački pregled towns.py i charger_data.py i dobru 
 Palilula API:400 sa objašnjenjem da naziv postoji u Beogradu i Nišu i zahtevom da se upiše grad; faza5 prikazuje tu poruku. dataProviderUrl se u fazi5 pretvara u link samo za http:// ili https://; ostali stringovi nisu linkovi.
 Ograničenje: tekst ima prednost. Punjač sa tekstom Zlatibor traži se pod Zlatiborom, dok obližnji bez teksta može biti pod Čajetinom. Nema izuzetaka po punjaču,15km ostaje.
 Novo pravilo Petar: učenje29.12 bez blokiranja rada; lokalni dnevnici ignorisani. Faza2 provere55/56 exit0, odobren PR1 i merge. Faze3/4 zasebne grane, testovi pre koda, autonomni commit/push posle testova/tajni; merge čeka Petra.
+
+## Završeno do faze4 (27.12)
+Provereno agentovim35 exit0:178unit,hash51/17/27OK; API QueryTownIndex sa svimstranicama,29istihIDzaBeograd/Београд/Zemun i podudaranje saScan128. Palilula400 jasnoporukomBeograd/Niš; unknown200/0; greške500 bezinternals. CORS:našS3origin/GET,tuđinemadozvolu,preflight204. Realhelper3000pagination32; role33 i keyonlysync. Raspored je60 posle dokazana dva5min/300.02s19. Petarjošnijepotvrdio ovefaze; mainima samofazu2, PR2/PRfaze4 čekaju njegovuproveru. Učenje29.12lokalno. UI/S3/CelaSrbija/Detalji/start/freshclone ostaju buduće faze.

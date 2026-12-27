@@ -81,3 +81,6 @@ Novo pravilo Petar: učenje29.12 bez blokiranja rada; lokalni dnevnici ignorisan
 - https://openchargemap.org/develop/api otvoren, ali vratio samo navigaciju; nije dokaz parametarske semantike. Merenje04b je neposredan dokaz razlikecompact. V3functions/http-api raw stranice i inicijalniServerlessschedule URL nisu bili dostupni, ne navoditi ih kao pročitane.
 
 Provereno21: compact POI118412B +referencedata532270B daje iste nazive kao expanded POI467354B. Za sve128 lokacija nazivi konektora/provajdera se poklapaju. Expanded je jednostavniji i u ovom istraživačkom poređenju manji od zbira dva odgovora; referentni cache mogao bi štedeti kasnije, ali traži drugu logiku i nije potreban.
+
+## Završeno do faze4 (27.12)
+Provereno agentovim35 exit0:178unit,hash51/17/27OK; API QueryTownIndex sa svimstranicama,29istihIDzaBeograd/Београд/Zemun i podudaranje saScan128. Palilula400 jasnoporukomBeograd/Niš; unknown200/0; greške500 bezinternals. CORS:našS3origin/GET,tuđinemadozvolu,preflight204. Realhelper3000pagination32; role33 i keyonlysync. Raspored je60 posle dokazana dva5min/300.02s19. Petarjošnijepotvrdio ovefaze; mainima samofazu2, PR2/PRfaze4 čekaju njegovuproveru. Učenje29.12lokalno. UI/S3/CelaSrbija/Detalji/start/freshclone ostaju buduće faze.

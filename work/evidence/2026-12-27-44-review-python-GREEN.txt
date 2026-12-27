@@ -1,0 +1,21 @@
+UTC=2026-12-27T16:10:36.765642+00:00
+command=['docker', 'compose', '--profile', 'test', 'run', '--rm', 'test']
+ Container hello-lambda-test-run-93fca0441648 Creating 
+ Container hello-lambda-test-run-93fca0441648 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.5, pluggy-1.5.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 188 items
+
+tests/test_charger_data.py ..................................            [ 18%]
+tests/test_get_chargers.py .........................                     [ 31%]
+tests/test_review_fixes.py ..........                                    [ 36%]
+tests/test_sync_chargers.py ......................                       [ 48%]
+tests/test_towns.py .................................................... [ 76%]
+.............................................                            [100%]
+
+============================= 188 passed in 0.31s ==============================
+
+exit=0

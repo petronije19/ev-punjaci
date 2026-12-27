@@ -4,15 +4,16 @@ import json
 import logging
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-from functions.charger_data import _identifier, to_item
+from functions.charger_data import parse_charger_id, to_item
 
 LOGGER = logging.getLogger(__name__)
 LOGGER.setLevel(logging.INFO)
-if not LOGGER.handlers:
+if not LOGGER.hasHandlers():
     LOGGER.addHandler(logging.StreamHandler(sys.stdout))
 OCM_URL = "https://api.openchargemap.io/v3/poi/"
 MAX_RESULTS = 10000
@@ -33,9 +34,19 @@ def fetch_chargers():
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             return json.load(response)
-    except (OSError, ValueError):
-        # Never log request headers or exception text from external services.
-        raise RuntimeError("OCM download failed") from None
+    except urllib.error.HTTPError as error:
+        LOGGER.error("ocm_download_failed cause=http status=%d", error.code)
+    except TimeoutError:
+        LOGGER.error("ocm_download_failed cause=timeout")
+    except urllib.error.URLError as error:
+        cause = "timeout" if isinstance(error.reason, TimeoutError) else "network"
+        LOGGER.error("ocm_download_failed cause=%s", cause)
+    except OSError:
+        LOGGER.error("ocm_download_failed cause=network")
+    except ValueError:
+        LOGGER.error("ocm_download_failed cause=invalid_json")
+    # External error messages and headers may contain credentials.
+    raise RuntimeError("OCM download failed") from None
 
 
 def _updated_at(row):
@@ -56,19 +67,17 @@ def _select_rows(rows):
     known_ids = set()
     selected = {}
     invalid = 0
-    seen = set()
     for row in rows:
         try:
             identifier = (
-                _identifier(row.get("ID")) if isinstance(row, dict) else None
+                parse_charger_id(row.get("ID")) if isinstance(row, dict) else None
             )
         except ValueError:
             identifier = None
         if identifier is not None:
-            known_ids.add(identifier)
-            if identifier in seen:
+            if identifier in known_ids:
                 LOGGER.warning("duplicate row id=%s", identifier)
-            seen.add(identifier)
+            known_ids.add(identifier)
         try:
             item = to_item(row)
         except ValueError as error:
