@@ -12,9 +12,11 @@ table = dynamo.describe_table(TableName='chargers-local')['Table']
 print('table', table['TableName'], table['KeySchema'])
 print('indexes', [(i['IndexName'], i['KeySchema'], i['Projection'])
                    for i in table['GlobalSecondaryIndexes']])
-for name, expected, resource in (
-    ('syncChargers', {'dynamodb:Scan', 'dynamodb:BatchWriteItem'}, table['TableArn']),
-    ('getChargers', {'dynamodb:Query'}, table['TableArn'] + '/index/TownIndex'),
+for name, expected in (
+    ('syncChargers', {'dynamodb:Scan': {table['TableArn']},
+                      'dynamodb:BatchWriteItem': {table['TableArn']}}),
+    ('getChargers', {'dynamodb:Query': {table['TableArn'] + '/index/TownIndex'},
+                     'dynamodb:Scan': {table['TableArn']}}),
 ):
     try:
         config = client.get_function_configuration(
@@ -22,8 +24,7 @@ for name, expected, resource in (
     except client.exceptions.ResourceNotFoundException:
         continue
     role = config['Role'].split('/')[-1]
-    actions = set()
-    resources = set()
+    grants = {}
     policies = iam.list_role_policies(RoleName=role)['PolicyNames']
     for policy in policies:
         doc = iam.get_role_policy(RoleName=role, PolicyName=policy)['PolicyDocument']
@@ -36,13 +37,12 @@ for name, expected, resource in (
             db = {a for a in values if a.startswith('dynamodb:')}
             if db:
                 assert statement['Effect'] == 'Allow'
-                actions.update(db)
                 targets = statement['Resource']
-                resources.update([targets] if isinstance(targets, str) else targets)
-    assert actions == expected, (name, actions)
-    assert resources == {resource}, (name, resources)
+                for action in db:
+                    grants.setdefault(action, set()).update([targets] if isinstance(targets, str) else targets)
+    assert grants == expected, (name, grants, expected)
     assert not iam.list_attached_role_policies(RoleName=role)['AttachedPolicies']
-    print(name, 'DynamoDB actions', sorted(actions), 'resources', sorted(resources))
+    print(name, 'DynamoDB grants', grants)
     print(name, 'hasOCMKey', 'OCM_API_KEY' in config['Environment']['Variables'])
     if name == 'getChargers':
         assert 'OCM_API_KEY' not in config['Environment']['Variables']

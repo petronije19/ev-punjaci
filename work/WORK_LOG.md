@@ -106,3 +106,7 @@ Nastavak: 114 exit0, 62 browser testa. openPopup sada čeka opacity1 i završeta
 119 RED: mobilni zoom prekriva naslov; CSS popup pane850 to popravlja. 120 puni browser+tajne. 114 prethodno188Python/46Node/62E2E; dodata dva viewport testa za sloj. Izvorni testovi podataka nisu oslabljeni; helper čeka završen raspored.
 
 120 exit1: pokušaj popup z-index850 nije pomogao jer Leaflet map-pane pravi roditeljski stacking context. Prethodna pretpostavka da je CSS sloj dovoljan nije potvrđena. Uklonjen taj pokušaj; rezervisan prostor za zoom pomoću autoPanPaddingTopLeft i odgovarajuće maksimalne širine/visine. Test119 ostao identičan. 121 ciljana provera/slike.
+
+UI commit/PR7 spojen main b1d61e5 bez prepisivanja istorije; feature/stage-six kreirana i pushovana, feature/all-serbia sledeća. Novi all=true je eksplicitno odobrena promena ugovora; stari invalid-all-true slučaj zamenjuje se all=false, mixed town+all ostaje400. Ostala očekivanja se ne menjaju.
+
+126 exit0: puni194Python/46Node/68browser, Scan/APIIDskupovi jednaki i uključuju nepoznate gradove, tačne IAM dozvole, rate60. Cela Srbija spremna za odobren autonomni merge samo u integracionu granu.

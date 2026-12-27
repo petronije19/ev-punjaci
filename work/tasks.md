@@ -26,3 +26,6 @@
 - [ ] Faza7: jedna trajna provera svega; set-local-concurrency.sh ostaje u start putanji (sada preko bin/npm deploy), privremene work/ provere se konsoliduju.
 
 Git: PR2 spojen u main; PR3 je zbog greške gh retarget-a spojen u staru granu, dodatni PR4 je preneo isti odobren kod u main bd5386f bez prepravljanja istorije. PR5 ostaje nespojen.
+
+### Cela Srbija
+Dugme „Cela Srbija“ šalje GET /chargers?all=true. Paginiran Scan uključuje i punjače bez town; za gradove ostaje Query TownIndex. Scan je ovde opravdan jer se traži ceo mali nacionalni keš, bez filtera; za veliku tabelu trebalo bi drugačije rešenje. Samo getChargers dobija dodatni Scan na tabeli, bez pristupa ključu ili upisu. Provere: test_all_chargers.py, all-serbia.spec.js i nezavisno poređenje API-ja sa svim Scan ID-jevima u check-api-runtime.py. Ciljani125 exit0; puni126 proveriti pre commita.
