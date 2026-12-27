@@ -65,3 +65,14 @@ services:
   node:
     <<: *node
     profiles: ["tools"]
+
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: tests/Dockerfile
+    image: ev-chargers-tests:local
+    volumes:
+      - ./functions:/app/functions:ro
+      - ./tests:/app/tests:ro
+      - ./pytest.ini:/app/pytest.ini:ro

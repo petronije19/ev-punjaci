@@ -38,3 +38,18 @@ Završno provereno: nova baseline/secret provera27 exit0; integritet28 potvrđuj
 
 ## Prva kapija B odobrena
 Pročitan student baseline30 sa exit=0. Dva tačna odgovora dostavio Petar uz Claude pomoć, tako i zabeleženo. Prihvatio ograničenje oporavka i odobrio naslov initial commita. Faza2 odobrena zasebno sa boljom listom i15km; istraživanje/testovi još nisu pokrenuti.
+
+
+## Faza2 — istraživanje, RED, implementacija, GREEN, kapijaB
+Početni commit50f9bfa napravljen uz student baseline30 i tačne odgovore deklarisano pripremljene uz Claude pomoć. Petar prihvatio ograničenje oporavka. Otvorena feature/town-normalization. Lično instalirao/prijavio gh; proverenpetronije19,kreiranprivatanrepo,pushsamomain50f9bfa, dokaz41. Novi rad nije commitovan/pushovan.
+Pre testova popravljena lista: GeoNames RS prema zvaničnom RZS,167tačaka/145kanonskih,175redovapovezano/29vanizvoza, bez tvrdnje potpune pokrivenosti; sve stare51tačke i naselja pregledani. Niš aliasi i Palilula po koordinatama;15km merenje68/70 i56/58, dvaunknown i dva neslaganja sačuvana,tekstprednost. Draft32/33 propusti razjašnjeni/ispravljeni pretestova uz sačuvaneizlaze.
+Napisano131test pre implementacije, dodati samo prazniinterfejsi radi smislenogRED bezimporta. Build35,pin39Python3.11.18/pytest8.3.5. RED36=123fail/8pass; kodnormalizacije/geografije/konverzije i statika; GREEN37=131pass,hash38OK. Probe40 sa produkcionimconverterom nad ranijim128svedenimlokacijama, bezOCM/mreže/baze:57text/69coordinates/2unknown.
+AGENTS dobio proverenu testkomandu, dokumenti i README su ažurirani. Spreman prompt za nezavisan pregled novog koda, ali još nije obavljen; raniji Claude chat pregled nije pregledovogkoda. Na kapijiB čeka Petrova nova provera,hash/diff/tajne i dva samostalnaodgovora posle objašnjenja. Faza2 commit nije odobren; ne prelaziti na fazu3.
+
+Završni formatcheck nad svime44 prijavio samo sačuvane sirove Docker/pytest razmake; evidence netaknuta, source/doc check44b prolazi. Testhash-evi ostaju isti; nema popravke testa radi prolaza.
+
+
+## Odobreno formatiranje i proverena geografska limitacija
+Pročitana cela poruka prvog commita48/48b, bez zabranjenih pomena/tooltrailera; main50f9bfa isti,istorija nije menjana. Dodato novo pravilo u AGENTS i iskrenaAIevidencija zadržana.
+Petar odobrio samo formatiranje. Backup8Pythonfajlova/AST/hash47; Black25.1.0 privremeno49,79kolona; prelom komentara bez promeneAST. Finalno50b svi8ASTidentični,testočekivanja/konstanteiste. Stari hash36/38sačuvani,novi51 plusprovera51OK; fullsuite52 i52b131pass. Formatdiff57dokazuje samoformatPythonfajlova. PočetniASTJSON50 imaozavršniliteralni\n; zadržankaoTXT,validanizveštaj50b. Nisu menjani testi da bi prošli.
+Brestovac zvaničniUAP/PuteviSrbije otvoreni, naselje70726/723738 podLeskovcem;53 računapotvrđuje Doljevac7,11 naspramLeskovac17,46. Tačnagranicapunjača nijeproverena;ograničenjezapisano uREADME/spec/plan/research/architecture. NemaIDizuzetka,promenegeoliste ili15km. Novefinalneprovernekomande55/56/51spremne; čekamPetra,nemacommita.

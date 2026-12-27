@@ -1,0 +1,1026 @@
+diff --git a/functions/charger_data.py b/functions/charger_data.py
+index bda3811..ff57b9f 100644
+--- a/functions/charger_data.py
++++ b/functions/charger_data.py
+@@ -1,4 +1,5 @@
+ """Pure conversion of one OCM location into a DynamoDB-compatible item."""
++
+ import math
+ import re
+ from decimal import Decimal
+@@ -7,77 +8,97 @@ from functions.towns import resolve_town, valid_coordinates
+ 
+ 
+ def _text(value):
+-    return value.strip() or None if isinstance(value,str) else None
++    return value.strip() or None if isinstance(value, str) else None
+ 
+ 
+ def _count(value):
+-    return value if isinstance(value,int) and not isinstance(value,bool) and value >= 0 else None
++    return (
++        value
++        if isinstance(value, int)
++        and not isinstance(value, bool)
++        and value >= 0
++        else None
++    )
+ 
+ 
+ def _decimal(value):
+-    if isinstance(value,bool) or not isinstance(value,(int,float,Decimal)):
++    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
+         return None
+     return Decimal(str(value)) if math.isfinite(value) and value >= 0 else None
+ 
+ 
+ def _identifier(value):
+-    if isinstance(value,str) and re.fullmatch(r'[0-9]+',value.strip()):
++    if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+         value = int(value.strip())
+-    if isinstance(value,bool) or not isinstance(value,int) or value <= 0:
+-        raise ValueError('Charger ID must be a positive integer')
++    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
++        raise ValueError("Charger ID must be a positive integer")
+     return str(value)
+ 
+ 
+ def _connection(connection):
+-    if not isinstance(connection,dict):
++    if not isinstance(connection, dict):
+         connection = {}
+-    kind = connection.get('ConnectionType')
++    kind = connection.get("ConnectionType")
+     return {
+-        'connectionTypeId':_count(connection.get('ConnectionTypeID')),
+-        'type':_text(kind.get('Title')) if isinstance(kind,dict) else None,
+-        'powerKw':_decimal(connection.get('PowerKW')),
+-        'quantity':_count(connection.get('Quantity')),
++        "connectionTypeId": _count(connection.get("ConnectionTypeID")),
++        "type": _text(kind.get("Title")) if isinstance(kind, dict) else None,
++        "powerKw": _decimal(connection.get("PowerKW")),
++        "quantity": _count(connection.get("Quantity")),
+     }
+ 
+ 
+ def to_item(charger):
+-    if not isinstance(charger,dict):
+-        raise ValueError('Charger must be an object')
+-    identifier = _identifier(charger.get('ID'))
+-    address = charger.get('AddressInfo')
+-    if not isinstance(address,dict) or not valid_coordinates(address.get('Latitude'),address.get('Longitude')):
+-        raise ValueError('Charger coordinates are missing or invalid')
+-    raw_town = address.get('Town')
+-    town = resolve_town(raw_town,address['Latitude'],address['Longitude'])
+-    raw_connections = charger.get('Connections')
+-    connections = [_connection(c) for c in raw_connections] if isinstance(raw_connections,list) else []
++    if not isinstance(charger, dict):
++        raise ValueError("Charger must be an object")
++    identifier = _identifier(charger.get("ID"))
++    address = charger.get("AddressInfo")
++    if not isinstance(address, dict) or not valid_coordinates(
++        address.get("Latitude"), address.get("Longitude")
++    ):
++        raise ValueError("Charger coordinates are missing or invalid")
++    raw_town = address.get("Town")
++    town = resolve_town(raw_town, address["Latitude"], address["Longitude"])
++    raw_connections = charger.get("Connections")
++    connections = (
++        [_connection(c) for c in raw_connections]
++        if isinstance(raw_connections, list)
++        else []
++    )
+     # A partial connector sum would look precise while silently losing sockets.
+-    complete = bool(connections) and all(c['quantity'] is not None for c in connections)
+-    provider = charger.get('DataProvider')
+-    provider = provider if isinstance(provider,dict) else {}
+-    verified = charger.get('IsRecentlyVerified')
++    complete = bool(connections) and all(
++        c["quantity"] is not None for c in connections
++    )
++    provider = charger.get("DataProvider")
++    provider = provider if isinstance(provider, dict) else {}
++    verified = charger.get("IsRecentlyVerified")
+     result = {
+-        'chargerId':identifier,
+-        'townRaw':raw_town if isinstance(raw_town,str) else None,
+-        'townLabel':town['townLabel'],
+-        'townSource':town['townSource'],
+-        'townDistanceKm':Decimal(str(town['townDistanceKm'])) if town['townDistanceKm'] is not None else None,
+-        'title':_text(address.get('Title')),
+-        'addressLine1':_text(address.get('AddressLine1')),
+-        'postcode':_text(address.get('Postcode')),
+-        'latitude':Decimal(str(address['Latitude'])),
+-        'longitude':Decimal(str(address['Longitude'])),
+-        'numberOfConnectors':sum(c['quantity'] for c in connections) if complete else None,
+-        'numberOfPoints':_count(charger.get('NumberOfPoints')),
+-        'isRecentlyVerified':verified if isinstance(verified,bool) else None,
+-        'connections':connections,
+-        'usageCost':_text(charger.get('UsageCost')),
+-        'dataProviderId':_count(charger.get('DataProviderID')),
+-        'dataProviderName':_text(provider.get('Title')),
+-        'dataProviderLicense':_text(provider.get('License')),
+-        'dataProviderUrl':_text(provider.get('WebsiteURL')),
++        "chargerId": identifier,
++        "townRaw": raw_town if isinstance(raw_town, str) else None,
++        "townLabel": town["townLabel"],
++        "townSource": town["townSource"],
++        "townDistanceKm": (
++            Decimal(str(town["townDistanceKm"]))
++            if town["townDistanceKm"] is not None
++            else None
++        ),
++        "title": _text(address.get("Title")),
++        "addressLine1": _text(address.get("AddressLine1")),
++        "postcode": _text(address.get("Postcode")),
++        "latitude": Decimal(str(address["Latitude"])),
++        "longitude": Decimal(str(address["Longitude"])),
++        "numberOfConnectors": (
++            sum(c["quantity"] for c in connections) if complete else None
++        ),
++        "numberOfPoints": _count(charger.get("NumberOfPoints")),
++        "isRecentlyVerified": verified if isinstance(verified, bool) else None,
++        "connections": connections,
++        "usageCost": _text(charger.get("UsageCost")),
++        "dataProviderId": _count(charger.get("DataProviderID")),
++        "dataProviderName": _text(provider.get("Title")),
++        "dataProviderLicense": _text(provider.get("License")),
++        "dataProviderUrl": _text(provider.get("WebsiteURL")),
+     }
+     # DynamoDB rejects an empty string as a secondary-index key.
+-    if town['town']:
+-        result['town'] = town['town']
++    if town["town"]:
++        result["town"] = town["town"]
+     return result
+diff --git a/functions/db.py b/functions/db.py
+index ce703aa..a8e2224 100644
+--- a/functions/db.py
++++ b/functions/db.py
+@@ -2,6 +2,7 @@ import os
+ 
+ import boto3
+ 
+-# One table object for every Lambda. Created once per Lambda instance, then reused by every call.
++# One table object for every Lambda. Created once per Lambda instance, then
++# reused by every call.
+ # TABLE_NAME comes from provider.environment in serverless.yml.
+ table = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
+diff --git a/functions/get_chargers.py b/functions/get_chargers.py
+index bccce70..4026957 100644
+--- a/functions/get_chargers.py
++++ b/functions/get_chargers.py
+@@ -6,8 +6,11 @@ from functions.towns import normalize_town
+ 
+ 
+ def handler(event, context):
+-    # TODO: read ?town=... from event["queryStringParameters"] (it is None when there are no parameters)
++    # TODO: read ?town=... from event["queryStringParameters"] (it is None when
++    # there are no parameters)
+     #       and normalize it exactly the way sync_chargers did when writing.
+-    # TODO: Query the table's GSI for that town. Not a Scan: it would read the whole table.
+-    # TODO: return json_response(200, {...}) with the chargers and how many there are
++    # TODO: Query the table's GSI for that town. Not a Scan: it would read the
++    # whole table.
++    # TODO: return json_response(200, {...}) with the chargers and how many
++    # there are
+     raise NotImplementedError
+diff --git a/functions/sync_chargers.py b/functions/sync_chargers.py
+index 9780191..ef1639c 100644
+--- a/functions/sync_chargers.py
++++ b/functions/sync_chargers.py
+@@ -12,8 +12,10 @@ OCM_URL = "https://api.openchargemap.io/v3/poi"
+ 
+ def fetch_chargers():
+     """Downloads every charger in Serbia from Open Charge Map, as a list of dicts."""
+-    # TODO: the same URL you called with curl: key, countrycode, maxresults, compact, verbose.
+-    #       The key comes from os.environ["OCM_API_KEY"], never write it into the code.
++    # TODO: the same URL you called with curl: key, countrycode, maxresults,
++    # compact, verbose.
++    #       The key comes from os.environ["OCM_API_KEY"], never write it into
++    # the code.
+     # TODO: download it with urllib.request and return json.load(response)
+     raise NotImplementedError
+ 
+@@ -21,15 +23,20 @@ def fetch_chargers():
+ def to_item(charger):
+     """One OCM charger (see docs/ocm-primer.json) -> one item for our DynamoDB table."""
+     # TODO: keep only what the page needs ("Prikaz na mapi" in projekat.pdf):
+-    #       chargerId (the primary key, a string), town (town_from_address, for searching), townRaw (as OCM wrote it),
+-    #       title, addressLine1, postcode, latitude, longitude, numberOfPoints, isRecentlyVerified
+-    # Hint: boto3 refuses Python floats; DynamoDB numbers must be Decimal(str(value)).
++    #       chargerId (the primary key, a string), town (town_from_address, for
++    # searching), townRaw (as OCM wrote it),
++    #       title, addressLine1, postcode, latitude, longitude, numberOfPoints,
++    # isRecentlyVerified
++    # Hint: boto3 refuses Python floats; DynamoDB numbers must be
++    # Decimal(str(value)).
+     # Hint: DynamoDB refuses an empty string as an index key.
+     raise NotImplementedError
+ 
+ 
+ def handler(event, context):
+-    # TODO: fetch the chargers, turn each one into an item and write them all into the table.
++    # TODO: fetch the chargers, turn each one into an item and write them all
++    # into the table.
+     #       table.batch_writer() writes many items at once.
+-    # TODO: return something short to look at in the logs, for example how many chargers were written
++    # TODO: return something short to look at in the logs, for example how many
++    # chargers were written
+     raise NotImplementedError
+diff --git a/functions/towns.py b/functions/towns.py
+index f4fbf5a..90bb10e 100644
+--- a/functions/towns.py
++++ b/functions/towns.py
+@@ -1,4 +1,5 @@
+ """Shared town normalization and local coordinate fallback; no network calls."""
++
+ import json
+ import math
+ import re
+@@ -7,86 +8,152 @@ from decimal import Decimal
+ from pathlib import Path
+ 
+ CYRILLIC_TO_LATIN = {
+-    'а':'a','б':'b','в':'v','г':'g','д':'d','ђ':'dj','е':'e','ж':'z',
+-    'з':'z','и':'i','ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n',
+-    'њ':'nj','о':'o','п':'p','р':'r','с':'s','т':'t','ћ':'c','у':'u',
+-    'ф':'f','х':'h','ц':'c','ч':'c','џ':'dz','ш':'s','đ':'dj',
++    "а": "a",
++    "б": "b",
++    "в": "v",
++    "г": "g",
++    "д": "d",
++    "ђ": "dj",
++    "е": "e",
++    "ж": "z",
++    "з": "z",
++    "и": "i",
++    "ј": "j",
++    "к": "k",
++    "л": "l",
++    "љ": "lj",
++    "м": "m",
++    "н": "n",
++    "њ": "nj",
++    "о": "o",
++    "п": "p",
++    "р": "r",
++    "с": "s",
++    "т": "t",
++    "ћ": "c",
++    "у": "u",
++    "ф": "f",
++    "х": "h",
++    "ц": "c",
++    "ч": "c",
++    "џ": "dz",
++    "ш": "s",
++    "đ": "dj",
+ }
+-NOISE_WORDS = ('urban municipality','municipality','gradska opstina')
++NOISE_WORDS = ("urban municipality", "municipality", "gradska opstina")
+ EARTH_RADIUS_KM = 6371.0088
+ MAX_TOWN_DISTANCE_KM = 15
+-_REFERENCE = json.loads(Path(__file__).with_name('town_reference.json').read_text(encoding='utf-8'))
+-_CENTRES = tuple(_REFERENCE['cities'])
+-_ALIASES = _REFERENCE['aliases']
+-_LABELS = {centre['key']: centre['name'] for centre in _CENTRES}
+-_MISSING_TEXT = {'n/a','na','unknown','nepoznato','none','null','-','?'}
++_REFERENCE = json.loads(
++    Path(__file__).with_name("town_reference.json").read_text(encoding="utf-8")
++)
++_CENTRES = tuple(_REFERENCE["cities"])
++_ALIASES = _REFERENCE["aliases"]
++_LABELS = {centre["key"]: centre["name"] for centre in _CENTRES}
++_MISSING_TEXT = {"n/a", "na", "unknown", "nepoznato", "none", "null", "-", "?"}
+ 
+ 
+ def normalize_town(text):
+-    if not isinstance(text,str) or not 0 < len(text.strip()) <= 100:
+-        return ''
+-    text = ''.join(CYRILLIC_TO_LATIN.get(c,c) for c in text.strip().casefold())
+-    text = ''.join(c for c in unicodedata.normalize('NFKD',text) if not unicodedata.combining(c))
++    if not isinstance(text, str) or not 0 < len(text.strip()) <= 100:
++        return ""
++    text = "".join(
++        CYRILLIC_TO_LATIN.get(c, c) for c in text.strip().casefold()
++    )
++    text = "".join(
++        c
++        for c in unicodedata.normalize("NFKD", text)
++        if not unicodedata.combining(c)
++    )
+     for phrase in NOISE_WORDS:
+-        text = re.sub(r'\b'+re.escape(phrase)+r'\b',' ',text)
+-    key = ' '.join(text.split())
++        text = re.sub(r"\b" + re.escape(phrase) + r"\b", " ", text)
++    key = " ".join(text.split())
+     if key in _MISSING_TEXT or not any(c.isalpha() for c in key):
+-        return ''
++        return ""
+     # Bare Palilula is deliberately absent from the aliases: two cities use it.
+-    return _ALIASES.get(key,key)
++    return _ALIASES.get(key, key)
+ 
+ 
+ def reference_centres():
+     return _CENTRES
+ 
+ 
+-def valid_coordinates(latitude,longitude):
+-    for value in (latitude,longitude):
+-        if isinstance(value,bool) or not isinstance(value,(int,float,Decimal)):
++def valid_coordinates(latitude, longitude):
++    for value in (latitude, longitude):
++        if isinstance(value, bool) or not isinstance(
++            value, (int, float, Decimal)
++        ):
+             return False
+         if not math.isfinite(value):
+             return False
+     return -90 <= latitude <= 90 and -180 <= longitude <= 180
+ 
+ 
+-def _distance_km(latitude,longitude,centre):
++def _distance_km(latitude, longitude, centre):
+     first = math.radians(float(latitude))
+-    second = math.radians(centre['latitude'])
+-    delta_lat = second-first
+-    delta_lon = math.radians(centre['longitude']-float(longitude))
+-    a = math.sin(delta_lat/2)**2 + math.cos(first)*math.cos(second)*math.sin(delta_lon/2)**2
+-    return EARTH_RADIUS_KM*2*math.asin(math.sqrt(min(1,max(0,a))))
++    second = math.radians(centre["latitude"])
++    delta_lat = second - first
++    delta_lon = math.radians(centre["longitude"] - float(longitude))
++    a = (
++        math.sin(delta_lat / 2) ** 2
++        + math.cos(first) * math.cos(second) * math.sin(delta_lon / 2) ** 2
++    )
++    return EARTH_RADIUS_KM * 2 * math.asin(math.sqrt(min(1, max(0, a))))
+ 
+ 
+-def nearest_town(latitude,longitude,*,centres=None,max_distance_km=MAX_TOWN_DISTANCE_KM):
+-    if not valid_coordinates(latitude,longitude):
++def nearest_town(
++    latitude, longitude, *, centres=None, max_distance_km=MAX_TOWN_DISTANCE_KM
++):
++    if not valid_coordinates(latitude, longitude):
+         return None
+     candidates = _CENTRES if centres is None else centres
+     if not candidates:
+         return None
+-    distance,centre = min(
+-        ((_distance_km(latitude,longitude,c),c) for c in candidates),
+-        key=lambda pair:(pair[0],pair[1]['geonameId']),
++    distance, centre = min(
++        ((_distance_km(latitude, longitude, c), c) for c in candidates),
++        key=lambda pair: (pair[0], pair[1]["geonameId"]),
+     )
+     if distance > max_distance_km:
+         return None
+-    return {'town':centre['key'],'townLabel':centre['name'],'townDistanceKm':distance}
++    return {
++        "town": centre["key"],
++        "townLabel": centre["name"],
++        "townDistanceKm": distance,
++    }
+ 
+ 
+-def resolve_town(text,latitude=None,longitude=None):
++def resolve_town(text, latitude=None, longitude=None):
+     key = normalize_town(text)
+-    if key and key != 'palilula':
+-        return {'town':key,'townLabel':_LABELS.get(key,' '.join(text.split())),
+-                'townSource':'text','townDistanceKm':None}
++    if key and key != "palilula":
++        return {
++            "town": key,
++            "townLabel": _LABELS.get(key, " ".join(text.split())),
++            "townSource": "text",
++            "townDistanceKm": None,
++        }
+     # Ambiguous text is resolved only between its two possible parent cities.
+-    candidates = tuple(c for c in _CENTRES if c['key'] in {'beograd','nis'}) if key=='palilula' else None
+-    result = nearest_town(latitude,longitude,centres=candidates)
++    candidates = (
++        tuple(c for c in _CENTRES if c["key"] in {"beograd", "nis"})
++        if key == "palilula"
++        else None
++    )
++    result = nearest_town(latitude, longitude, centres=candidates)
+     if result is not None:
+-        return {**result,'townSource':'coordinates'}
+-    return {'town':None,'townLabel':None,'townSource':'unknown','townDistanceKm':None}
++        return {**result, "townSource": "coordinates"}
++    return {
++        "town": None,
++        "townLabel": None,
++        "townSource": "unknown",
++        "townDistanceKm": None,
++    }
+ 
+ 
+ def town_from_address(address):
+-    if not isinstance(address,dict):
+-        return ''
+-    return resolve_town(address.get('Town'),address.get('Latitude'),address.get('Longitude'))['town'] or ''
++    if not isinstance(address, dict):
++        return ""
++    return (
++        resolve_town(
++            address.get("Town"),
++            address.get("Latitude"),
++            address.get("Longitude"),
++        )["town"]
++        or ""
++    )
+diff --git a/tests/test_charger_data.py b/tests/test_charger_data.py
+index 1a94485..6165868 100644
+--- a/tests/test_charger_data.py
++++ b/tests/test_charger_data.py
+@@ -8,102 +8,179 @@ from functions.charger_data import to_item
+ 
+ @pytest.fixture
+ def charger():
+-    return {'ID':123,'AddressInfo':{'Title':'Station','Town':' Novi Sad ','AddressLine1':'Street 1','Postcode':'21000','Latitude':45.25,'Longitude':19.84},'Connections':[{'ConnectionTypeID':33,'Quantity':2,'PowerKW':50.5}],'NumberOfPoints':1,'IsRecentlyVerified':False,'UsageCost':'Free'}
+-
+-
+-def test_converter_preserves_raw_town_and_distinguishes_connectors_from_places(charger):
+-    before=copy.deepcopy(charger)
+-    result=to_item(charger)
+-    assert charger==before
+-    assert result['chargerId']=='123'
+-    assert result['townRaw']==' Novi Sad '
+-    assert result['town']=='novi sad'
+-    assert result['townSource']=='text'
+-    assert result['numberOfConnectors']==2
+-    assert result['numberOfPoints']==1
+-    assert result['isRecentlyVerified'] is False
+-    assert result['latitude']==Decimal('45.25')
+-    assert result['longitude']==Decimal('19.84')
+-    assert isinstance(result['latitude'],Decimal)
+-
+-
+-@pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+-def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+-    charger['Connections']=[{'Quantity':q} for q in quantities]
+-    assert to_item(charger)['numberOfConnectors']==expected
++    return {
++        "ID": 123,
++        "AddressInfo": {
++            "Title": "Station",
++            "Town": " Novi Sad ",
++            "AddressLine1": "Street 1",
++            "Postcode": "21000",
++            "Latitude": 45.25,
++            "Longitude": 19.84,
++        },
++        "Connections": [
++            {"ConnectionTypeID": 33, "Quantity": 2, "PowerKW": 50.5}
++        ],
++        "NumberOfPoints": 1,
++        "IsRecentlyVerified": False,
++        "UsageCost": "Free",
++    }
++
++
++def test_converter_preserves_raw_town_and_distinguishes_connectors_from_places(
++    charger,
++):
++    before = copy.deepcopy(charger)
++    result = to_item(charger)
++    assert charger == before
++    assert result["chargerId"] == "123"
++    assert result["townRaw"] == " Novi Sad "
++    assert result["town"] == "novi sad"
++    assert result["townSource"] == "text"
++    assert result["numberOfConnectors"] == 2
++    assert result["numberOfPoints"] == 1
++    assert result["isRecentlyVerified"] is False
++    assert result["latitude"] == Decimal("45.25")
++    assert result["longitude"] == Decimal("19.84")
++    assert isinstance(result["latitude"], Decimal)
++
++
++@pytest.mark.parametrize(
++    "quantities,expected",
++    [
++        ([2, 4], 6),
++        ([0], 0),
++        ([2, None], None),
++        ([False], None),
++        ([1.5], None),
++        ([-1], None),
++        ([], None),
++    ],
++)
++def test_connector_count_requires_complete_valid_quantities(
++    charger, quantities, expected
++):
++    charger["Connections"] = [{"Quantity": q} for q in quantities]
++    assert to_item(charger)["numberOfConnectors"] == expected
+ 
+ 
+ def test_missing_optionals_are_explicit_nulls_not_fake_values(charger):
+-    for field in ['Connections','NumberOfPoints','IsRecentlyVerified','UsageCost']:charger.pop(field,None)
+-    for field in ['Title','AddressLine1','Postcode']:charger['AddressInfo'].pop(field,None)
+-    result=to_item(charger)
+-    for field in ['numberOfConnectors','numberOfPoints','isRecentlyVerified','usageCost','title','addressLine1','postcode']:
++    for field in [
++        "Connections",
++        "NumberOfPoints",
++        "IsRecentlyVerified",
++        "UsageCost",
++    ]:
++        charger.pop(field, None)
++    for field in ["Title", "AddressLine1", "Postcode"]:
++        charger["AddressInfo"].pop(field, None)
++    result = to_item(charger)
++    for field in [
++        "numberOfConnectors",
++        "numberOfPoints",
++        "isRecentlyVerified",
++        "usageCost",
++        "title",
++        "addressLine1",
++        "postcode",
++    ]:
+         assert result[field] is None
+ 
+ 
+ def test_coordinate_town_and_distance_are_serializable_without_float(charger):
+-    charger['AddressInfo'].update(Town=None,Latitude=43.86083,Longitude=21.40778)
+-    result=to_item(charger)
+-    assert result['town']=='paracin'
+-    assert result['townRaw'] is None
+-    assert result['townSource']=='coordinates'
+-    assert isinstance(result['townDistanceKm'],Decimal)
+-    assert result['connections'][0]['powerKw']==Decimal('50.5')
++    charger["AddressInfo"].update(
++        Town=None, Latitude=43.86083, Longitude=21.40778
++    )
++    result = to_item(charger)
++    assert result["town"] == "paracin"
++    assert result["townRaw"] is None
++    assert result["townSource"] == "coordinates"
++    assert isinstance(result["townDistanceKm"], Decimal)
++    assert result["connections"][0]["powerKw"] == Decimal("50.5")
++
+     def inspect(value):
+-        assert not isinstance(value,float)
+-        if isinstance(value,dict):
+-            for item in value.values():inspect(item)
+-        elif isinstance(value,list):
+-            for item in value:inspect(item)
++        assert not isinstance(value, float)
++        if isinstance(value, dict):
++            for item in value.values():
++                inspect(item)
++        elif isinstance(value, list):
++            for item in value:
++                inspect(item)
++
+     inspect(result)
+ 
+ 
+ def test_unknown_town_does_not_create_empty_index_attribute(charger):
+-    charger['AddressInfo'].update(Town=None,Latitude=0,Longitude=0,Postcode='11000')
+-    result=to_item(charger)
+-    assert 'town' not in result
+-    assert result['townSource']=='unknown'
+-    assert result['townLabel'] is None
++    charger["AddressInfo"].update(
++        Town=None, Latitude=0, Longitude=0, Postcode="11000"
++    )
++    result = to_item(charger)
++    assert "town" not in result
++    assert result["townSource"] == "unknown"
++    assert result["townLabel"] is None
+ 
+ 
+-@pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+-def test_invalid_id_is_reported_as_value_error(charger,identifier):
+-    charger['ID']=identifier
+-    with pytest.raises(ValueError):to_item(charger)
++@pytest.mark.parametrize(
++    "identifier", [None, True, False, 0, -1, 1.5, "abc", {}, []]
++)
++def test_invalid_id_is_reported_as_value_error(charger, identifier):
++    charger["ID"] = identifier
++    with pytest.raises(ValueError):
++        to_item(charger)
+ 
+ 
+ def test_numeric_string_id_is_canonicalized(charger):
+-    charger['ID']=' 000123 '
+-    assert to_item(charger)['chargerId']=='123'
+-
+-
+-@pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+-def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+-    charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+-    with pytest.raises(ValueError):to_item(charger)
+-
+-
+-@pytest.mark.parametrize('address', [None,[],1,'address'])
+-def test_malformed_address_is_rejected(charger,address):
+-    charger['AddressInfo']=address
+-    with pytest.raises(ValueError):to_item(charger)
++    charger["ID"] = " 000123 "
++    assert to_item(charger)["chargerId"] == "123"
++
++
++@pytest.mark.parametrize(
++    "latitude,longitude",
++    [
++        (None, 20),
++        (True, 20),
++        ("44.8", 20),
++        (91, 20),
++        (44, 181),
++        (float("nan"), 20),
++        (44, float("inf")),
++    ],
++)
++def test_bad_coordinates_are_rejected_without_fabricating_a_location(
++    charger, latitude, longitude
++):
++    charger["AddressInfo"].update(Latitude=latitude, Longitude=longitude)
++    with pytest.raises(ValueError):
++        to_item(charger)
++
++
++@pytest.mark.parametrize("address", [None, [], 1, "address"])
++def test_malformed_address_is_rejected(charger, address):
++    charger["AddressInfo"] = address
++    with pytest.raises(ValueError):
++        to_item(charger)
+ 
+ 
+ def test_false_and_zero_are_not_missing(charger):
+-    charger['NumberOfPoints']=0;charger['Connections']=[{'Quantity':0}]
+-    result=to_item(charger)
+-    assert result['numberOfPoints']==0
+-    assert result['numberOfConnectors']==0
+-    assert result['isRecentlyVerified'] is False
++    charger["NumberOfPoints"] = 0
++    charger["Connections"] = [{"Quantity": 0}]
++    result = to_item(charger)
++    assert result["numberOfPoints"] == 0
++    assert result["numberOfConnectors"] == 0
++    assert result["isRecentlyVerified"] is False
+ 
+ 
+ def test_details_are_kept_instead_of_requiring_an_ocm_call(charger):
+-    charger['Connections'][0]['ConnectionType']={'Title':'CCS'}
+-    charger['DataProviderID']=1
+-    charger['DataProvider']={'Title':'Provider','License':'CC BY 4.0','WebsiteURL':'https://example.org'}
+-    result=to_item(charger)
+-    assert result['usageCost']=='Free'
+-    assert result['connections'][0]['type']=='CCS'
+-    assert result['dataProviderName']=='Provider'
+-    assert result['dataProviderLicense']=='CC BY 4.0'
+-    assert result['dataProviderId']==1
++    charger["Connections"][0]["ConnectionType"] = {"Title": "CCS"}
++    charger["DataProviderID"] = 1
++    charger["DataProvider"] = {
++        "Title": "Provider",
++        "License": "CC BY 4.0",
++        "WebsiteURL": "https://example.org",
++    }
++    result = to_item(charger)
++    assert result["usageCost"] == "Free"
++    assert result["connections"][0]["type"] == "CCS"
++    assert result["dataProviderName"] == "Provider"
++    assert result["dataProviderLicense"] == "CC BY 4.0"
++    assert result["dataProviderId"] == 1
+diff --git a/tests/test_towns.py b/tests/test_towns.py
+index 0380452..5c80259 100644
+--- a/tests/test_towns.py
++++ b/tests/test_towns.py
+@@ -6,118 +6,250 @@ import pytest
+ from functions import towns
+ 
+ 
+-@pytest.mark.parametrize('text,expected', [
+-    ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+-    ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+-    ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+-    ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+-    ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+-    ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+-    ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+-    ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+-    ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+-    ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+-    (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+-    ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+-])
++@pytest.mark.parametrize(
++    "text,expected",
++    [
++        ("  BEOGRAD ", "beograd"),
++        ("Београд", "beograd"),
++        ("Belgrade", "beograd"),
++        ("  Novi   Sad ", "novi sad"),
++        ("Нови Сад", "novi sad"),
++        ("Niš", "nis"),
++        ("Nis", "nis"),
++        ("НИШ", "nis"),
++        ("Čačak", "cacak"),
++        ("Чачак", "cacak"),
++        ("C\u030cac\u030cak", "cacak"),
++        ("Inđija", "indjija"),
++        ("Indjija", "indjija"),
++        ("Indija", "indjija"),
++        ("Инђија", "indjija"),
++        ("Novi Sad Municipality", "novi sad"),
++        ("Градска општина Гроцка", "beograd"),
++        ("Sremčica", "beograd"),
++        ("Futog", "novi sad"),
++        ("Petrovaradin", "novi sad"),
++        ("Nova Pazova", "stara pazova"),
++        ("Врањска Бања", "vranje"),
++        ("Sevojno", "uzice"),
++        ("Kostolac", "pozarevac"),
++        ("Шашинци", "sremska mitrovica"),
++        ("Some Small Village", "some small village"),
++        ("Stari grad", "beograd"),
++        (None, ""),
++        ("", ""),
++        ("   ", ""),
++        (123, ""),
++        (False, ""),
++        ("N/A", ""),
++        ("Unknown", ""),
++        ("-", ""),
++        ("?", ""),
++        ("x" * 101, ""),
++    ],
++)
+ def test_normalize_town_handles_realistic_input(text, expected):
+     assert towns.normalize_town(text) == expected
+ 
+ 
+-@pytest.mark.parametrize('name', [
+-    'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+-    'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+-    'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+-    'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+-    'Palilula (Beograd)',
+-])
++@pytest.mark.parametrize(
++    "name",
++    [
++        "Barajevo",
++        "Voždovac",
++        "Vračar",
++        "Grocka",
++        "Zvezdara",
++        "Zemun",
++        "Lazarevac",
++        "Mladenovac",
++        "Novi Beograd",
++        "Obrenovac",
++        "Rakovica",
++        "Savski venac",
++        "Sopot",
++        "Stari grad",
++        "Surčin",
++        "Čukarica",
++        "Барајево",
++        "Вождовац",
++        "Врачар",
++        "Гроцка",
++        "Звездара",
++        "Земун",
++        "Лазаревац",
++        "Младеновац",
++        "Нови Београд",
++        "Обреновац",
++        "Раковица",
++        "Савски венац",
++        "Сопот",
++        "Стари град",
++        "Сурчин",
++        "Чукарица",
++        "Palilula (Beograd)",
++    ],
++)
+ def test_belgrade_municipalities_share_one_key(name):
+-    assert towns.normalize_town(name) == 'beograd'
+-
+-
+-@pytest.mark.parametrize('name', ['Градска општина Црвени Крст','Medijana','Pantelej','Niška Banja','Палилула (Ниш)'])
++    assert towns.normalize_town(name) == "beograd"
++
++
++@pytest.mark.parametrize(
++    "name",
++    [
++        "Градска општина Црвени Крст",
++        "Medijana",
++        "Pantelej",
++        "Niška Banja",
++        "Палилула (Ниш)",
++    ],
++)
+ def test_nis_municipalities_share_one_key(name):
+-    assert towns.normalize_town(name) == 'nis'
++    assert towns.normalize_town(name) == "nis"
+ 
+ 
+-@pytest.mark.parametrize('name,latitude,longitude', [
+-    ('paracin',43.86083,21.40778), ('sid',45.12889,19.22639), ('vrnjacka banja',43.62725,20.89634),
+-])
+-def test_small_municipal_seats_are_not_replaced_by_larger_neighbours(name, latitude, longitude):
+-    assert towns.nearest_town(latitude, longitude)['town'] == name
++@pytest.mark.parametrize(
++    "name,latitude,longitude",
++    [
++        ("paracin", 43.86083, 21.40778),
++        ("sid", 45.12889, 19.22639),
++        ("vrnjacka banja", 43.62725, 20.89634),
++    ],
++)
++def test_small_municipal_seats_are_not_replaced_by_larger_neighbours(
++    name, latitude, longitude
++):
++    assert towns.nearest_town(latitude, longitude)["town"] == name
+ 
+ 
+ def centre(geoid, key, lat=0, lon=0):
+-    return {'geonameId':geoid, 'key':key, 'name':key.title(), 'latitude':lat, 'longitude':lon}
++    return {
++        "geonameId": geoid,
++        "key": key,
++        "name": key.title(),
++        "latitude": lat,
++        "longitude": lon,
++    }
+ 
+ 
+ def test_distance_cutoff_uses_full_precision_and_includes_boundary():
+-    centres=[centre(1,'origin')]
+-    latitude=math.degrees(15/6371.0088)
+-    assert towns.nearest_town(latitude,0,centres=centres)['town']=='origin'
+-    assert towns.nearest_town(math.degrees(15.0001/6371.0088),0,centres=centres) is None
++    centres = [centre(1, "origin")]
++    latitude = math.degrees(15 / 6371.0088)
++    assert towns.nearest_town(latitude, 0, centres=centres)["town"] == "origin"
++    assert (
++        towns.nearest_town(
++            math.degrees(15.0001 / 6371.0088), 0, centres=centres
++        )
++        is None
++    )
+ 
+ 
+ def test_equal_distance_tie_does_not_depend_on_reference_order():
+-    a,b=centre(9,'alpha'),centre(3,'beta')
+-    assert towns.nearest_town(0,0,centres=[a,b])['town']=='beta'
+-    assert towns.nearest_town(0,0,centres=[b,a])['town']=='beta'
++    a, b = centre(9, "alpha"), centre(3, "beta")
++    assert towns.nearest_town(0, 0, centres=[a, b])["town"] == "beta"
++    assert towns.nearest_town(0, 0, centres=[b, a])["town"] == "beta"
+ 
+ 
+ def test_distance_handles_longitude_wrap_and_decimal_input():
+-    result=towns.nearest_town(Decimal('0'),Decimal('-179.99'),centres=[centre(1,'island',0,179.99)])
+-    assert result['town']=='island'
+-    assert result['townDistanceKm']==pytest.approx(2.224,abs=0.01)
+-
+-
+-@pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+-def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+-    assert towns.nearest_town(lat,lon) is None
++    result = towns.nearest_town(
++        Decimal("0"),
++        Decimal("-179.99"),
++        centres=[centre(1, "island", 0, 179.99)],
++    )
++    assert result["town"] == "island"
++    assert result["townDistanceKm"] == pytest.approx(2.224, abs=0.01)
++
++
++@pytest.mark.parametrize(
++    "lat,lon",
++    [
++        (None, 20),
++        (True, 20),
++        ("44.8", 20),
++        (float("nan"), 20),
++        (44, float("inf")),
++        (91, 0),
++        (0, -181),
++    ],
++)
++def test_bad_coordinates_cannot_choose_a_town(lat, lon):
++    assert towns.nearest_town(lat, lon) is None
+ 
+ 
+ def test_empty_reference_produces_no_guess():
+-    assert towns.nearest_town(44,20,centres=[]) is None
++    assert towns.nearest_town(44, 20, centres=[]) is None
+ 
+ 
+ def test_usable_text_has_priority_even_if_another_centre_is_closer():
+-    result=towns.resolve_town('  Novi Sad ',45.04816,20.08165)
+-    assert result=={'town':'novi sad','townLabel':'Novi Sad','townSource':'text','townDistanceKm':None}
++    result = towns.resolve_town("  Novi Sad ", 45.04816, 20.08165)
++    assert result == {
++        "town": "novi sad",
++        "townLabel": "Novi Sad",
++        "townSource": "text",
++        "townDistanceKm": None,
++    }
+ 
+ 
+ def test_unknown_small_village_text_is_not_discarded():
+-    result=towns.resolve_town('My Village',44.80401,20.46513)
+-    assert result['town']=='my village'
+-    assert result['townSource']=='text'
++    result = towns.resolve_town("My Village", 44.80401, 20.46513)
++    assert result["town"] == "my village"
++    assert result["townSource"] == "text"
+ 
+ 
+ def test_missing_text_uses_coordinates_and_exposes_its_origin():
+-    result=towns.resolve_town(None,43.86083,21.40778)
+-    assert result['town']=='paracin'
+-    assert result['townSource']=='coordinates'
+-    assert result['townLabel']=='Paraćin'
+-    assert 0 <= result['townDistanceKm'] < 1
++    result = towns.resolve_town(None, 43.86083, 21.40778)
++    assert result["town"] == "paracin"
++    assert result["townSource"] == "coordinates"
++    assert result["townLabel"] == "Paraćin"
++    assert 0 <= result["townDistanceKm"] < 1
+ 
+ 
+ def test_remote_unknown_is_not_guessed_or_set_by_postcode():
+-    assert towns.resolve_town(None,0,0)=={'town':None,'townLabel':None,'townSource':'unknown','townDistanceKm':None}
+-    assert towns.town_from_address({'Postcode':'11000'})==''
+-    assert towns.town_from_address({'Postcode':'11300'})==''
+-
+-
+-@pytest.mark.parametrize('latitude,longitude,key', [(44.80401,20.46513,'beograd'),(43.32472,21.90333,'nis')])
+-def test_bare_palilula_uses_coordinates(latitude,longitude,key):
+-    result=towns.resolve_town('Palilula Urban Municipality',latitude,longitude)
+-    assert result['town']==key
+-    assert result['townSource']=='coordinates'
++    assert towns.resolve_town(None, 0, 0) == {
++        "town": None,
++        "townLabel": None,
++        "townSource": "unknown",
++        "townDistanceKm": None,
++    }
++    assert towns.town_from_address({"Postcode": "11000"}) == ""
++    assert towns.town_from_address({"Postcode": "11300"}) == ""
++
++
++@pytest.mark.parametrize(
++    "latitude,longitude,key",
++    [(44.80401, 20.46513, "beograd"), (43.32472, 21.90333, "nis")],
++)
++def test_bare_palilula_uses_coordinates(latitude, longitude, key):
++    result = towns.resolve_town(
++        "Palilula Urban Municipality", latitude, longitude
++    )
++    assert result["town"] == key
++    assert result["townSource"] == "coordinates"
+ 
+ 
+ def test_palilula_without_nearby_coordinates_stays_unresolved():
+-    assert towns.normalize_town('Palilula')=='palilula'
+-    assert towns.resolve_town('Palilula')['town'] is None
+-    assert towns.resolve_town('Palilula',44.01667,20.91667)['town'] is None
++    assert towns.normalize_town("Palilula") == "palilula"
++    assert towns.resolve_town("Palilula")["town"] is None
++    assert towns.resolve_town("Palilula", 44.01667, 20.91667)["town"] is None
+ 
+ 
+ def test_reference_has_no_separate_suburb_cities():
+-    keys={c['key'] for c in towns.reference_centres()}
+-    assert {'paracin','sid','vrnjacka banja','beograd','nis','novi sad'} <= keys
+-    assert not {'futog','sremcica','novi beograd','niska banja','petrovaradin'} & keys
++    keys = {c["key"] for c in towns.reference_centres()}
++    assert {
++        "paracin",
++        "sid",
++        "vrnjacka banja",
++        "beograd",
++        "nis",
++        "novi sad",
++    } <= keys
++    assert (
++        not {
++            "futog",
++            "sremcica",
++            "novi beograd",
++            "niska banja",
++            "petrovaradin",
++        }
++        & keys
++    )

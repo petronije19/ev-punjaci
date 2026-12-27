@@ -1,0 +1,6 @@
+UTC: 2026-12-26T22:13:47.871951+00:00
+Command: ['sha256sum', '-c', 'work/evidence/2026-12-26-36-test-hashes.sha256']
+tests/test_towns.py: OK
+tests/test_charger_data.py: OK
+
+exit=0

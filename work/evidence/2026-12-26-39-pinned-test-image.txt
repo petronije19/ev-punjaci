@@ -1,0 +1,45 @@
+UTC: 2026-12-26T22:13:50.538543+00:00
+Command: ['docker', 'compose', '--profile', 'test', 'build', 'test']
+ Image ev-chargers-tests:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 526B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 355B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 99B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 42B done
+#6 DONE 0.0s
+
+#7 [2/4] COPY requirements-test.txt /tmp/requirements-test.txt
+#7 CACHED
+
+#8 [3/4] RUN pip install --no-cache-dir -r /tmp/requirements-test.txt
+#8 CACHED
+
+#9 [4/4] WORKDIR /app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:a4b389f9fb70a7d89455d16e351d3acb28258cbc73b0b5be2352f8511c338c72 done
+#10 naming to docker.io/library/ev-chargers-tests:local done
+#10 DONE 0.0s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image ev-chargers-tests:local Built 
+
+exit=0

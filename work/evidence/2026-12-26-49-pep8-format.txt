@@ -1,0 +1,39 @@
+UTC: 2026-12-26T22:32:47.511519+00:00
+Command: ['docker', 'compose', '--profile', 'test', 'run', '--rm', '--user', '1000:1000', '-v', '/home/petar/Desktop/ev_punjaci/functions:/fmt/functions', '-v', '/home/petar/Desktop/ev_punjaci/tests:/fmt/tests', 'test', 'sh', '-c', 'python -m pip install --disable-pip-version-check --no-cache-dir --target /tmp/formatter black==25.1.0 && PYTHONPATH=/tmp/formatter python -m black --line-length 79 --target-version py311 /fmt/functions /fmt/tests']
+ Container hello-lambda-test-run-1d4a4d666836 Creating 
+ Container hello-lambda-test-run-1d4a4d666836 Created 
+Collecting black==25.1.0
+  Downloading black-25.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl.metadata (81 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.3/81.3 kB 477.4 kB/s eta 0:00:00
+Collecting click>=8.0.0 (from black==25.1.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting mypy-extensions>=0.4.3 (from black==25.1.0)
+  Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Collecting packaging>=22.0 (from black==25.1.0)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pathspec>=0.9.0 (from black==25.1.0)
+  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting platformdirs>=2 (from black==25.1.0)
+  Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)
+Downloading black-25.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 1.5 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 3.2 MB/s eta 0:00:00
+Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 4.4 MB/s eta 0:00:00
+Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.3/57.3 kB 7.1 MB/s eta 0:00:00
+Downloading platformdirs-4.16.0-py3-none-any.whl (95 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.7/95.7 kB 6.1 MB/s eta 0:00:00
+Installing collected packages: platformdirs, pathspec, packaging, mypy-extensions, click, black
+Successfully installed black-25.1.0 click-8.5.1 mypy-extensions-1.2.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.16.0
+reformatted /fmt/functions/charger_data.py
+reformatted /fmt/tests/test_charger_data.py
+reformatted /fmt/functions/towns.py
+reformatted /fmt/tests/test_towns.py
+
+All done! ✨ 🍰 ✨
+4 files reformatted, 4 files left unchanged.
+
+exit=0

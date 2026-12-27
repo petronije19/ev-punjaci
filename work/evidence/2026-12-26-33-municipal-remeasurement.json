@@ -1,0 +1,321 @@
+{
+  "referencePoints": 167,
+  "canonicalTowns": 145,
+  "limitKm": 15,
+  "missingCount": 70,
+  "assigned": 68,
+  "unknown": [
+    {
+      "id": 175795,
+      "title": "KOPAONIK HOTEL VICEROY",
+      "candidate": "Raška",
+      "key": "raska",
+      "km": 15.80590917491278,
+      "assigned": null
+    },
+    {
+      "id": 175794,
+      "title": "HOTEL VICEROY",
+      "candidate": "Raška",
+      "key": "raska",
+      "km": 15.817588385137237,
+      "assigned": null
+    }
+  ],
+  "changesVsPrevious20km": [
+    {
+      "id": 499981,
+      "title": "Hotel O2 Tornik",
+      "candidate": "Čajetina",
+      "key": "cajetina",
+      "km": 9.732651463142398,
+      "assigned": "cajetina",
+      "previousTown": null,
+      "previousKm": 25.879044301786127
+    },
+    {
+      "id": 499980,
+      "title": "Драгана Кондића",
+      "candidate": "Čajetina",
+      "key": "cajetina",
+      "km": 9.739237960705255,
+      "assigned": "cajetina",
+      "previousTown": null,
+      "previousKm": 25.880095689065865
+    },
+    {
+      "id": 499813,
+      "title": "Драгана Кондића Hotel O2",
+      "candidate": "Čajetina",
+      "key": "cajetina",
+      "km": 9.695705422130493,
+      "assigned": "cajetina",
+      "previousTown": null,
+      "previousKm": 25.841100978980446
+    },
+    {
+      "id": 499812,
+      "title": "Hotel O2",
+      "candidate": "Čajetina",
+      "key": "cajetina",
+      "km": 9.72656630369348,
+      "assigned": "cajetina",
+      "previousTown": null,
+      "previousKm": 25.869704714229897
+    },
+    {
+      "id": 478967,
+      "title": "A4",
+      "candidate": "Gadžin Han",
+      "key": "gadzin han",
+      "km": 11.545809504595397,
+      "assigned": "gadzin han",
+      "previousTown": null,
+      "previousKm": 22.979215324158847
+    },
+    {
+      "id": 478966,
+      "title": "A4",
+      "candidate": "Gadžin Han",
+      "key": "gadzin han",
+      "km": 11.456732663655812,
+      "assigned": "gadzin han",
+      "previousTown": null,
+      "previousKm": 22.78793310637021
+    },
+    {
+      "id": 475708,
+      "title": "Relax Vuckovic",
+      "candidate": "Ivanjica",
+      "key": "ivanjica",
+      "km": 4.7918205373120655,
+      "assigned": "ivanjica",
+      "previousTown": null,
+      "previousKm": 33.8561998252529
+    },
+    {
+      "id": 475322,
+      "title": "Житна",
+      "candidate": "Vrnjačka Banja",
+      "key": "vrnjacka banja",
+      "km": 2.7441873201472697,
+      "assigned": "vrnjacka banja",
+      "previousTown": "Trstenik",
+      "previousKm": 8.075822537113847
+    },
+    {
+      "id": 279315,
+      "title": "Forma Ideale - Glecher 021",
+      "candidate": "Beograd",
+      "key": "beograd",
+      "km": 1.9779161942993557,
+      "assigned": "beograd",
+      "previousTown": "Aranđelovac",
+      "previousKm": 18.818724096511435
+    },
+    {
+      "id": 279314,
+      "title": "Kraljevi Čardaci - Garaža",
+      "candidate": "Raška",
+      "key": "raska",
+      "km": 12.331298351330096,
+      "assigned": "raska",
+      "previousTown": null,
+      "previousKm": 25.731590420188706
+    },
+    {
+      "id": 279313,
+      "title": "BIG Shopping Centar Pazova",
+      "candidate": "Stara Pazova",
+      "key": "stara pazova",
+      "km": 4.46868121986209,
+      "assigned": "stara pazova",
+      "previousTown": "Nova Pazova",
+      "previousKm": 2.04880142831295
+    },
+    {
+      "id": 265223,
+      "title": "Restoran Kapija Svrljiga",
+      "candidate": "Svrljig",
+      "key": "svrljig",
+      "km": 1.4807158946817016,
+      "assigned": "svrljig",
+      "previousTown": "Niš",
+      "previousKm": 18.738558501189363
+    },
+    {
+      "id": 265216,
+      "title": "MIF Petrol Bajina Bašta",
+      "candidate": "Bajina Bašta",
+      "key": "bajina basta",
+      "km": 1.1614309977341604,
+      "assigned": "bajina basta",
+      "previousTown": null,
+      "previousKm": 26.225039401228003
+    },
+    {
+      "id": 264473,
+      "title": "OMV - Orion eMobility",
+      "candidate": "Pećinci",
+      "key": "pecinci",
+      "km": 5.001247275386625,
+      "assigned": "pecinci",
+      "previousTown": "Ruma",
+      "previousKm": 10.905995241588363
+    },
+    {
+      "id": 264472,
+      "title": "Gazprom Petrol - Orion eMobility",
+      "candidate": "Stara Pazova",
+      "key": "stara pazova",
+      "km": 12.156124519917293,
+      "assigned": "stara pazova",
+      "previousTown": "Nova Pazova",
+      "previousKm": 10.509064635462957
+    },
+    {
+      "id": 264470,
+      "title": "Ledi MS Brestovac",
+      "candidate": "Doljevac",
+      "key": "doljevac",
+      "km": 7.110036329648153,
+      "assigned": "doljevac",
+      "previousTown": "Leskovac",
+      "previousKm": 17.46221192280709
+    },
+    {
+      "id": 264445,
+      "title": "charge&go Termovent",
+      "candidate": "Kladovo",
+      "key": "kladovo",
+      "km": 2.6603257697040346,
+      "assigned": "kladovo",
+      "previousTown": null,
+      "previousKm": 44.51999140444405
+    },
+    {
+      "id": 263904,
+      "title": "charge&go BS OMV Gradina",
+      "candidate": "Dimitrovgrad",
+      "key": "dimitrovgrad",
+      "km": 3.8747676222328886,
+      "assigned": "dimitrovgrad",
+      "previousTown": null,
+      "previousKm": 25.43729986717592
+    },
+    {
+      "id": 263900,
+      "title": "charge&go BS OMV Doljevac",
+      "candidate": "Doljevac",
+      "key": "doljevac",
+      "km": 2.964021462178226,
+      "assigned": "doljevac",
+      "previousTown": "Niš",
+      "previousKm": 16.115776165433633
+    },
+    {
+      "id": 260782,
+      "title": "Ledi MS Nova Pazova",
+      "candidate": "Stara Pazova",
+      "key": "stara pazova",
+      "km": 5.938531420690493,
+      "assigned": "stara pazova",
+      "previousTown": "Nova Pazova",
+      "previousKm": 3.0532280900352657
+    },
+    {
+      "id": 260781,
+      "title": "Charge&GO Gazprom Stari Banovci",
+      "candidate": "Stara Pazova",
+      "key": "stara pazova",
+      "km": 5.902706563241757,
+      "assigned": "stara pazova",
+      "previousTown": "Nova Pazova",
+      "previousKm": 3.2769627426152064
+    }
+  ],
+  "textAgreement": 50,
+  "textTotal": 58,
+  "textMismatches": [
+    {
+      "id": 513127,
+      "title": "Čačak Istok (Naplatna Stanica)",
+      "candidate": "Čačak",
+      "key": "cacak",
+      "km": 4.7580680645917734,
+      "assigned": "cacak",
+      "sourceTown": "Baluga",
+      "textKey": "baluga"
+    },
+    {
+      "id": 512681,
+      "title": "Industrija Mesa Nedeljković",
+      "candidate": "Ruma",
+      "key": "ruma",
+      "km": 7.639991091283414,
+      "assigned": "ruma",
+      "sourceTown": "Šašinci",
+      "textKey": "sasinci"
+    },
+    {
+      "id": 296382,
+      "title": "Lidl Zlatibor",
+      "candidate": "Čajetina",
+      "key": "cajetina",
+      "km": 2.371584227115828,
+      "assigned": "cajetina",
+      "sourceTown": "Златибор",
+      "textKey": "zlatibor"
+    },
+    {
+      "id": 265219,
+      "title": "Marić centar Hyundai",
+      "candidate": "Kraljevo",
+      "key": "kraljevo",
+      "km": 10.342254573191099,
+      "assigned": "kraljevo",
+      "sourceTown": "Конарево",
+      "textKey": "konarevo"
+    },
+    {
+      "id": 260778,
+      "title": "Naplatna Stanica Subotica",
+      "candidate": "Subotica",
+      "key": "subotica",
+      "km": 10.204135472640951,
+      "assigned": "subotica",
+      "sourceTown": "Биково",
+      "textKey": "bikovo"
+    },
+    {
+      "id": 210550,
+      "title": "OMV Beška",
+      "candidate": "Inđija",
+      "key": "indjija",
+      "km": 11.208403661475774,
+      "assigned": "indjija",
+      "sourceTown": "Novi Sad",
+      "textKey": "novi sad"
+    },
+    {
+      "id": 125973,
+      "title": "Porsche Belgrad",
+      "candidate": "Beograd",
+      "key": "beograd",
+      "km": 3.3552594502108755,
+      "assigned": "beograd",
+      "sourceTown": "Palilula Urban Municipality",
+      "textKey": "palilula"
+    },
+    {
+      "id": 107451,
+      "title": "Roads of Serbia",
+      "candidate": "Dimitrovgrad",
+      "key": "dimitrovgrad",
+      "km": 3.393621185335515,
+      "assigned": "dimitrovgrad",
+      "sourceTown": "Zeljusa",
+      "textKey": "zeljusa"
+    }
+  ]
+}

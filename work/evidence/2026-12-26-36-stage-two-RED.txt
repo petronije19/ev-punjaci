@@ -1,0 +1,2648 @@
+UTC: 2026-12-26T22:11:19.153494+00:00
+Command: ['docker', 'compose', '--profile', 'test', 'run', '--rm', 'test']
+ Container hello-lambda-test-run-9683e63625ab Creating 
+ Container hello-lambda-test-run-9683e63625ab Created 
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.5, pluggy-1.5.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 131 items
+
+tests/test_charger_data.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF            [ 25%]
+tests/test_towns.py .FFFFF.FFFFF.FFFFFFFFFFFF.F...F.FFFFFFFFFFFFFFFFFFFF [ 65%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                            [100%]
+
+=================================== FAILURES ===================================
+__ test_converter_preserves_raw_town_and_distinguishes_connectors_from_places __
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def test_converter_preserves_raw_town_and_distinguishes_connectors_from_places(charger):
+        before=copy.deepcopy(charger)
+>       result=to_item(charger)
+
+tests/test_charger_data.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+____ test_connector_count_requires_complete_valid_quantities[quantities0-6] ____
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 2}, {'Quantity': 4}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+quantities = [2, 4], expected = 6
+
+    @pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+    def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+        charger['Connections']=[{'Quantity':q} for q in quantities]
+>       assert to_item(charger)['numberOfConnectors']==expected
+
+tests/test_charger_data.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 2}, {'Quantity': 4}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+____ test_connector_count_requires_complete_valid_quantities[quantities1-0] ____
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 0}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+quantities = [0], expected = 0
+
+    @pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+    def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+        charger['Connections']=[{'Quantity':q} for q in quantities]
+>       assert to_item(charger)['numberOfConnectors']==expected
+
+tests/test_charger_data.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 0}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_connector_count_requires_complete_valid_quantities[quantities2-None] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 2}, {'Quantity': None}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+quantities = [2, None], expected = None
+
+    @pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+    def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+        charger['Connections']=[{'Quantity':q} for q in quantities]
+>       assert to_item(charger)['numberOfConnectors']==expected
+
+tests/test_charger_data.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 2}, {'Quantity': None}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_connector_count_requires_complete_valid_quantities[quantities3-None] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': False}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+quantities = [False], expected = None
+
+    @pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+    def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+        charger['Connections']=[{'Quantity':q} for q in quantities]
+>       assert to_item(charger)['numberOfConnectors']==expected
+
+tests/test_charger_data.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': False}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_connector_count_requires_complete_valid_quantities[quantities4-None] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 1.5}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+quantities = [1.5], expected = None
+
+    @pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+    def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+        charger['Connections']=[{'Quantity':q} for q in quantities]
+>       assert to_item(charger)['numberOfConnectors']==expected
+
+tests/test_charger_data.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 1.5}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_connector_count_requires_complete_valid_quantities[quantities5-None] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': -1}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+quantities = [-1], expected = None
+
+    @pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+    def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+        charger['Connections']=[{'Quantity':q} for q in quantities]
+>       assert to_item(charger)['numberOfConnectors']==expected
+
+tests/test_charger_data.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': -1}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_connector_count_requires_complete_valid_quantities[quantities6-None] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [], 'ID': 123, 'IsRecentlyVerified': False, ...}
+quantities = [], expected = None
+
+    @pytest.mark.parametrize('quantities,expected', [([2,4],6),([0],0),([2,None],None),([False],None),([1.5],None),([-1],None),([],None)])
+    def test_connector_count_requires_complete_valid_quantities(charger,quantities,expected):
+        charger['Connections']=[{'Quantity':q} for q in quantities]
+>       assert to_item(charger)['numberOfConnectors']==expected
+
+tests/test_charger_data.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__________ test_missing_optionals_are_explicit_nulls_not_fake_values ___________
+
+charger = {'AddressInfo': {'Latitude': 45.25, 'Longitude': 19.84, 'Town': ' Novi Sad '}, 'ID': 123}
+
+    def test_missing_optionals_are_explicit_nulls_not_fake_values(charger):
+        for field in ['Connections','NumberOfPoints','IsRecentlyVerified','UsageCost']:charger.pop(field,None)
+        for field in ['Title','AddressLine1','Postcode']:charger['AddressInfo'].pop(field,None)
+>       result=to_item(charger)
+
+tests/test_charger_data.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'Latitude': 45.25, 'Longitude': 19.84, 'Town': ' Novi Sad '}, 'ID': 123}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_______ test_coordinate_town_and_distance_are_serializable_without_float _______
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 43.86083, 'Longitude': 21.40778, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def test_coordinate_town_and_distance_are_serializable_without_float(charger):
+        charger['AddressInfo'].update(Town=None,Latitude=43.86083,Longitude=21.40778)
+>       result=to_item(charger)
+
+tests/test_charger_data.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 43.86083, 'Longitude': 21.40778, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___________ test_unknown_town_does_not_create_empty_index_attribute ____________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 0, 'Longitude': 0, 'Postcode': '11000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def test_unknown_town_does_not_create_empty_index_attribute(charger):
+        charger['AddressInfo'].update(Town=None,Latitude=0,Longitude=0,Postcode='11000')
+>       result=to_item(charger)
+
+tests/test_charger_data.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 0, 'Longitude': 0, 'Postcode': '11000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_______________ test_invalid_id_is_reported_as_value_error[None] _______________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': None, 'IsRecentlyVerified': False, ...}
+identifier = None
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': None, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_______________ test_invalid_id_is_reported_as_value_error[True] _______________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': True, 'IsRecentlyVerified': False, ...}
+identifier = True
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': True, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+______________ test_invalid_id_is_reported_as_value_error[False] _______________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': False, 'IsRecentlyVerified': False, ...}
+identifier = False
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': False, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+________________ test_invalid_id_is_reported_as_value_error[0] _________________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 0, 'IsRecentlyVerified': False, ...}
+identifier = 0
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 0, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+________________ test_invalid_id_is_reported_as_value_error[-1] ________________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': -1, 'IsRecentlyVerified': False, ...}
+identifier = -1
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': -1, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_______________ test_invalid_id_is_reported_as_value_error[1.5] ________________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 1.5, 'IsRecentlyVerified': False, ...}
+identifier = 1.5
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 1.5, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_______________ test_invalid_id_is_reported_as_value_error[abc] ________________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 'abc', 'IsRecentlyVerified': False, ...}
+identifier = 'abc'
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 'abc', 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___________ test_invalid_id_is_reported_as_value_error[identifier7] ____________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': {}, 'IsRecentlyVerified': False, ...}
+identifier = {}
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': {}, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___________ test_invalid_id_is_reported_as_value_error[identifier8] ____________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': [], 'IsRecentlyVerified': False, ...}
+identifier = []
+
+    @pytest.mark.parametrize('identifier', [None,True,False,0,-1,1.5,'abc',{},[]])
+    def test_invalid_id_is_reported_as_value_error(charger,identifier):
+        charger['ID']=identifier
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': [], 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___________________ test_numeric_string_id_is_canonicalized ____________________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': ' 000123 ', 'IsRecentlyVerified': False, ...}
+
+    def test_numeric_string_id_is_canonicalized(charger):
+        charger['ID']=' 000123 '
+>       assert to_item(charger)['chargerId']=='123'
+
+tests/test_charger_data.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': ' 000123 ', 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_bad_coordinates_are_rejected_without_fabricating_a_location[None-20] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': None, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+latitude = None, longitude = 20
+
+    @pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+    def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+        charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': None, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_bad_coordinates_are_rejected_without_fabricating_a_location[True-20] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': True, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+latitude = True, longitude = 20
+
+    @pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+    def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+        charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': True, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+__ test_bad_coordinates_are_rejected_without_fabricating_a_location[44.8-20] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': '44.8', 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+latitude = '44.8', longitude = 20
+
+    @pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+    def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+        charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': '44.8', 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___ test_bad_coordinates_are_rejected_without_fabricating_a_location[91-20] ____
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 91, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+latitude = 91, longitude = 20
+
+    @pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+    def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+        charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 91, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___ test_bad_coordinates_are_rejected_without_fabricating_a_location[44-181] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 44, 'Longitude': 181, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+latitude = 44, longitude = 181
+
+    @pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+    def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+        charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 44, 'Longitude': 181, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___ test_bad_coordinates_are_rejected_without_fabricating_a_location[nan-20] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': nan, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+latitude = nan, longitude = 20
+
+    @pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+    def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+        charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': nan, 'Longitude': 20, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___ test_bad_coordinates_are_rejected_without_fabricating_a_location[44-inf] ___
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 44, 'Longitude': inf, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+latitude = 44, longitude = inf
+
+    @pytest.mark.parametrize('latitude,longitude', [(None,20),(True,20),('44.8',20),(91,20),(44,181),(float('nan'),20),(44,float('inf'))])
+    def test_bad_coordinates_are_rejected_without_fabricating_a_location(charger,latitude,longitude):
+        charger['AddressInfo'].update(Latitude=latitude,Longitude=longitude)
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 44, 'Longitude': inf, 'Postcode': '21000', ...}, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+___________________ test_malformed_address_is_rejected[None] ___________________
+
+charger = {'AddressInfo': None, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+address = None
+
+    @pytest.mark.parametrize('address', [None,[],1,'address'])
+    def test_malformed_address_is_rejected(charger,address):
+        charger['AddressInfo']=address
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': None, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_________________ test_malformed_address_is_rejected[address1] _________________
+
+charger = {'AddressInfo': [], 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+address = []
+
+    @pytest.mark.parametrize('address', [None,[],1,'address'])
+    def test_malformed_address_is_rejected(charger,address):
+        charger['AddressInfo']=address
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': [], 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+____________________ test_malformed_address_is_rejected[1] _____________________
+
+charger = {'AddressInfo': 1, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+address = 1
+
+    @pytest.mark.parametrize('address', [None,[],1,'address'])
+    def test_malformed_address_is_rejected(charger,address):
+        charger['AddressInfo']=address
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': 1, 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_________________ test_malformed_address_is_rejected[address] __________________
+
+charger = {'AddressInfo': 'address', 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+address = 'address'
+
+    @pytest.mark.parametrize('address', [None,[],1,'address'])
+    def test_malformed_address_is_rejected(charger,address):
+        charger['AddressInfo']=address
+>       with pytest.raises(ValueError):to_item(charger)
+
+tests/test_charger_data.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': 'address', 'Connections': [{'ConnectionTypeID': 33, 'PowerKW': 50.5, 'Quantity': 2}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_____________________ test_false_and_zero_are_not_missing ______________________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 0}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def test_false_and_zero_are_not_missing(charger):
+        charger['NumberOfPoints']=0;charger['Connections']=[{'Quantity':0}]
+>       result=to_item(charger)
+
+tests/test_charger_data.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connections': [{'Quantity': 0}], 'ID': 123, 'IsRecentlyVerified': False, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+____________ test_details_are_kept_instead_of_requiring_an_ocm_call ____________
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connec...rovider': {'License': 'CC BY 4.0', 'Title': 'Provider', 'WebsiteURL': 'https://example.org'}, 'DataProviderID': 1, ...}
+
+    def test_details_are_kept_instead_of_requiring_an_ocm_call(charger):
+        charger['Connections'][0]['ConnectionType']={'Title':'CCS'}
+        charger['DataProviderID']=1
+        charger['DataProvider']={'Title':'Provider','License':'CC BY 4.0','WebsiteURL':'https://example.org'}
+>       result=to_item(charger)
+
+tests/test_charger_data.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+charger = {'AddressInfo': {'AddressLine1': 'Street 1', 'Latitude': 45.25, 'Longitude': 19.84, 'Postcode': '21000', ...}, 'Connec...rovider': {'License': 'CC BY 4.0', 'Title': 'Provider', 'WebsiteURL': 'https://example.org'}, 'DataProviderID': 1, ...}
+
+    def to_item(charger):
+>       raise NotImplementedError('Charger conversion is not implemented')
+E       NotImplementedError: Charger conversion is not implemented
+
+functions/charger_data.py:5: NotImplementedError
+_ test_normalize_town_handles_realistic_input[\u0411\u0435\u043e\u0433\u0440\u0430\u0434-beograd] _
+
+text = 'Београд', expected = 'beograd'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'београд' == 'beograd'
+E         
+E         - beograd
+E         + београд
+
+tests/test_towns.py:24: AssertionError
+________ test_normalize_town_handles_realistic_input[Belgrade-beograd] _________
+
+text = 'Belgrade', expected = 'beograd'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'belgrade' == 'beograd'
+E         
+E         - beograd
+E         ?   ^
+E         + belgrade
+E         ?   ^    +
+
+tests/test_towns.py:24: AssertionError
+_____ test_normalize_town_handles_realistic_input[  Novi   Sad -novi sad] ______
+
+text = '  Novi   Sad ', expected = 'novi sad'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'novi   sad' == 'novi sad'
+E         
+E         - novi sad
+E         + novi   sad
+E         ?      ++
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[\u041d\u043e\u0432\u0438 \u0421\u0430\u0434-novi sad] _
+
+text = 'Нови Сад', expected = 'novi sad'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'нови сад' == 'novi sad'
+E         
+E         - novi sad
+E         + нови сад
+
+tests/test_towns.py:24: AssertionError
+__________ test_normalize_town_handles_realistic_input[Ni\u0161-nis] ___________
+
+text = 'Niš', expected = 'nis'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'niš' == 'nis'
+E         
+E         - nis
+E         + niš
+
+tests/test_towns.py:24: AssertionError
+_____ test_normalize_town_handles_realistic_input[\u041d\u0418\u0428-nis] ______
+
+text = 'НИШ', expected = 'nis'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'ниш' == 'nis'
+E         
+E         - nis
+E         + ниш
+
+tests/test_towns.py:24: AssertionError
+______ test_normalize_town_handles_realistic_input[\u010ca\u010dak-cacak] ______
+
+text = 'Čačak', expected = 'cacak'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'čačak' == 'cacak'
+E         
+E         - cacak
+E         + čačak
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[\u0427\u0430\u0447\u0430\u043a-cacak] _
+
+text = 'Чачак', expected = 'cacak'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'чачак' == 'cacak'
+E         
+E         - cacak
+E         + чачак
+
+tests/test_towns.py:24: AssertionError
+_____ test_normalize_town_handles_realistic_input[C\u030cac\u030cak-cacak] _____
+
+text = 'Čačak', expected = 'cacak'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'čačak' == 'cacak'
+E         
+E         - cacak
+E         + čačak
+E         ?  +  +
+
+tests/test_towns.py:24: AssertionError
+_______ test_normalize_town_handles_realistic_input[In\u0111ija-indjija] _______
+
+text = 'Inđija', expected = 'indjija'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'inđija' == 'indjija'
+E         
+E         - indjija
+E         ?   ^^
+E         + inđija
+E         ?   ^
+
+tests/test_towns.py:24: AssertionError
+_________ test_normalize_town_handles_realistic_input[Indija-indjija] __________
+
+text = 'Indija', expected = 'indjija'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'indija' == 'indjija'
+E         
+E         - indjija
+E         ?    -
+E         + indija
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[\u0418\u043d\u0452\u0438\u0458\u0430-indjija] _
+
+text = 'Инђија', expected = 'indjija'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'инђија' == 'indjija'
+E         
+E         - indjija
+E         + инђија
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[Novi Sad Municipality-novi sad] __
+
+text = 'Novi Sad Municipality', expected = 'novi sad'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'novi sad municipality' == 'novi sad'
+E         
+E         - novi sad
+E         + novi sad municipality
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[\u0413\u0440\u0430\u0434\u0441\u043a\u0430 \u043e\u043f\u0448\u0442\u0438\u043d\u0430 \u0413\u0440\u043e\u0446\u043a\u0430-beograd] _
+
+text = 'Градска општина Гроцка', expected = 'beograd'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'градска општина гроцка' == 'beograd'
+E         
+E         - beograd
+E         + градска општина гроцка
+
+tests/test_towns.py:24: AssertionError
+______ test_normalize_town_handles_realistic_input[Srem\u010dica-beograd] ______
+
+text = 'Sremčica', expected = 'beograd'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'sremčica' == 'beograd'
+E         
+E         - beograd
+E         + sremčica
+
+tests/test_towns.py:24: AssertionError
+_________ test_normalize_town_handles_realistic_input[Futog-novi sad] __________
+
+text = 'Futog', expected = 'novi sad'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'futog' == 'novi sad'
+E         
+E         - novi sad
+E         + futog
+
+tests/test_towns.py:24: AssertionError
+______ test_normalize_town_handles_realistic_input[Petrovaradin-novi sad] ______
+
+text = 'Petrovaradin', expected = 'novi sad'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'petrovaradin' == 'novi sad'
+E         
+E         - novi sad
+E         + petrovaradin
+
+tests/test_towns.py:24: AssertionError
+____ test_normalize_town_handles_realistic_input[Nova Pazova-stara pazova] _____
+
+text = 'Nova Pazova', expected = 'stara pazova'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'nova pazova' == 'stara pazova'
+E         
+E         - stara pazova
+E         + nova pazova
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[\u0412\u0440\u0430\u045a\u0441\u043a\u0430 \u0411\u0430\u045a\u0430-vranje] _
+
+text = 'Врањска Бања', expected = 'vranje'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'врањска бања' == 'vranje'
+E         
+E         - vranje
+E         + врањска бања
+
+tests/test_towns.py:24: AssertionError
+__________ test_normalize_town_handles_realistic_input[Sevojno-uzice] __________
+
+text = 'Sevojno', expected = 'uzice'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'sevojno' == 'uzice'
+E         
+E         - uzice
+E         + sevojno
+
+tests/test_towns.py:24: AssertionError
+_______ test_normalize_town_handles_realistic_input[Kostolac-pozarevac] ________
+
+text = 'Kostolac', expected = 'pozarevac'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'kostolac' == 'pozarevac'
+E         
+E         - pozarevac
+E         + kostolac
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[\u0428\u0430\u0448\u0438\u043d\u0446\u0438-sremska mitrovica] _
+
+text = 'Шашинци', expected = 'sremska mitrovica'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'шашинци' == 'sremska mitrovica'
+E         
+E         - sremska mitrovica
+E         + шашинци
+
+tests/test_towns.py:24: AssertionError
+_______ test_normalize_town_handles_realistic_input[Stari grad-beograd] ________
+
+text = 'Stari grad', expected = 'beograd'
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'stari grad' == 'beograd'
+E         
+E         - beograd
+E         + stari grad
+
+tests/test_towns.py:24: AssertionError
+______________ test_normalize_town_handles_realistic_input[123-] _______________
+
+text = 123, expected = ''
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+
+tests/test_towns.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 123
+
+    def normalize_town(text):
+        """'  Београд ', 'Belgrade', 'BEOGRAD' -> 'beograd'. Used both when writing and when searching."""
+        # TODO: one step at a time, checking each on the towns you see in the table:
+        #   1. no spaces at the ends, lower case                                  (done)
+        #   2. Cyrillic to Latin (CYRILLIC_TO_LATIN)
+        #   3. no diacritics: unicodedata.normalize("NFKD", text) splits "č" into "c" + a mark you can drop
+        #   4. without NOISE_WORDS, single spaces
+        #   5. TOWN_ALIASES
+>       return (text or "").strip().lower()
+E       AttributeError: 'int' object has no attribute 'strip'
+
+functions/towns.py:27: AttributeError
+______________ test_normalize_town_handles_realistic_input[N/A-] _______________
+
+text = 'N/A', expected = ''
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'n/a' == ''
+E         
+E         + n/a
+
+tests/test_towns.py:24: AssertionError
+____________ test_normalize_town_handles_realistic_input[Unknown-] _____________
+
+text = 'Unknown', expected = ''
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'unknown' == ''
+E         
+E         + unknown
+
+tests/test_towns.py:24: AssertionError
+_______________ test_normalize_town_handles_realistic_input[--] ________________
+
+text = '-', expected = ''
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert '-' == ''
+E         
+E         + -
+
+tests/test_towns.py:24: AssertionError
+_______________ test_normalize_town_handles_realistic_input[?-] ________________
+
+text = '?', expected = ''
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert '?' == ''
+E         
+E         + ?
+
+tests/test_towns.py:24: AssertionError
+_ test_normalize_town_handles_realistic_input[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-] _
+
+text = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+expected = ''
+
+    @pytest.mark.parametrize('text,expected', [
+        ('  BEOGRAD ', 'beograd'), ('Београд', 'beograd'), ('Belgrade', 'beograd'),
+        ('  Novi   Sad ', 'novi sad'), ('Нови Сад', 'novi sad'),
+        ('Niš', 'nis'), ('Nis', 'nis'), ('НИШ', 'nis'),
+        ('Čačak', 'cacak'), ('Чачак', 'cacak'), ('C\u030cac\u030cak', 'cacak'),
+        ('Inđija', 'indjija'), ('Indjija', 'indjija'), ('Indija', 'indjija'), ('Инђија', 'indjija'),
+        ('Novi Sad Municipality', 'novi sad'), ('Градска општина Гроцка', 'beograd'),
+        ('Sremčica', 'beograd'), ('Futog', 'novi sad'), ('Petrovaradin', 'novi sad'),
+        ('Nova Pazova', 'stara pazova'), ('Врањска Бања', 'vranje'), ('Sevojno', 'uzice'),
+        ('Kostolac', 'pozarevac'), ('Шашинци', 'sremska mitrovica'),
+        ('Some Small Village', 'some small village'), ('Stari grad', 'beograd'),
+        (None, ''), ('', ''), ('   ', ''), (123, ''), (False, ''),
+        ('N/A', ''), ('Unknown', ''), ('-', ''), ('?', ''), ('x'*101, ''),
+    ])
+    def test_normalize_town_handles_realistic_input(text, expected):
+>       assert towns.normalize_town(text) == expected
+E       AssertionError: assert 'xxxxxxxxxxxx...xxxxxxxxxxxxx' == ''
+E         
+E         + xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+tests/test_towns.py:24: AssertionError
+_____________ test_belgrade_municipalities_share_one_key[Barajevo] _____________
+
+name = 'Barajevo'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'barajevo' == 'beograd'
+E         
+E         - beograd
+E         + barajevo
+
+tests/test_towns.py:35: AssertionError
+__________ test_belgrade_municipalities_share_one_key[Vo\u017edovac] ___________
+
+name = 'Voždovac'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'voždovac' == 'beograd'
+E         
+E         - beograd
+E         + voždovac
+
+tests/test_towns.py:35: AssertionError
+___________ test_belgrade_municipalities_share_one_key[Vra\u010dar] ____________
+
+name = 'Vračar'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'vračar' == 'beograd'
+E         
+E         - beograd
+E         + vračar
+
+tests/test_towns.py:35: AssertionError
+______________ test_belgrade_municipalities_share_one_key[Grocka] ______________
+
+name = 'Grocka'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'grocka' == 'beograd'
+E         
+E         - beograd
+E         + grocka
+
+tests/test_towns.py:35: AssertionError
+_____________ test_belgrade_municipalities_share_one_key[Zvezdara] _____________
+
+name = 'Zvezdara'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'zvezdara' == 'beograd'
+E         
+E         - beograd
+E         + zvezdara
+
+tests/test_towns.py:35: AssertionError
+______________ test_belgrade_municipalities_share_one_key[Zemun] _______________
+
+name = 'Zemun'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'zemun' == 'beograd'
+E         
+E         - beograd
+E         + zemun
+
+tests/test_towns.py:35: AssertionError
+____________ test_belgrade_municipalities_share_one_key[Lazarevac] _____________
+
+name = 'Lazarevac'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'lazarevac' == 'beograd'
+E         
+E         - beograd
+E         + lazarevac
+
+tests/test_towns.py:35: AssertionError
+____________ test_belgrade_municipalities_share_one_key[Mladenovac] ____________
+
+name = 'Mladenovac'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'mladenovac' == 'beograd'
+E         
+E         - beograd
+E         + mladenovac
+
+tests/test_towns.py:35: AssertionError
+___________ test_belgrade_municipalities_share_one_key[Novi Beograd] ___________
+
+name = 'Novi Beograd'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'novi beograd' == 'beograd'
+E         
+E         - beograd
+E         + novi beograd
+
+tests/test_towns.py:35: AssertionError
+____________ test_belgrade_municipalities_share_one_key[Obrenovac] _____________
+
+name = 'Obrenovac'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'obrenovac' == 'beograd'
+E         
+E         - beograd
+E         + obrenovac
+
+tests/test_towns.py:35: AssertionError
+_____________ test_belgrade_municipalities_share_one_key[Rakovica] _____________
+
+name = 'Rakovica'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'rakovica' == 'beograd'
+E         
+E         - beograd
+E         + rakovica
+
+tests/test_towns.py:35: AssertionError
+___________ test_belgrade_municipalities_share_one_key[Savski venac] ___________
+
+name = 'Savski venac'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'savski venac' == 'beograd'
+E         
+E         - beograd
+E         + savski venac
+
+tests/test_towns.py:35: AssertionError
+______________ test_belgrade_municipalities_share_one_key[Sopot] _______________
+
+name = 'Sopot'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'sopot' == 'beograd'
+E         
+E         - beograd
+E         + sopot
+
+tests/test_towns.py:35: AssertionError
+____________ test_belgrade_municipalities_share_one_key[Stari grad] ____________
+
+name = 'Stari grad'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'stari grad' == 'beograd'
+E         
+E         - beograd
+E         + stari grad
+
+tests/test_towns.py:35: AssertionError
+___________ test_belgrade_municipalities_share_one_key[Sur\u010din] ____________
+
+name = 'Surčin'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'surčin' == 'beograd'
+E         
+E         - beograd
+E         + surčin
+
+tests/test_towns.py:35: AssertionError
+__________ test_belgrade_municipalities_share_one_key[\u010cukarica] ___________
+
+name = 'Čukarica'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'čukarica' == 'beograd'
+E         
+E         - beograd
+E         + čukarica
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0411\u0430\u0440\u0430\u0458\u0435\u0432\u043e] _
+
+name = 'Барајево'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'барајево' == 'beograd'
+E         
+E         - beograd
+E         + барајево
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0412\u043e\u0436\u0434\u043e\u0432\u0430\u0446] _
+
+name = 'Вождовац'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'вождовац' == 'beograd'
+E         
+E         - beograd
+E         + вождовац
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0412\u0440\u0430\u0447\u0430\u0440] _
+
+name = 'Врачар'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'врачар' == 'beograd'
+E         
+E         - beograd
+E         + врачар
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0413\u0440\u043e\u0446\u043a\u0430] _
+
+name = 'Гроцка'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'гроцка' == 'beograd'
+E         
+E         - beograd
+E         + гроцка
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0417\u0432\u0435\u0437\u0434\u0430\u0440\u0430] _
+
+name = 'Звездара'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'звездара' == 'beograd'
+E         
+E         - beograd
+E         + звездара
+
+tests/test_towns.py:35: AssertionError
+__ test_belgrade_municipalities_share_one_key[\u0417\u0435\u043c\u0443\u043d] __
+
+name = 'Земун'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'земун' == 'beograd'
+E         
+E         - beograd
+E         + земун
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u041b\u0430\u0437\u0430\u0440\u0435\u0432\u0430\u0446] _
+
+name = 'Лазаревац'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'лазаревац' == 'beograd'
+E         
+E         - beograd
+E         + лазаревац
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u041c\u043b\u0430\u0434\u0435\u043d\u043e\u0432\u0430\u0446] _
+
+name = 'Младеновац'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'младеновац' == 'beograd'
+E         
+E         - beograd
+E         + младеновац
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u041d\u043e\u0432\u0438 \u0411\u0435\u043e\u0433\u0440\u0430\u0434] _
+
+name = 'Нови Београд'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'нови београд' == 'beograd'
+E         
+E         - beograd
+E         + нови београд
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u041e\u0431\u0440\u0435\u043d\u043e\u0432\u0430\u0446] _
+
+name = 'Обреновац'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'обреновац' == 'beograd'
+E         
+E         - beograd
+E         + обреновац
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0420\u0430\u043a\u043e\u0432\u0438\u0446\u0430] _
+
+name = 'Раковица'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'раковица' == 'beograd'
+E         
+E         - beograd
+E         + раковица
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0421\u0430\u0432\u0441\u043a\u0438 \u0432\u0435\u043d\u0430\u0446] _
+
+name = 'Савски венац'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'савски венац' == 'beograd'
+E         
+E         - beograd
+E         + савски венац
+
+tests/test_towns.py:35: AssertionError
+__ test_belgrade_municipalities_share_one_key[\u0421\u043e\u043f\u043e\u0442] __
+
+name = 'Сопот'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'сопот' == 'beograd'
+E         
+E         - beograd
+E         + сопот
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0421\u0442\u0430\u0440\u0438 \u0433\u0440\u0430\u0434] _
+
+name = 'Стари град'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'стари град' == 'beograd'
+E         
+E         - beograd
+E         + стари град
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0421\u0443\u0440\u0447\u0438\u043d] _
+
+name = 'Сурчин'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'сурчин' == 'beograd'
+E         
+E         - beograd
+E         + сурчин
+
+tests/test_towns.py:35: AssertionError
+_ test_belgrade_municipalities_share_one_key[\u0427\u0443\u043a\u0430\u0440\u0438\u0446\u0430] _
+
+name = 'Чукарица'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'чукарица' == 'beograd'
+E         
+E         - beograd
+E         + чукарица
+
+tests/test_towns.py:35: AssertionError
+________ test_belgrade_municipalities_share_one_key[Palilula (Beograd)] ________
+
+name = 'Palilula (Beograd)'
+
+    @pytest.mark.parametrize('name', [
+        'Barajevo','Voždovac','Vračar','Grocka','Zvezdara','Zemun','Lazarevac','Mladenovac',
+        'Novi Beograd','Obrenovac','Rakovica','Savski venac','Sopot','Stari grad','Surčin','Čukarica',
+        'Барајево','Вождовац','Врачар','Гроцка','Звездара','Земун','Лазаревац','Младеновац',
+        'Нови Београд','Обреновац','Раковица','Савски венац','Сопот','Стари град','Сурчин','Чукарица',
+        'Palilula (Beograd)',
+    ])
+    def test_belgrade_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'beograd'
+E       AssertionError: assert 'palilula (beograd)' == 'beograd'
+E         
+E         - beograd
+E         + palilula (beograd)
+
+tests/test_towns.py:35: AssertionError
+_ test_nis_municipalities_share_one_key[\u0413\u0440\u0430\u0434\u0441\u043a\u0430 \u043e\u043f\u0448\u0442\u0438\u043d\u0430 \u0426\u0440\u0432\u0435\u043d\u0438 \u041a\u0440\u0441\u0442] _
+
+name = 'Градска општина Црвени Крст'
+
+    @pytest.mark.parametrize('name', ['Градска општина Црвени Крст','Medijana','Pantelej','Niška Banja','Палилула (Ниш)'])
+    def test_nis_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'nis'
+E       AssertionError: assert 'градска општина црвени крст' == 'nis'
+E         
+E         - nis
+E         + градска општина црвени крст
+
+tests/test_towns.py:40: AssertionError
+_______________ test_nis_municipalities_share_one_key[Medijana] ________________
+
+name = 'Medijana'
+
+    @pytest.mark.parametrize('name', ['Градска општина Црвени Крст','Medijana','Pantelej','Niška Banja','Палилула (Ниш)'])
+    def test_nis_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'nis'
+E       AssertionError: assert 'medijana' == 'nis'
+E         
+E         - nis
+E         + medijana
+
+tests/test_towns.py:40: AssertionError
+_______________ test_nis_municipalities_share_one_key[Pantelej] ________________
+
+name = 'Pantelej'
+
+    @pytest.mark.parametrize('name', ['Градска општина Црвени Крст','Medijana','Pantelej','Niška Banja','Палилула (Ниш)'])
+    def test_nis_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'nis'
+E       AssertionError: assert 'pantelej' == 'nis'
+E         
+E         - nis
+E         + pantelej
+
+tests/test_towns.py:40: AssertionError
+___________ test_nis_municipalities_share_one_key[Ni\u0161ka Banja] ____________
+
+name = 'Niška Banja'
+
+    @pytest.mark.parametrize('name', ['Градска општина Црвени Крст','Medijana','Pantelej','Niška Banja','Палилула (Ниш)'])
+    def test_nis_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'nis'
+E       AssertionError: assert 'niška banja' == 'nis'
+E         
+E         - nis
+E         + niška banja
+
+tests/test_towns.py:40: AssertionError
+_ test_nis_municipalities_share_one_key[\u041f\u0430\u043b\u0438\u043b\u0443\u043b\u0430 (\u041d\u0438\u0448)] _
+
+name = 'Палилула (Ниш)'
+
+    @pytest.mark.parametrize('name', ['Градска општина Црвени Крст','Medijana','Pantelej','Niška Banja','Палилула (Ниш)'])
+    def test_nis_municipalities_share_one_key(name):
+>       assert towns.normalize_town(name) == 'nis'
+E       AssertionError: assert 'палилула (ниш)' == 'nis'
+E         
+E         - nis
+E         + палилула (ниш)
+
+tests/test_towns.py:40: AssertionError
+_ test_small_municipal_seats_are_not_replaced_by_larger_neighbours[paracin-43.86083-21.40778] _
+
+name = 'paracin', latitude = 43.86083, longitude = 21.40778
+
+    @pytest.mark.parametrize('name,latitude,longitude', [
+        ('paracin',43.86083,21.40778), ('sid',45.12889,19.22639), ('vrnjacka banja',43.62725,20.89634),
+    ])
+    def test_small_municipal_seats_are_not_replaced_by_larger_neighbours(name, latitude, longitude):
+>       assert towns.nearest_town(latitude, longitude)['town'] == name
+
+tests/test_towns.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 43.86083, longitude = 21.40778
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+_ test_small_municipal_seats_are_not_replaced_by_larger_neighbours[sid-45.12889-19.22639] _
+
+name = 'sid', latitude = 45.12889, longitude = 19.22639
+
+    @pytest.mark.parametrize('name,latitude,longitude', [
+        ('paracin',43.86083,21.40778), ('sid',45.12889,19.22639), ('vrnjacka banja',43.62725,20.89634),
+    ])
+    def test_small_municipal_seats_are_not_replaced_by_larger_neighbours(name, latitude, longitude):
+>       assert towns.nearest_town(latitude, longitude)['town'] == name
+
+tests/test_towns.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 45.12889, longitude = 19.22639
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+_ test_small_municipal_seats_are_not_replaced_by_larger_neighbours[vrnjacka banja-43.62725-20.89634] _
+
+name = 'vrnjacka banja', latitude = 43.62725, longitude = 20.89634
+
+    @pytest.mark.parametrize('name,latitude,longitude', [
+        ('paracin',43.86083,21.40778), ('sid',45.12889,19.22639), ('vrnjacka banja',43.62725,20.89634),
+    ])
+    def test_small_municipal_seats_are_not_replaced_by_larger_neighbours(name, latitude, longitude):
+>       assert towns.nearest_town(latitude, longitude)['town'] == name
+
+tests/test_towns.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 43.62725, longitude = 20.89634
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+________ test_distance_cutoff_uses_full_precision_and_includes_boundary ________
+
+    def test_distance_cutoff_uses_full_precision_and_includes_boundary():
+        centres=[centre(1,'origin')]
+        latitude=math.degrees(15/6371.0088)
+>       assert towns.nearest_town(latitude,0,centres=centres)['town']=='origin'
+
+tests/test_towns.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 0.1348980545586807, longitude = 0
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+__________ test_equal_distance_tie_does_not_depend_on_reference_order __________
+
+    def test_equal_distance_tie_does_not_depend_on_reference_order():
+        a,b=centre(9,'alpha'),centre(3,'beta')
+>       assert towns.nearest_town(0,0,centres=[a,b])['town']=='beta'
+
+tests/test_towns.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 0, longitude = 0
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+____________ test_distance_handles_longitude_wrap_and_decimal_input ____________
+
+    def test_distance_handles_longitude_wrap_and_decimal_input():
+>       result=towns.nearest_town(Decimal('0'),Decimal('-179.99'),centres=[centre(1,'island',0,179.99)])
+
+tests/test_towns.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = Decimal('0'), longitude = Decimal('-179.99')
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+______________ test_bad_coordinates_cannot_choose_a_town[None-20] ______________
+
+lat = None, lon = 20
+
+    @pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+    def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+>       assert towns.nearest_town(lat,lon) is None
+
+tests/test_towns.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = None, longitude = 20
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+______________ test_bad_coordinates_cannot_choose_a_town[True-20] ______________
+
+lat = True, lon = 20
+
+    @pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+    def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+>       assert towns.nearest_town(lat,lon) is None
+
+tests/test_towns.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = True, longitude = 20
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+______________ test_bad_coordinates_cannot_choose_a_town[44.8-20] ______________
+
+lat = '44.8', lon = 20
+
+    @pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+    def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+>       assert towns.nearest_town(lat,lon) is None
+
+tests/test_towns.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = '44.8', longitude = 20
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+______________ test_bad_coordinates_cannot_choose_a_town[nan-20] _______________
+
+lat = nan, lon = 20
+
+    @pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+    def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+>       assert towns.nearest_town(lat,lon) is None
+
+tests/test_towns.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = nan, longitude = 20
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+______________ test_bad_coordinates_cannot_choose_a_town[44-inf] _______________
+
+lat = 44, lon = inf
+
+    @pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+    def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+>       assert towns.nearest_town(lat,lon) is None
+
+tests/test_towns.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 44, longitude = inf
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+_______________ test_bad_coordinates_cannot_choose_a_town[91-0] ________________
+
+lat = 91, lon = 0
+
+    @pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+    def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+>       assert towns.nearest_town(lat,lon) is None
+
+tests/test_towns.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 91, longitude = 0
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+______________ test_bad_coordinates_cannot_choose_a_town[0--181] _______________
+
+lat = 0, lon = -181
+
+    @pytest.mark.parametrize('lat,lon', [(None,20),(True,20),('44.8',20),(float('nan'),20),(44,float('inf')),(91,0),(0,-181)])
+    def test_bad_coordinates_cannot_choose_a_town(lat,lon):
+>       assert towns.nearest_town(lat,lon) is None
+
+tests/test_towns.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 0, longitude = -181
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+____________________ test_empty_reference_produces_no_guess ____________________
+
+    def test_empty_reference_produces_no_guess():
+>       assert towns.nearest_town(44,20,centres=[]) is None
+
+tests/test_towns.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+latitude = 44, longitude = 20
+
+    def nearest_town(latitude, longitude, *, centres=None, max_distance_km=15):
+>       raise NotImplementedError('Nearest-town resolution is not implemented')
+E       NotImplementedError: Nearest-town resolution is not implemented
+
+functions/towns.py:42: NotImplementedError
+________ test_usable_text_has_priority_even_if_another_centre_is_closer ________
+
+    def test_usable_text_has_priority_even_if_another_centre_is_closer():
+>       result=towns.resolve_town('  Novi Sad ',45.04816,20.08165)
+
+tests/test_towns.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '  Novi Sad ', latitude = 45.04816, longitude = 20.08165
+
+    def resolve_town(text, latitude=None, longitude=None):
+>       raise NotImplementedError('Town provenance is not implemented')
+E       NotImplementedError: Town provenance is not implemented
+
+functions/towns.py:46: NotImplementedError
+_______________ test_unknown_small_village_text_is_not_discarded _______________
+
+    def test_unknown_small_village_text_is_not_discarded():
+>       result=towns.resolve_town('My Village',44.80401,20.46513)
+
+tests/test_towns.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'My Village', latitude = 44.80401, longitude = 20.46513
+
+    def resolve_town(text, latitude=None, longitude=None):
+>       raise NotImplementedError('Town provenance is not implemented')
+E       NotImplementedError: Town provenance is not implemented
+
+functions/towns.py:46: NotImplementedError
+__________ test_missing_text_uses_coordinates_and_exposes_its_origin ___________
+
+    def test_missing_text_uses_coordinates_and_exposes_its_origin():
+>       result=towns.resolve_town(None,43.86083,21.40778)
+
+tests/test_towns.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = None, latitude = 43.86083, longitude = 21.40778
+
+    def resolve_town(text, latitude=None, longitude=None):
+>       raise NotImplementedError('Town provenance is not implemented')
+E       NotImplementedError: Town provenance is not implemented
+
+functions/towns.py:46: NotImplementedError
+____________ test_remote_unknown_is_not_guessed_or_set_by_postcode _____________
+
+    def test_remote_unknown_is_not_guessed_or_set_by_postcode():
+>       assert towns.resolve_town(None,0,0)=={'town':None,'townLabel':None,'townSource':'unknown','townDistanceKm':None}
+
+tests/test_towns.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = None, latitude = 0, longitude = 0
+
+    def resolve_town(text, latitude=None, longitude=None):
+>       raise NotImplementedError('Town provenance is not implemented')
+E       NotImplementedError: Town provenance is not implemented
+
+functions/towns.py:46: NotImplementedError
+________ test_bare_palilula_uses_coordinates[44.80401-20.46513-beograd] ________
+
+latitude = 44.80401, longitude = 20.46513, key = 'beograd'
+
+    @pytest.mark.parametrize('latitude,longitude,key', [(44.80401,20.46513,'beograd'),(43.32472,21.90333,'nis')])
+    def test_bare_palilula_uses_coordinates(latitude,longitude,key):
+>       result=towns.resolve_town('Palilula Urban Municipality',latitude,longitude)
+
+tests/test_towns.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'Palilula Urban Municipality', latitude = 44.80401, longitude = 20.46513
+
+    def resolve_town(text, latitude=None, longitude=None):
+>       raise NotImplementedError('Town provenance is not implemented')
+E       NotImplementedError: Town provenance is not implemented
+
+functions/towns.py:46: NotImplementedError
+__________ test_bare_palilula_uses_coordinates[43.32472-21.90333-nis] __________
+
+latitude = 43.32472, longitude = 21.90333, key = 'nis'
+
+    @pytest.mark.parametrize('latitude,longitude,key', [(44.80401,20.46513,'beograd'),(43.32472,21.90333,'nis')])
+    def test_bare_palilula_uses_coordinates(latitude,longitude,key):
+>       result=towns.resolve_town('Palilula Urban Municipality',latitude,longitude)
+
+tests/test_towns.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'Palilula Urban Municipality', latitude = 43.32472, longitude = 21.90333
+
+    def resolve_town(text, latitude=None, longitude=None):
+>       raise NotImplementedError('Town provenance is not implemented')
+E       NotImplementedError: Town provenance is not implemented
+
+functions/towns.py:46: NotImplementedError
+__________ test_palilula_without_nearby_coordinates_stays_unresolved ___________
+
+    def test_palilula_without_nearby_coordinates_stays_unresolved():
+        assert towns.normalize_town('Palilula')=='palilula'
+>       assert towns.resolve_town('Palilula')['town'] is None
+
+tests/test_towns.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'Palilula', latitude = None, longitude = None
+
+    def resolve_town(text, latitude=None, longitude=None):
+>       raise NotImplementedError('Town provenance is not implemented')
+E       NotImplementedError: Town provenance is not implemented
+
+functions/towns.py:46: NotImplementedError
+_________________ test_reference_has_no_separate_suburb_cities _________________
+
+    def test_reference_has_no_separate_suburb_cities():
+>       keys={c['key'] for c in towns.reference_centres()}
+
+tests/test_towns.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def reference_centres():
+>       raise NotImplementedError('Municipal reference is not implemented')
+E       NotImplementedError: Municipal reference is not implemented
+
+functions/towns.py:38: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_charger_data.py::test_converter_preserves_raw_town_and_distinguishes_connectors_from_places
+FAILED tests/test_charger_data.py::test_connector_count_requires_complete_valid_quantities[quantities0-6]
+FAILED tests/test_charger_data.py::test_connector_count_requires_complete_valid_quantities[quantities1-0]
+FAILED tests/test_charger_data.py::test_connector_count_requires_complete_valid_quantities[quantities2-None]
+FAILED tests/test_charger_data.py::test_connector_count_requires_complete_valid_quantities[quantities3-None]
+FAILED tests/test_charger_data.py::test_connector_count_requires_complete_valid_quantities[quantities4-None]
+FAILED tests/test_charger_data.py::test_connector_count_requires_complete_valid_quantities[quantities5-None]
+FAILED tests/test_charger_data.py::test_connector_count_requires_complete_valid_quantities[quantities6-None]
+FAILED tests/test_charger_data.py::test_missing_optionals_are_explicit_nulls_not_fake_values
+FAILED tests/test_charger_data.py::test_coordinate_town_and_distance_are_serializable_without_float
+FAILED tests/test_charger_data.py::test_unknown_town_does_not_create_empty_index_attribute
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[None]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[True]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[False]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[0]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[-1]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[1.5]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[abc]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[identifier7]
+FAILED tests/test_charger_data.py::test_invalid_id_is_reported_as_value_error[identifier8]
+FAILED tests/test_charger_data.py::test_numeric_string_id_is_canonicalized - ...
+FAILED tests/test_charger_data.py::test_bad_coordinates_are_rejected_without_fabricating_a_location[None-20]
+FAILED tests/test_charger_data.py::test_bad_coordinates_are_rejected_without_fabricating_a_location[True-20]
+FAILED tests/test_charger_data.py::test_bad_coordinates_are_rejected_without_fabricating_a_location[44.8-20]
+FAILED tests/test_charger_data.py::test_bad_coordinates_are_rejected_without_fabricating_a_location[91-20]
+FAILED tests/test_charger_data.py::test_bad_coordinates_are_rejected_without_fabricating_a_location[44-181]
+FAILED tests/test_charger_data.py::test_bad_coordinates_are_rejected_without_fabricating_a_location[nan-20]
+FAILED tests/test_charger_data.py::test_bad_coordinates_are_rejected_without_fabricating_a_location[44-inf]
+FAILED tests/test_charger_data.py::test_malformed_address_is_rejected[None]
+FAILED tests/test_charger_data.py::test_malformed_address_is_rejected[address1]
+FAILED tests/test_charger_data.py::test_malformed_address_is_rejected[1] - No...
+FAILED tests/test_charger_data.py::test_malformed_address_is_rejected[address]
+FAILED tests/test_charger_data.py::test_false_and_zero_are_not_missing - NotI...
+FAILED tests/test_charger_data.py::test_details_are_kept_instead_of_requiring_an_ocm_call
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u0411\u0435\u043e\u0433\u0440\u0430\u0434-beograd]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Belgrade-beograd]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[  Novi   Sad -novi sad]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u041d\u043e\u0432\u0438 \u0421\u0430\u0434-novi sad]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Ni\u0161-nis]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u041d\u0418\u0428-nis]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u010ca\u010dak-cacak]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u0427\u0430\u0447\u0430\u043a-cacak]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[C\u030cac\u030cak-cacak]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[In\u0111ija-indjija]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Indija-indjija]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u0418\u043d\u0452\u0438\u0458\u0430-indjija]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Novi Sad Municipality-novi sad]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u0413\u0440\u0430\u0434\u0441\u043a\u0430 \u043e\u043f\u0448\u0442\u0438\u043d\u0430 \u0413\u0440\u043e\u0446\u043a\u0430-beograd]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Srem\u010dica-beograd]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Futog-novi sad]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Petrovaradin-novi sad]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Nova Pazova-stara pazova]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u0412\u0440\u0430\u045a\u0441\u043a\u0430 \u0411\u0430\u045a\u0430-vranje]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Sevojno-uzice]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Kostolac-pozarevac]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[\u0428\u0430\u0448\u0438\u043d\u0446\u0438-sremska mitrovica]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Stari grad-beograd]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[123-]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[N/A-]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[Unknown-]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[--]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[?-]
+FAILED tests/test_towns.py::test_normalize_town_handles_realistic_input[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Barajevo]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Vo\u017edovac]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Vra\u010dar]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Grocka]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Zvezdara]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Zemun]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Lazarevac]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Mladenovac]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Novi Beograd]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Obrenovac]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Rakovica]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Savski venac]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Sopot]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Stari grad]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Sur\u010din]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u010cukarica]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0411\u0430\u0440\u0430\u0458\u0435\u0432\u043e]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0412\u043e\u0436\u0434\u043e\u0432\u0430\u0446]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0412\u0440\u0430\u0447\u0430\u0440]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0413\u0440\u043e\u0446\u043a\u0430]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0417\u0432\u0435\u0437\u0434\u0430\u0440\u0430]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0417\u0435\u043c\u0443\u043d]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u041b\u0430\u0437\u0430\u0440\u0435\u0432\u0430\u0446]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u041c\u043b\u0430\u0434\u0435\u043d\u043e\u0432\u0430\u0446]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u041d\u043e\u0432\u0438 \u0411\u0435\u043e\u0433\u0440\u0430\u0434]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u041e\u0431\u0440\u0435\u043d\u043e\u0432\u0430\u0446]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0420\u0430\u043a\u043e\u0432\u0438\u0446\u0430]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0421\u0430\u0432\u0441\u043a\u0438 \u0432\u0435\u043d\u0430\u0446]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0421\u043e\u043f\u043e\u0442]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0421\u0442\u0430\u0440\u0438 \u0433\u0440\u0430\u0434]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0421\u0443\u0440\u0447\u0438\u043d]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[\u0427\u0443\u043a\u0430\u0440\u0438\u0446\u0430]
+FAILED tests/test_towns.py::test_belgrade_municipalities_share_one_key[Palilula (Beograd)]
+FAILED tests/test_towns.py::test_nis_municipalities_share_one_key[\u0413\u0440\u0430\u0434\u0441\u043a\u0430 \u043e\u043f\u0448\u0442\u0438\u043d\u0430 \u0426\u0440\u0432\u0435\u043d\u0438 \u041a\u0440\u0441\u0442]
+FAILED tests/test_towns.py::test_nis_municipalities_share_one_key[Medijana]
+FAILED tests/test_towns.py::test_nis_municipalities_share_one_key[Pantelej]
+FAILED tests/test_towns.py::test_nis_municipalities_share_one_key[Ni\u0161ka Banja]
+FAILED tests/test_towns.py::test_nis_municipalities_share_one_key[\u041f\u0430\u043b\u0438\u043b\u0443\u043b\u0430 (\u041d\u0438\u0448)]
+FAILED tests/test_towns.py::test_small_municipal_seats_are_not_replaced_by_larger_neighbours[paracin-43.86083-21.40778]
+FAILED tests/test_towns.py::test_small_municipal_seats_are_not_replaced_by_larger_neighbours[sid-45.12889-19.22639]
+FAILED tests/test_towns.py::test_small_municipal_seats_are_not_replaced_by_larger_neighbours[vrnjacka banja-43.62725-20.89634]
+FAILED tests/test_towns.py::test_distance_cutoff_uses_full_precision_and_includes_boundary
+FAILED tests/test_towns.py::test_equal_distance_tie_does_not_depend_on_reference_order
+FAILED tests/test_towns.py::test_distance_handles_longitude_wrap_and_decimal_input
+FAILED tests/test_towns.py::test_bad_coordinates_cannot_choose_a_town[None-20]
+FAILED tests/test_towns.py::test_bad_coordinates_cannot_choose_a_town[True-20]
+FAILED tests/test_towns.py::test_bad_coordinates_cannot_choose_a_town[44.8-20]
+FAILED tests/test_towns.py::test_bad_coordinates_cannot_choose_a_town[nan-20]
+FAILED tests/test_towns.py::test_bad_coordinates_cannot_choose_a_town[44-inf]
+FAILED tests/test_towns.py::test_bad_coordinates_cannot_choose_a_town[91-0]
+FAILED tests/test_towns.py::test_bad_coordinates_cannot_choose_a_town[0--181]
+FAILED tests/test_towns.py::test_empty_reference_produces_no_guess - NotImple...
+FAILED tests/test_towns.py::test_usable_text_has_priority_even_if_another_centre_is_closer
+FAILED tests/test_towns.py::test_unknown_small_village_text_is_not_discarded
+FAILED tests/test_towns.py::test_missing_text_uses_coordinates_and_exposes_its_origin
+FAILED tests/test_towns.py::test_remote_unknown_is_not_guessed_or_set_by_postcode
+FAILED tests/test_towns.py::test_bare_palilula_uses_coordinates[44.80401-20.46513-beograd]
+FAILED tests/test_towns.py::test_bare_palilula_uses_coordinates[43.32472-21.90333-nis]
+FAILED tests/test_towns.py::test_palilula_without_nearby_coordinates_stays_unresolved
+FAILED tests/test_towns.py::test_reference_has_no_separate_suburb_cities - No...
+======================== 123 failed, 8 passed in 0.54s =========================
+
+
+exit=1

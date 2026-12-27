@@ -1,0 +1,4 @@
+UTC: 2026-12-26T22:23:11.913907+00:00
+Command: ['git', 'diff', '--cached', '--check', '--', '.', ':!work/evidence/**']
+
+exit=0

@@ -1,0 +1,10 @@
+UTC: 2026-12-26T22:13:55.683207+00:00
+Command: ['docker', 'compose', '--profile', 'test', 'run', '--rm', '-v', '/home/petar/Desktop/ev_punjaci/work/evidence/2026-12-26-24-geography-snapshot.json:/tmp/ocm.json:ro', 'test', 'python', '-c', 'import json; from collections import Counter; from functions.charger_data import to_item; from functions.towns import nearest_town,normalize_town\nrows=json.load(open("/tmp/ocm.json"))["records"]; converted=[to_item({"ID":r["id"],"AddressInfo":{"Title":r["title"],"Town":r["town"],"Latitude":r["latitude"],"Longitude":r["longitude"]}}) for r in rows]\nprint("Converted recorded locations:",len(converted)); print("Origins:",dict(Counter(r["townSource"] for r in converted))); print("Unknown:",[r["chargerId"] for r in converted if "town" not in r]); mismatches=[]\nfor original,item in zip(rows,converted):\n if original["town"]:\n  near=nearest_town(original["latitude"],original["longitude"])\n  if near and near["town"]!=item.get("town"):mismatches.append({"id":item["chargerId"],"rawTown":original["town"],"storedTown":item.get("town"),"nearest":near["town"]})\nprint("Text/nearest differences:",json.dumps(mismatches,ensure_ascii=False)); assert len(converted)==128; assert sum("town" not in r for r in converted)==2; assert {r["chargerId"] for r in converted if "town" not in r}=={"175794","175795"}']
+ Container hello-lambda-test-run-6a25ad2f41de Creating 
+ Container hello-lambda-test-run-6a25ad2f41de Created 
+Converted recorded locations: 128
+Origins: {'text': 57, 'coordinates': 69, 'unknown': 2}
+Unknown: ['175795', '175794']
+Text/nearest differences: [{"id": "512681", "rawTown": "Šašinci", "storedTown": "sremska mitrovica", "nearest": "ruma"}, {"id": "210550", "rawTown": "Novi Sad", "storedTown": "novi sad", "nearest": "indjija"}]
+
+exit=0
