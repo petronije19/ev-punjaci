@@ -84,3 +84,8 @@ Provereno: 119 RED reproduces zoom controls covering the popup heading; popup pa
 120 exit1: pokušaj popup z-index850 nije pomogao jer Leaflet map-pane pravi roditeljski stacking context. Prethodna pretpostavka da je CSS sloj dovoljan nije potvrđena. Uklonjen taj pokušaj; rezervisan prostor za zoom pomoću autoPanPaddingTopLeft i odgovarajuće maksimalne širine/visine. Test119 ostao identičan. 121 ciljana provera/slike.
 
 131: klaster prelazi uz map zoom animaciju privremeno predstavljali stare i noveID istovremeno; fade starog popup-a ostavljao2article, a izbor samo vidljivog pojedinačnog markera nije radio kad su svi grupisani. Produkcija isključuje zoom/fade/marker animacije, testovi otvaraju isti APIID kroz grupu. Podaci/očekivaniID ostali isti;132 ciljani dokaz.
+
+## Ispravka runtime dokaza
+137 otkrio da MiniStack kontejner postavlja PYTHONOPTIMIZE=2: HTTP404 se ispisao ali assert nije izvršen i exit bio0. Agent ranije nije proverio Python režim; raniji runtime probe exit0 nije dokaz izvršenih assert-a. Unit testovi su u posebnom Python test kontejneru, browser/Node nisu pogođeni. Dodata rana if not __debug__ zaštita svim probe skriptama i PYTHONOPTIMIZE=0 u trajni proveri.sh.137b stvarni API RED,138 ponavlja prethodne runtime provere sa uključenim tvrdnjama. Stari logovi ostali nepromenjeni.
+
+142 exit1:207Python/49Node i79/80browser. Telefon, kontrolisana3poklopljenaID: posle prethodnihpopupova marker903 prekriven Leaflet atribucijom; trace čuva intercepts pointer events. Donji autopan prostor nije pokrivao visinu drugih spiderfy markera. Zadržan levi prostorza zoom, smanjen nepotreban gornji, donji povećan130 i contentmaxHeight smanjen da obe margine stanu. Isti klaster test129hash, nema promeneočekivanja.143ciljani prolaz sledi.

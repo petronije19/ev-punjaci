@@ -20,3 +20,6 @@ Vrati ozbiljnost,file:line,reprodukciju,uticaj i najmanjuispravku. Navedi šta s
 Petar još nije proverio ovu fazu i ona se ne spaja u main bez njegove provere.
 ```
 Ovaj prompt nije izvršen u našem okruženju.
+
+## Pregled faze6 — spreman prompt, nije izvršen
+Pregledaj diff main...feature/stage-six i projekat.pdf odeljke2/3. Navedi tačno koje fajlove si čitao i da li si išta pokretao. Proveri all=true Scan paginaciju/unknown towns i ograničenuIAM; cluster1.5.3 SRI/MIT, brojač i pojedinačni pristup istimkoordinatama; GetItem200/400/404, posebnuulogu bezključa, native dialog tastaturu, textContent/httpURL, N/A/0/Ne. Posebno proveri PYTHONOPTIMIZE=0 i guard protiv uklonjenihassert-a, ne oslanjaj se na stareexit0 probe pre138. Pročitaj RED124b/130/136/137b i GREEN126/134/138/140/142, uključujući novu granu i prilagođavanje isključivo rasporeda testova. Zahtevaj dokaze, bez pretpostavke da čitanje koda znači prolaz. Prioritet, file:line, reprodukcija, najmanja ispravka. Start/README konačna proba ostaje7. Ne menjaj kod niti istoriju.

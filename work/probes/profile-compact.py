@@ -1,4 +1,8 @@
 """Measure OCM representations without printing or saving credentials."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import json
 import pathlib
 import urllib.parse

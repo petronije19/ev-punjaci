@@ -1,4 +1,8 @@
 """Repeat the course pagination trap on an owned disposable table."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import sys
 import types
 

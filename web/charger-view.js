@@ -29,12 +29,19 @@ export function safeProviderUrl(value) {
   }
 }
 
-export function popupFor(charger) {
+export function popupFor(charger, onDetails) {
   const popup = document.createElement("article");
   popup.className = "charger-popup";
   const title = document.createElement("h3");
   title.textContent = valueLabel(charger.title);
   popup.append(title);
+  if (onDetails) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Više detalja";
+    button.addEventListener("click", () => onDetails(charger.chargerId));
+    popup.append(button);
+  }
   const details = document.createElement("dl");
   const fields = [
     ["Adresa", valueLabel(charger.addressLine1)],
@@ -89,4 +96,54 @@ export function lightningIcon() {
   path.setAttribute("fill", "currentColor");
   svg.append(path);
   return svg;
+}
+
+export function connectionFields(connection) {
+  return [
+    ["Tip konektora", valueLabel(connection.type)],
+    ["Snaga", connection.powerKw === null || connection.powerKw === undefined
+      ? "N/A" : `${valueLabel(connection.powerKw)} kW`],
+    ["Količina", valueLabel(connection.quantity)],
+  ];
+}
+
+function appendFields(parent, fields) {
+  const list = document.createElement("dl");
+  for (const [label, value] of fields) {
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    list.append(term, description);
+  }
+  parent.append(list);
+}
+
+export function detailsFor(charger) {
+  const content = popupFor(charger);
+  appendFields(content, [
+    ["Cena", valueLabel(charger.usageCost)],
+    ["Licenca izvora", valueLabel(charger.dataProviderLicense)],
+  ]);
+  const connections = Array.isArray(charger.connections) ? charger.connections : [];
+  const heading = document.createElement("h3");
+  heading.textContent = "Priključci";
+  content.append(heading);
+  if (!connections.length) {
+    const missing = document.createElement("p");
+    missing.textContent = "N/A";
+    content.append(missing);
+  }
+  connections.forEach((connection, index) => {
+    const section = document.createElement("section");
+    const name = `Priključak ${index + 1}`;
+    section.setAttribute("role", "group");
+    section.setAttribute("aria-label", name);
+    const title = document.createElement("h4");
+    title.textContent = name;
+    section.append(title);
+    appendFields(section, connectionFields(connection));
+    content.append(section);
+  });
+  return content;
 }

@@ -16,10 +16,11 @@ bash pokreni.sh
 docker compose --profile test build test
 docker compose --profile test run --rm test
 ./bin/npm test
-docker compose exec -T ministack python - 60 < work/probes/check-sync-runtime.py
-docker compose exec -T ministack python - < work/probes/check-permissions.py
-docker compose exec -T ministack python - < work/probes/check-api-runtime.py
-docker compose exec -T ministack python - < work/probes/check-website-runtime.py
+docker compose exec -T -e PYTHONOPTIMIZE=0 ministack python - 60 < work/probes/check-sync-runtime.py
+docker compose exec -T -e PYTHONOPTIMIZE=0 ministack python - < work/probes/check-permissions.py
+docker compose exec -T -e PYTHONOPTIMIZE=0 ministack python - < work/probes/check-api-runtime.py
+docker compose exec -T -e PYTHONOPTIMIZE=0 ministack python - < work/probes/check-website-runtime.py
+docker compose exec -T -e PYTHONOPTIMIZE=0 ministack python - < work/probes/check-details-runtime.py
 bash scripts/e2e.sh
 bash scripts/check-no-secrets.sh
 echo 'Sve provere su prošle.'

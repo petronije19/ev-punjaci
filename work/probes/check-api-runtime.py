@@ -1,4 +1,8 @@
 """Check the deployed HTTP API through its real MiniStack host routing."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import hashlib
 import json
 import urllib.error

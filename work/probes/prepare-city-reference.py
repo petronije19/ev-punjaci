@@ -1,4 +1,8 @@
 """Research data preparation only; application implementation has not begun."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import hashlib
 import json
 import zipfile

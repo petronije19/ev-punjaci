@@ -116,3 +116,10 @@ Cela Srbija commit243ef11 / PR8 spojena samo feature/stage-six d5c07a5. Merenje1
 Klasteri130 RED;131 prvi GREEN pokušaj zapravoexit1, očuvan.132 ciljani prolaz proveriti. Adaptacije starih testova isključivo za grupisani raspored: mapIds uključuje članove vidljivih grupa i čuva isto poređenje sa svimAPIID; popup otvara prviAPIID prekoUIgrupe umesto pretpostavke da uvek ima samostalni marker. Nema skip/retries, niti izmene očekivanih podataka.
 
 134 exit0:195Python/46Node/72Playwright + stvarniAPI/IAM i sva nova hash poređenja/tajne. Grupisanje završeno, commit/push/merge samo feature/stage-six.
+
+## Ispravka runtime dokaza
+137 otkrio da MiniStack kontejner postavlja PYTHONOPTIMIZE=2: HTTP404 se ispisao ali assert nije izvršen i exit bio0. Agent ranije nije proverio Python režim; raniji runtime probe exit0 nije dokaz izvršenih assert-a. Unit testovi su u posebnom Python test kontejneru, browser/Node nisu pogođeni. Dodata rana if not __debug__ zaštita svim probe skriptama i PYTHONOPTIMIZE=0 u trajni proveri.sh.137b stvarni API RED,138 ponavlja prethodne runtime provere sa uključenim tvrdnjama. Stari logovi ostali nepromenjeni.
+
+142 nijeGREEN:exit1 zbog telefonskog spiderfy marker/attribution preklopa;207/49unit i79/80browser. Ispravlja se samo Leafletpopup padding/maxHeight. Sve runtimeprovere saassertenabled prošle; sada143ciljano,144konačno ponavljanje zbog konkretne greške, ne radi prikrivanja pada.
+
+144 exit0:80Playwright + svi runtimeassertenabled API/IAM/S3/rate60/concurrency1, hash129/133/135 i tajne.143slike pregledane desktop/telefon/popup;144novi završni set sačuvan.142Python207/Node49 validno prošli i tajkodnije menjan nakon142.145novi zbirni hashmanifest; razlike starihtesthash samo odobren novi APIugovor alltrue i rasporedgrupisanja; sačuvani prethodni manifesti. Faza6 spremna zaproveru, nema faze7.

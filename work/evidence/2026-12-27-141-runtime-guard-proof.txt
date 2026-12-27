@@ -1,0 +1,8 @@
+UTC=2026-12-27T22:31:09.265385+00:00
+command=['bash', '-c', 'set +e; docker compose exec -T -e PYTHONOPTIMIZE=2 ministack python - < work/probes/check-permissions.py; code=$?; echo "optimized_probe_exit=$code expected=1"; test "$code" = 1']
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+RuntimeError: Runtime checks require PYTHONOPTIMIZE=0
+optimized_probe_exit=1 expected=1
+
+exit=0

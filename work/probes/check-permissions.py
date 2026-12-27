@@ -1,4 +1,8 @@
 """Inspect effective deployed role documents without dumping environments."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 import json
 
 import boto3
@@ -17,12 +21,10 @@ for name, expected in (
                       'dynamodb:BatchWriteItem': {table['TableArn']}}),
     ('getChargers', {'dynamodb:Query': {table['TableArn'] + '/index/TownIndex'},
                      'dynamodb:Scan': {table['TableArn']}}),
+    ('getCharger', {'dynamodb:GetItem': {table['TableArn']}}),
 ):
-    try:
-        config = client.get_function_configuration(
-            FunctionName='ev-chargers-local-' + name)
-    except client.exceptions.ResourceNotFoundException:
-        continue
+    config = client.get_function_configuration(
+        FunctionName='ev-chargers-local-' + name)
     role = config['Role'].split('/')[-1]
     grants = {}
     policies = iam.list_role_policies(RoleName=role)['PolicyNames']
@@ -44,6 +46,5 @@ for name, expected in (
     assert not iam.list_attached_role_policies(RoleName=role)['AttachedPolicies']
     print(name, 'DynamoDB grants', grants)
     print(name, 'hasOCMKey', 'OCM_API_KEY' in config['Environment']['Variables'])
-    if name == 'getChargers':
-        assert 'OCM_API_KEY' not in config['Environment']['Variables']
+    assert ('OCM_API_KEY' in config['Environment']['Variables']) == (name == 'syncChargers')
 print('policy configuration verified; not a real-AWS IAM enforcement test')

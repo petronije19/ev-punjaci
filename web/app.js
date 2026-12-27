@@ -1,4 +1,4 @@
-import { countMessage, popupFor, valueLabel, lightningIcon } from "./charger-view.js";
+import { countMessage, popupFor, valueLabel, lightningIcon, detailsFor } from "./charger-view.js";
 
 const API_URL = new URLSearchParams(location.search).get("api");
 const SERBIA_CENTER = [44.0165, 21.0059];
@@ -39,6 +39,47 @@ if (!window.L || !L.markerClusterGroup) {
     },
   }).addTo(map);
 
+  const dialog = document.querySelector("#charger-details");
+  const detailStatus = document.querySelector("#details-status");
+  const detailContent = document.querySelector("#details-content");
+  let latestDetail = 0;
+  let detailController;
+
+  dialog.addEventListener("close", () => {
+    latestDetail++;
+    detailController?.abort();
+  });
+
+  async function showDetails(id) {
+    const request = ++latestDetail;
+    detailController?.abort();
+    const controller = new AbortController();
+    detailController = controller;
+    const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    detailContent.replaceChildren();
+    detailStatus.textContent = "Učitavanje detalja…";
+    if (!dialog.open) dialog.showModal();
+    try {
+      const url = `${API_URL.replace(/\/$/, "")}/chargers/${encodeURIComponent(id)}`;
+      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+      const data = await response.json();
+      if (request !== latestDetail) return;
+      if (!response.ok) {
+        detailStatus.textContent = response.status === 404
+          ? "Punjač nije pronađen. Osvežite pretragu."
+          : "Detalji nisu dostupni. Pokušajte ponovo.";
+        return;
+      }
+      if (!data.charger || typeof data.charger !== "object") throw new Error("Invalid detail response");
+      detailContent.replaceChildren(detailsFor(data.charger));
+      detailStatus.textContent = "Detalji su učitani.";
+    } catch {
+      if (request === latestDetail) detailStatus.textContent = "Detalji nisu dostupni. Pokušajte ponovo.";
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   function showChargers(data) {
     markers.clearLayers();
     for (const charger of data.chargers) {
@@ -51,10 +92,10 @@ if (!window.L || !L.markerClusterGroup) {
       });
       const marker = L.marker([charger.latitude, charger.longitude], {
         icon, title: valueLabel(charger.title), keyboard: true, chargerId: charger.chargerId,
-      }).bindPopup(popupFor(charger), {
+      }).bindPopup(popupFor(charger, showDetails), {
         maxWidth: Math.min(310, map.getSize().x - 110), minWidth: 220,
-        autoPanPaddingTopLeft: [65, 100], autoPanPaddingBottomRight: [10, 10],
-        maxHeight: Math.max(120, Math.min(440, map.getSize().y - 150)),
+        autoPanPaddingTopLeft: [65, 15], autoPanPaddingBottomRight: [20, 130],
+        maxHeight: Math.max(120, Math.min(440, map.getSize().y - 220)),
       });
       // Clustered children receive a DOM element only when they become visible.
       marker.on("add", () => {

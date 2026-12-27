@@ -1,4 +1,8 @@
 """Measure shared coordinates without changing the national cache."""
+
+if not __debug__:
+    raise RuntimeError("Runtime checks require PYTHONOPTIMIZE=0")
+
 from collections import defaultdict
 import json
 
