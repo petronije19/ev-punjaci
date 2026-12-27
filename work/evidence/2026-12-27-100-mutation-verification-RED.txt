@@ -1,0 +1,59 @@
+UTC=2026-12-27T17:21:11.674737+00:00
+command=['bash', 'scripts/e2e.sh', '--project=racunar', '--grep', 'controlled missing data']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-f318cc83aa19 Creating 
+ Container hello-lambda-e2e-run-f318cc83aa19 Created 
+
+Running 1 test using 1 worker
+
+  ✘  1 [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (5.5s)
+
+
+  1) [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('article').getByText('Verifikovan', { exact: true }).locator('+ dd')
+    Expected: "Ne"
+    Received: "N/A"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('article').getByText('Verifikovan', { exact: true }).locator('+ dd') with timeout 5000ms
+      - waiting for getByRole('article').getByText('Verifikovan', { exact: true }).locator('+ dd')
+        14 × locator resolved to <dd>N/A</dd>
+           - unexpected value "N/A"
+
+
+       at helpers.js:83
+
+      81 | export async function expectField(article, name, value) {
+      82 |   // Description-list terms have no implicit accessible name; keep scope in the article.
+    > 83 |   await expect(article.getByText(name, { exact: true }).locator("+ dd")).toHaveText(value);
+         |                                                                          ^
+      84 | }
+      85 |
+        at expectField (/app/e2e/helpers.js:83:74)
+        at /app/e2e/controlled.spec.js:17:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-182114-940356633/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-182114-940356633/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-182114-940356633/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-182114-940356633/controlled-controlled-miss-6956f--and-hostile-HTML-stay-safe-racunar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe 
+
+
+exit=1

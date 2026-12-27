@@ -1,0 +1,56 @@
+UTC=2026-12-27T17:21:28.989415+00:00
+command=['bash', 'scripts/e2e.sh', '--project=racunar', '--grep', 'controlled slow older']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-89e3bcfd07c2 Creating 
+ Container hello-lambda-e2e-run-89e3bcfd07c2 Created 
+
+Running 1 test using 1 worker
+
+  ✘  1 [racunar] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (5.5s)
+
+
+  1) [racunar] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('heading', { name: /^Rezultati za:/ })
+    Expected: "Rezultati za: Novi grad"
+    Received: "Rezultati za: Stari grad"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { name: /^Rezultati za:/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: /^Rezultati za:/ })
+        14 × locator resolved to <h2 id="result-title">Rezultati za: Stari grad</h2>
+           - unexpected value "Rezultati za: Stari grad"
+
+
+      60 |   // Observe the next browser render after the released response has finished.
+      61 |   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+    > 62 |   await expect(heading(page)).toHaveText("Rezultati za: Novi grad");
+         |                               ^
+      63 | });
+      64 |
+        at /app/e2e/controlled.spec.js:62:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/20261227-182132-254214677/controlled-controlled-slow-283f9-ot-overwrite-a-newer-result-racunar/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/20261227-182132-254214677/controlled-controlled-slow-283f9-ot-overwrite-a-newer-result-racunar/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/20261227-182132-254214677/controlled-controlled-slow-283f9-ot-overwrite-a-newer-result-racunar/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/20261227-182132-254214677/controlled-controlled-slow-283f9-ot-overwrite-a-newer-result-racunar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [racunar] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result 
+
+
+exit=1

@@ -89,3 +89,14 @@ Dodatna provera75 nije prošla: polje je sadržalo Inđija, ali poslati Enterkey
 
 ## Fresh-clone provera — stvarni završetak
 Prvi pokušaj82 (ime planiranoGREEN, stvarni izlazexit1 sačuvan) nije mogao npmci jer je Docker dobio prazan bind izsandbox/tmp. Lockfile je zaista trackovan; nije zamenjen npmci/nova verzija. Probe85iztmpvraća[],86izprojekta vidi fajl. Dodato ignorisanje work/.local, tu je kloniran privatniGitHub feature/charger-map a91de72, ključ kopiran samo uignorisan.env bezispisa.87i88kompletanstartobaexit0,89HEADa91de72ičistGit. Trap uklonio ceo privremeni klon i kopiju ključa. Završni90 proverava188Python/46Node, praviMiniStack/API/S3/CORS i samostalno pokrenuti Chrome, oba browsertesta i stabilne slike;exit0. Student ovo nije proverio, ne predstavljati kao njegovrezultat. Faza7 ostaje završni rehearsal/trajnichecker nakonproširenja; faza5neideumain.
+
+## Playwright korak — sačuvan pre promene rasporeda
+Student180227 završavaexit0 i Petar prijavio laptopcheck. Dokazcommit75b0aed, PR5merge78f9b40 preko REST-a
+nakon odbijenog starogGraphQL merge-a (base ostao main; nije ponovljena greška ciljnegrane).
+Nova feature/playwright-tests; package1.66.0/image1.66.0-noble exact+digest, bez hostinstalacije.
+93dokazuje isti *.localhost origin izbrowserkontejnera deljenimMiniStacknetworknamespace-om.
+95harness outputmountroot EACCES; childoutput/reportpo runID rešio bez promene testova.96i102svih30pass;
+mutacije99HTML/100knownFalse/101stale svaka1fail uztrace/sliku, sourcehash98isti poslevraćanja.
+Novi vizuelni test103/104 čuva pre-izmena računar/telefon i popup. Stari CDP i fazni browsercheckeri uklonjeni,
+postojeći dokazi ostali. Jedna komanda scripts/proveri.sh. Dopuna PDF-a pročitana i izvod2/3u97;
+stara bočna pretraga priznata kao odstupanje. Script/README finalacceptance ostaju za7.

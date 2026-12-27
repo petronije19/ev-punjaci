@@ -1,0 +1,44 @@
+UTC=2026-12-27T17:21:42.994349+00:00
+command=['bash', 'scripts/e2e.sh']
+ Container hello-lambda-ministack-1 Running 
+ Container hello-lambda-ministack-1 Waiting 
+ Container hello-lambda-ministack-1 Healthy 
+ Container hello-lambda-e2e-run-4982d03e7673 Creating 
+ Container hello-lambda-e2e-run-4982d03e7673 Created 
+
+Running 30 tests using 2 workers
+
+  ✓   2 [racunar] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (635ms)
+  ✓   1 [racunar] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (671ms)
+  ✓   3 [racunar] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (459ms)
+  ✓   4 [racunar] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (430ms)
+  ✓   6 [racunar] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (405ms)
+  ✓   5 [racunar] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (560ms)
+  ✓   7 [racunar] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (502ms)
+  ✓   8 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (507ms)
+  ✓   9 [racunar] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (540ms)
+  ✓  10 [racunar] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (449ms)
+  ✓  12 [racunar] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (434ms)
+  ✓  11 [racunar] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (728ms)
+  ✓  13 [racunar] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (438ms)
+  ✓  14 [racunar] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (386ms)
+  ✓  15 [racunar] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (224ms)
+  ✓  16 [telefon] › e2e/controlled.spec.js:4:1 › controlled missing data, zero, Ne and hostile HTML stay safe (595ms)
+  ✓  17 [telefon] › e2e/controlled.spec.js:23:1 › controlled partial connectors and missing verification remain N/A (536ms)
+  ✓  18 [telefon] › e2e/controlled.spec.js:31:1 › controlled HTTP500 shows a clear error without server internals (320ms)
+  ✓  19 [telefon] › e2e/controlled.spec.js:38:1 › controlled slow older response cannot overwrite a newer result (501ms)
+  ✓  20 [telefon] › e2e/real-flow.spec.js:4:1 › default Beograd comes from the real API and map IDs match (469ms)
+  ✓  21 [telefon] › e2e/real-flow.spec.js:17:3 › real search "beograd" with button (592ms)
+  ✓  22 [telefon] › e2e/real-flow.spec.js:17:3 › real search " BEOGRAD " with Enter (520ms)
+  ✓  23 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Београд" with Enter (546ms)
+  ✓  24 [telefon] › e2e/real-flow.spec.js:17:3 › real search "Zemun" with button (540ms)
+  ✓  25 [telefon] › e2e/real-flow.spec.js:17:3 › real search "  Novi   Sad " with Enter (521ms)
+  ✓  27 [telefon] › e2e/real-flow.spec.js:48:1 › Palilula explains the ambiguity instead of a silent zero (493ms)
+  ✓  26 [telefon] › e2e/real-flow.spec.js:30:1 › a real marker click shows every required popup field (861ms)
+  ✓  28 [telefon] › e2e/real-flow.spec.js:56:1 › unknown city shows an explicit empty result (488ms)
+  ✓  29 [telefon] › e2e/real-flow.spec.js:66:1 › footer attribution is visible and controls fit the viewport (427ms)
+  ✓  30 [telefon] › e2e/real-flow.spec.js:76:1 › the real API denies browser reads from a different origin (286ms)
+
+  30 passed (8.8s)
+
+exit=0
