@@ -7,7 +7,7 @@ from functions.responses import json_response
 from functions.towns import normalize_town, resolve_town
 
 LOGGER = logging.getLogger(__name__)
-if not LOGGER.handlers:
+if not LOGGER.hasHandlers():
     LOGGER.addHandler(logging.StreamHandler(sys.stdout))
 
 

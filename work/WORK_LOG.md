@@ -63,3 +63,6 @@ Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.09
 
 ## Faza4 — API i završna granica
 Zasebna feature/chargers-api nakon faze3commit53ceaa3/PR2 (bezmerge). Prvo25testova28RED na praznomhandleru, potom29GREEN=178pass/27hashisti. Querypaginatedhelper/input/Palilula400/unknown200/greške500, zasebnaQueryrola/ključsamosync, CORSGET/samoS3origin. Deploy30lokalni,31/34HTTP29istihBeograd/Cyrillic/Zemun vsScan128;32pravihelper3000svih;33roleprecizne. Zajednička35exit0 proveravafullsuite/hash/60min/cache/API/CORS/tajne. Lokalnipitanja/odgovori nisu Petroveprovere; Claude novekodovenijepregledao. Pripremljenprompt. Bezfrontendkoda,novihbiblioteka ilimergemain. ČekaPetrov40, radstajeposle4.
+
+## Prihvaćene ispravke A
+Pročitan student40 do završnogexit0; Petar prijavio Claude čitanje diff-a bez pokretanja. Nova Python/Node testiranjaRED42/43→GREEN44/45, hash41isti. Bezbedne kategorije HTTP/timeouts/network/JSON, root handlerreuse, publicIDparser i jedan set. Konfiguracioni JShelper validira interval pre Serverlessdeploy-a; invalid0 odbijen46, stvarni1minute/5minutes/60minutes48/50/52,53jedancompletionlog. Privremena proveraprebačenauwork; tasks7 beleži trajni checker/start+concurrencyhook. Slede odobreni commit/popush i PR2,paPR3prema main; bez istorijskeprepravke.

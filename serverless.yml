@@ -1,5 +1,6 @@
 service: ev-chargers
 frameworkVersion: "3"
+# Load the local key without committing it; only sync receives it.
 useDotenv: true
 
 provider:
@@ -9,6 +10,7 @@ provider:
   stage: local
   environment:
     TABLE_NAME: chargers-${sls:stage}
+  # The browser may read responses only from our website origin.
   httpApi:
     cors:
       allowedOrigins:
@@ -28,7 +30,8 @@ plugins:
   - serverless-localstack
 
 custom:
-  syncIntervalMinutes: ${env:SYNC_INTERVAL_MINUTES, '60'}
+  # Resolve singular/plural and reject invalid intervals before any deploy.
+  syncSchedule: ${file(./scripts/sync-schedule.cjs):schedule}
   localstack:
     stages:
       - local
@@ -40,14 +43,17 @@ functions:
     handler: functions/sync_chargers.handler
     timeout: 60
     memorySize: 256
+    # Keep one writer: Scan and replacement are not a database transaction.
     reservedConcurrency: 1
+    # Separate roles keep writes and the OCM key out of the reader.
     role: SyncRole
     environment:
       OCM_API_KEY: ${env:OCM_API_KEY}
     events:
       - schedule:
           name: ev-chargers-local-sync
-          rate: rate(${self:custom.syncIntervalMinutes} minutes)
+          # Default60, defense5; invoke once manually for the first population.
+          rate: ${self:custom.syncSchedule}
 
   getChargers:
     handler: functions/get_chargers.handler
@@ -74,6 +80,7 @@ resources:
         KeySchema:
           - AttributeName: chargerId
             KeyType: HASH
+        # Search a town directly rather than scanning the national cache.
         GlobalSecondaryIndexes:
           - IndexName: TownIndex
             KeySchema:

@@ -39,3 +39,12 @@ Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.09
 
 ## Završeno do faze4 (27.12)
 Provereno agentovim35 exit0:178unit,hash51/17/27OK; API QueryTownIndex sa svimstranicama,29istihIDzaBeograd/Београд/Zemun i podudaranje saScan128. Palilula400 jasnoporukomBeograd/Niš; unknown200/0; greške500 bezinternals. CORS:našS3origin/GET,tuđinemadozvolu,preflight204. Realhelper3000pagination32; role33 i keyonlysync. Raspored je60 posle dokazana dva5min/300.02s19. Petarjošnijepotvrdio ovefaze; mainima samofazu2, PR2/PRfaze4 čekaju njegovuproveru. Učenje29.12lokalno. UI/S3/CelaSrbija/Detalji/start/freshclone ostaju buduće faze.
+
+## Prihvaćen pregled faza3/4, 27.12
+- [x] Student40 se završava sa exit=0; odobreno spajanje posle ispravki.
+- [x] Claude je pročitao diff functions/serverless/scripts bez pokretanja; nema blokera uz prihvaćene ispravke A.
+- [x] Bezbedni uzroci OCM grešaka; RED42/GREEN44 i hash41, statusi401/403/500, timeout, mreža, lošJSON, bezključa ulogu.
+- [x] Validacija pozitivnog celog intervala predeploy-a i minute/minutes; NodeRED43/GREEN45, stvarni1/5/60 dokazi47–52; trenutno60.
+- [x] Nema duplihlogova uz postojeći root handler, javni parse_charger_id i jedan skupID-jeva.
+- [x] Privremena provera je u work/, ne scripts/.
+- [ ] Faza7: jedna trajna provera celog projekta; scripts/set-local-concurrency.sh mora biti uključen u trajnu start skriptu. Privremene fazne provere se tada povlače.

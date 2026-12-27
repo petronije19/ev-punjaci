@@ -185,6 +185,6 @@ Provereno završno faza3:19 exit0, dva automatska sync-a15:45:50.079/15:50:50.09
 
 ## Current stop after stage4
 - Stage3 feature/sync-chargers PR2 targets main; stage4 feature/chargers-api targets feature/sync-chargers. They are intentionally stacked and unmerged pending Petar's check.
-- Verified command for both: bash scripts/check-stages-three-four.sh. Expected178tests,128cached,29identicalBeograd/Cyrillic/Zemun results, Palilula400 explanation, properCORS, default60. Evidence35.
+- Verified command for both: bash work/check-stages-three-four.sh. Expected178tests,128cached,29identicalBeograd/Cyrillic/Zemun results, Palilula400 explanation, properCORS, default60. Evidence35.
 - Original stage2 hashes51 stay unchanged; stage3 current17, stage4current27. Independent handler review is pending, ready prompt work/review-prompts.md.
 - Do not begin stage5 now. Local AI_USAGE/defense stay ignored and untracked; preserve them and keep a backup before any branch transition involving historical tracked versions.

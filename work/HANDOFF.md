@@ -23,7 +23,7 @@ Produkcioni Query pomoćnik pročitao je svih 3.000 probnih zapisa (32). Probna 
 Role (33): sync samo Scan/BatchWriteItem na tabeli, reader samo Query na TownIndex; ključ ima samo sync.
 To su dokazi MiniStack-a i postavljenih politika, ne test potpune AWS IAM izolacije.
 
-Za Petra: bash scripts/check-stages-three-four.sh. Agentov dokaz 35 ima exit=0.
+Za Petra: bash work/check-stages-three-four.sh. Agentov dokaz 35 ima exit=0.
 Sačuvati sopstvenu proveru kao 40-student-stages-three-four.txt; ona još nije dostavljena.
 Pitanja, objašnjenja i mesta u kodu ostaju u lokalnom work/defense.md za učenje 29.12.
 Oba lokalna dnevnika su ignorisana i nepraćena; pre prelaska preko istorijskih grana sačuvati kopiju.

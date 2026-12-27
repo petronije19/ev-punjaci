@@ -5,7 +5,7 @@ Faze3/4: agentova kombinovana provera35 exit0; Petrova još nije dostavljena.
 
 ```bash
 set -o pipefail
-( bash scripts/check-stages-three-four.sh; code=$?; echo "exit=$code"; exit "$code" ) 2>&1 | tee work/evidence/2026-12-27-40-student-stages-three-four.txt
+( bash work/check-stages-three-four.sh; code=$?; echo "exit=$code"; exit "$code" ) 2>&1 | tee work/evidence/2026-12-27-40-student-stages-three-four.txt
 ```
 
 Očekivano:178test prolazi; svi hash-eviOK; tabela128, beogradski29saistimID hashomzatriunosa; Palilula400 saobagradova; unknown200/0; našorigin dozvoljen,tuđinemadozvolu; preflight204/GET. Trenutni raspored60min, concurrency1; samoSyncimaOCMključ (ispisuje sebool,nikadključ). Istorijski dokaz19 pokazuje dva stvarna automatska5min uspeha, razmak300.02s. Kraj proveretajniOK i exit0. Komanda ne pokreće sync, ne deployuje i ne menja tabelu.

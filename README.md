@@ -129,7 +129,7 @@ Najbliže sedište nije nužno prava opština. Ledi MS Brestovac dobija Doljevac
 ## Provera završenih faza3 i4
 
 ```sh
-bash scripts/check-stages-three-four.sh
+bash work/check-stages-three-four.sh
 ```
 
 Očekivano178testova i tajneOK;128sačuvanih punjača,29istihID za Beograd/Београд/Zemun.
