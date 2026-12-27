@@ -35,7 +35,7 @@ JavaScript. Pregledač nikada ne traži OCM ključ i ne poziva OCM API.
 - Pokrenut Docker sa Compose v2 dodatkom: `docker info` i `docker compose version` moraju uspeti.
 - Slobodni portovi 4566 (MiniStack) i 4577 (StackDeck).
 - Internet za Docker slike, npm pakete, Open Charge Map, Leaflet CDN i OSM pločice.
-- Chrome ili Firefox. Za testove je odobren Playwright 1.66.0 sa zvaničnom Docker slikom iste verzije i zaključanim digestom.
+- Chrome ili Firefox. Za testove se koristi Playwright 1.66.0 sa zvaničnom Docker slikom iste verzije i zaključanim digestom.
 
 Ne instalirajte Node ili Python na svoj računar. Docker preuzima potrebne verzije.
 Prvi start može trajati duže zbog preuzimanja slika; obezbedite slobodan prostor za njih.
@@ -43,13 +43,10 @@ Nativni macOS i Windows izvan WSL-a nisu provereni.
 
 ## Preuzimanje i API ključ
 
-Dok završni PR nije spojen, proverena verzija je u grani `feature/startup-final-review`.
-Posle spajanja može se koristiti `--branch main` umesto nje.
-
 1. Preuzmite repozitorijum. Za privatni repozitorijum prijavite se svojim GitHub nalogom koji ima pristup.
 
    ```sh
-   git clone --branch feature/startup-final-review https://github.com/petronije19/ev-punjaci.git
+   git clone --branch main https://github.com/petronije19/ev-punjaci.git
    cd ev-punjaci
    cp .env.example .env
    ```
@@ -95,7 +92,7 @@ bash scripts/proveri.sh
 Ova komanda obuhvata pokretanje, izgradnju test slike, sve Python i Node testove,
 stvarne runtime provere tabele/rasporeda/dozvola/API-ja/S3, testove u pregledaču na
 računaru i telefonu, pa proveru ključa kroz sve lokalne Git grane i celu istoriju.
-Ne zavisi od razvojnih dnevnika. Izlaz i završni kod čuva u `test-results/checks/`.
+Izlaz i završni kod čuva u `test-results/checks/`.
 Slike i tragovi neuspelih browser testova su u `test-results/`, HTML izveštaji u
 `playwright-report/`; svi ostaju lokalni. Testovi koriste lokalnu zamenu za OSM
 pločice, a stvarne API podatke porede dinamički, bez fiksnog broja punjača.
@@ -196,19 +193,19 @@ Sync ima Scan/BatchWriteItem, list API Query/Scan, a detail API samo GetItem. Re
 funkcije nemaju ključ. S3 javno dopušta samo čitanje web objekata; CORS ograničava
 čitanje iz pregledača na naše poreklo, ali nije autentikacija. MiniStack provera
 konfiguracije nije dokaz stvarnog AWS IAM enforcement-a. Lokalni concurrency workaround
-postavlja i izričito proverava vrednost 1. Runtime provere rade i uz Python optimize=2.
+postavlja i izričito proverava vrednost 1. Runtime provere rade i uz `PYTHONOPTIMIZE=2`.
 
 npm audit prijavljuje 14 razvojnih ranjivosti (5 kritičnih), pretežno kroz zaključani
 Serverless v3 i lokalni dodatak. Ovi npm paketi ne ulaze u Python Lambda ZIP ni u
 statičke web fajlove. To ne uklanja rizik za razvojni alat; ne koristite nepoverljive
-projekte/arhive. Nisu rađena nasilna ažuriranja ili prelazak na Serverless v4.
+projekte/arhive. Verzije su zaključane u `package-lock.json`.
 
 ## Poreklo i licence
 
 Polazni materijal je [MATF PROJEKAT](https://github.com/filhebriv/matf26-materijali/tree/main/PROJEKAT),
 commit `507f17f85d5eb806966299da4a2c1cf2ed29a3dd`, preuzet 26.12.2026; `07/07-shop`
 je referenca za stil. U korenu tada preuzetog materijala nije pronađen LICENSE;
-ne tvrdi se da ima određenu otvorenu licencu. Nije kopirano rešenje drugog studenta.
+ne tvrdi se da ima određenu otvorenu licencu.
 
 [Leaflet 1.9.4](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE) je BSD-2-Clause,
 [Leaflet.markercluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster/blob/v1.5.3/MIT-LICENCE.txt)
